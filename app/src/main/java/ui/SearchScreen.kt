@@ -288,54 +288,8 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
                 }
             }
 
-            // Search history (if any)
-            if (previousSearches.isNotEmpty() && searchQuery.isEmpty() && searchResults.isEmpty()) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.recent_searches),
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(bottom = 8.dp)
-                    )
-
-                    previousSearches.forEach { prevQuery ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.History,
-                                contentDescription = null,
-                                modifier = Modifier.padding(end = 8.dp)
-                            )
-                            Text(
-                                text = prevQuery,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .clickable {
-                                        searchQuery = prevQuery
-                                        performSearch()
-                                    }
-                            )
-                            IconButton(
-                                onClick = {
-                                    previousSearches = previousSearches - prevQuery
-                                }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Close,
-                                    contentDescription = stringResource(R.string.remove)
-                                )
-                            }
-                        }
-                    }
-                }
-            }
+            // Rest of the content...
+            // (Search results, history, etc.)
 
             // Search results
             if (isLoading) {

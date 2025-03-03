@@ -16,31 +16,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-// Dark color scheme
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    onPrimary = Color.Black,
-    primaryContainer = PurpleDark,
-    onPrimaryContainer = Color.White,
-    secondary = DeepPurple,
-    onSecondary = Color.Black,
-    secondaryContainer = DeepPurpleDark,
-    onSecondaryContainer = Color.White,
-    tertiary = Teal,
-    onTertiary = Color.Black,
-    tertiaryContainer = TealDark,
-    onTertiaryContainer = Color.White,
-    background = BackgroundDark,
-    onBackground = Color.White,
-    surface = SurfaceDark,
-    onSurface = Color.White,
-    error = RedDark,
-    onError = Color.Black
-)
-
-// Light color scheme
+// Основные цвета светлой темы
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
+    primary = Purple80,
     onPrimary = Color.White,
     primaryContainer = PurpleLight,
     onPrimaryContainer = Color.Black,
@@ -58,6 +36,28 @@ private val LightColorScheme = lightColorScheme(
     onSurface = Color.Black,
     error = RedLight,
     onError = Color.White
+)
+
+// Основные цвета темной темы
+private val DarkColorScheme = darkColorScheme(
+    primary = Purple40,
+    onPrimary = Color.Black,
+    primaryContainer = PurpleDark,
+    onPrimaryContainer = Color.White,
+    secondary = DeepPurple,
+    onSecondary = Color.Black,
+    secondaryContainer = DeepPurpleDark,
+    onSecondaryContainer = Color.White,
+    tertiary = Teal,
+    onTertiary = Color.Black,
+    tertiaryContainer = TealDark,
+    onTertiaryContainer = Color.White,
+    background = BackgroundDark,
+    onBackground = Color.White,
+    surface = SurfaceDark,
+    onSurface = Color.White,
+    error = RedDark,
+    onError = Color.Black
 )
 
 @Composable

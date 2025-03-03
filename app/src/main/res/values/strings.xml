@@ -86,6 +86,7 @@
     <string name="sort_by_date_desc">По дате (новые)</string>
     <string name="sort_by_category">По категории</string>
     <string name="close">Закрыть</string>
+    <string name="filter">Фильтр</string>
 
     <!-- Настройки -->
     <string name="appearance">Внешний вид</string>

@@ -77,6 +77,7 @@
     <string name="favorite">Избранное</string>
     <string name="favorites">Избранное</string>
     <string name="favorites_only">Только избранное</string>
+    <string name="filter">Фильтр</string>
     <string name="filter_by_category">Фильтр по категории</string>
     <string name="filter_options">Параметры фильтрации</string>
     <string name="filtered_by">Отфильтровано по: %1$s</string>

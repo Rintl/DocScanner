@@ -23,7 +23,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.docscanner.ui.camera.CameraActivity
+import com.example.docscanner.camera.CameraActivity
 import com.example.docscanner.ui.documents.DocumentListScreen
 import com.example.docscanner.ui.favorites.FavoritesScreen
 import com.example.docscanner.ui.recent.RecentDocumentsScreen

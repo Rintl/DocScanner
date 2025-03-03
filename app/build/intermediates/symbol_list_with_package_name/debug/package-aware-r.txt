@@ -4068,6 +4068,7 @@ string fab_transformation_sheet_behavior
 string favorite
 string favorites
 string favorites_only
+string filter
 string filter_by_category
 string filter_options
 string filtered_by

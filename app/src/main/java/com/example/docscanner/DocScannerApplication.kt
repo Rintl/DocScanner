@@ -3,17 +3,16 @@ package com.example.docscanner
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
 import com.example.docscanner.data.AppPreferences
-import org.opencv.android.OpenCVLoader
 
 class DocScannerApplication : Application() {
 
     init {
         // Инициализация OpenCV при создании приложения
-        if (!OpenCVLoader.initDebug()) {
-            // Если инициализация не удалась, можно добавить обработку ошибки
-            android.util.Log.e("OpenCV", "Ошибка инициализации OpenCV")
-        } else {
+        try {
+            System.loadLibrary("opencv_java4")
             android.util.Log.d("OpenCV", "OpenCV успешно инициализирован")
+        } catch (e: Exception) {
+            android.util.Log.e("OpenCV", "Ошибка инициализации OpenCV: ${e.message}")
         }
     }
 

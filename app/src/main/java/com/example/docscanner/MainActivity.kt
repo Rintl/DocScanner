@@ -14,7 +14,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -49,7 +48,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-sealed class Screen(val route: String, val icon: ImageVector, val resourceId: Int) {
+sealed class Screen(val route: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val resourceId: Int) {
     object Home : Screen("home", Icons.Filled.Home, R.string.home)
     object Documents : Screen("documents", Icons.Filled.Description, R.string.documents)
     object Recent : Screen("recent", Icons.Filled.History, R.string.recent)
@@ -209,7 +208,7 @@ fun HomeScreen(
 @Composable
 fun HomeButton(
     text: String,
-    icon: ImageVector,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
     onClick: () -> Unit
 ) {
     Button(

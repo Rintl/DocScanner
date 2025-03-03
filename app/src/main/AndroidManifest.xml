@@ -22,9 +22,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DocScanner">
         <activity android:name=".ui.settings.SettingsActivity" android:exported="false" />
-        <activity android:name=".ui.camera.CameraActivity" android:exported="false" />
-        <activity android:name=".ui.preview.ImagePreviewActivity" android:exported="false" />
-        <activity android:name=".ui.edit.DocumentEditActivity" android:exported="false" />
+        <activity android:name=".camera.CameraActivity" android:exported="false" />
+        <activity android:name=".preview.ImagePreviewActivity" android:exported="false" />
+        <activity android:name=".edit.DocumentEditActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -7,26 +7,19 @@ import android.graphics.Matrix
 import android.net.Uri
 import android.util.Log
 import androidx.exifinterface.media.ExifInterface
-import com.example.docscanner.data.AppPreferences
+import com.example.docscanner.data.AppPreferences // Добавлен импорт
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
-import org.bytedeco.javacv.AndroidFrameConverter
-import org.bytedeco.javacv.OpenCVFrameConverter
-import org.bytedeco.opencv.global.opencv_core
-import org.bytedeco.opencv.global.opencv_imgproc
-import org.bytedeco.opencv.opencv_core.*
 import java.io.IOException
 import java.util.Locale
 import java.util.regex.Pattern
 
 object OcrProcessor {
     private const val TAG = "OcrProcessor"
-    private val frameToMatConverter = OpenCVFrameConverter.ToMat()
-    private val androidConverter = AndroidFrameConverter()
 
     /**
      * Обработка изображения для распознавания текста
@@ -41,12 +34,6 @@ object OcrProcessor {
             // Загружаем и подготавливаем изображение
             var bitmap = loadBitmapFromUri(context, uri)
             Log.d(TAG, "Изображение загружено: ${bitmap.width}x${bitmap.height}")
-
-            // Улучшаем изображение, если это включено в настройках
-            if (enhanceImage) {
-                bitmap = enhanceImageForOcr(bitmap)
-                Log.d(TAG, "Изображение улучшено для OCR")
-            }
 
             // Используем ML Kit для распознавания текста
             val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
@@ -177,52 +164,6 @@ object OcrProcessor {
         }
 
         return inSampleSize
-    }
-
-    /**
-     * Улучшение изображения для лучшего OCR с использованием JavaCV
-     */
-    private fun enhanceImageForOcr(inputBitmap: Bitmap): Bitmap {
-        // Конвертируем Bitmap в Mat через JavaCV
-        val frame = androidConverter.convert(inputBitmap)
-        val inputMat = frameToMatConverter.convert(frame)
-
-        // Конвертируем в оттенки серого
-        val grayMat = Mat()
-        opencv_imgproc.cvtColor(inputMat, grayMat, opencv_imgproc.COLOR_BGRA2GRAY)
-
-        // Увеличиваем контрастность с использованием адаптивного выравнивания гистограммы (CLAHE)
-        val enhancedMat = Mat()
-        val clahe = opencv_imgproc.createCLAHE(2.0, Size(8, 8))
-        clahe.apply(grayMat, enhancedMat)
-
-        // Удаляем шум с помощью билатерального фильтра
-        val denoisedMat = Mat()
-        opencv_imgproc.bilateralFilter(enhancedMat, denoisedMat, 11, 17.0, 17.0)
-
-        // Повышаем резкость с помощью фильтра
-        val sharpenedMat = Mat()
-        val kernel = Mat(3, 3, opencv_core.CV_32F)
-        // Заполняем ядро для повышения резкости
-        val kernelData = floatArrayOf(0f, -1f, 0f, -1f, 5f, -1f, 0f, -1f, 0f)
-        kernel.data().put(kernelData.map { it.toByte() }.toByteArray())
-
-        opencv_imgproc.filter2D(denoisedMat, sharpenedMat, -1, kernel)
-
-        // Преобразуем обратно в Bitmap
-        opencv_imgproc.cvtColor(sharpenedMat, sharpenedMat, opencv_imgproc.COLOR_GRAY2BGRA)
-        val resultFrame = frameToMatConverter.convert(sharpenedMat)
-        val resultBitmap = androidConverter.convert(resultFrame)
-
-        // Освобождаем ресурсы
-        inputMat.release()
-        grayMat.release()
-        enhancedMat.release()
-        denoisedMat.release()
-        sharpenedMat.release()
-        kernel.release()
-
-        return resultBitmap
     }
 
     /**

@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.docscanner"
-        minSdk = 24
+        minSdk = 26 // Повысили до 26 для поддержки MethodHandle
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
@@ -93,6 +93,7 @@ dependencies {
     implementation("androidx.compose.runtime:runtime-livedata:1.5.4")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2")
     implementation("androidx.navigation:navigation-compose:2.7.4")
+    implementation("androidx.compose.material:material-icons-extended:1.5.4") // Добавили иконки расширенные
 
     // CameraX
     implementation("androidx.camera:camera-core:1.3.0")
@@ -110,10 +111,6 @@ dependencies {
     implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-x86_64")
     implementation("org.bytedeco:openblas:0.3.21-1.5.9:android-arm64")
     implementation("org.bytedeco:openblas:0.3.21-1.5.9:android-x86_64")
-
-    // Apache POI для работы с документами
-    implementation("org.apache.poi:poi:5.2.3")
-    implementation("org.apache.poi:poi-ooxml:5.2.3")
 
     // ExifInterface для работы с метаданными изображений
     implementation("androidx.exifinterface:exifinterface:1.3.6")

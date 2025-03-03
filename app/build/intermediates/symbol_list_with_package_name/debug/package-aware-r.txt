@@ -990,7 +990,6 @@ attr popupMenuBackground
 attr popupMenuStyle
 attr popupTheme
 attr popupWindowStyle
-attr postSplashScreenTheme
 attr prefixText
 attr prefixTextAppearance
 attr prefixTextColor
@@ -1083,7 +1082,6 @@ attr spanCount
 attr spinBars
 attr spinnerDropDownItemStyle
 attr spinnerStyle
-attr splashScreenIconSize
 attr splitTrack
 attr springBoundary
 attr springDamping
@@ -1340,10 +1338,6 @@ attr windowFixedWidthMinor
 attr windowMinWidthMajor
 attr windowMinWidthMinor
 attr windowNoTitle
-attr windowSplashScreenAnimatedIcon
-attr windowSplashScreenAnimationDuration
-attr windowSplashScreenBackground
-attr windowSplashScreenIconBackgroundColor
 attr yearSelectedStyle
 attr yearStyle
 attr yearTodayStyle
@@ -2896,13 +2890,6 @@ dimen notification_small_icon_size_as_large
 dimen notification_subtext_size
 dimen notification_top_pad
 dimen notification_top_pad_large_text
-dimen splashscreen_icon_mask_size_no_background
-dimen splashscreen_icon_mask_size_with_background
-dimen splashscreen_icon_mask_stroke_no_background
-dimen splashscreen_icon_mask_stroke_with_background
-dimen splashscreen_icon_size
-dimen splashscreen_icon_size_no_background
-dimen splashscreen_icon_size_with_background
 dimen tooltip_corner_radius
 dimen tooltip_horizontal_padding
 dimen tooltip_margin
@@ -3023,8 +3010,6 @@ drawable common_google_signin_btn_text_light
 drawable common_google_signin_btn_text_light_focused
 drawable common_google_signin_btn_text_light_normal
 drawable common_google_signin_btn_text_light_normal_background
-drawable compat_splash_screen
-drawable compat_splash_screen_no_icon_background
 drawable design_fab_background
 drawable design_ic_visibility
 drawable design_ic_visibility_off
@@ -3084,7 +3069,6 @@ drawable ic_share
 drawable ic_sort
 drawable ic_star
 drawable ic_star_border
-drawable icon_background
 drawable m3_appbar_background
 drawable m3_avd_hide_password
 drawable m3_avd_show_password
@@ -3158,6 +3142,8 @@ drawable notification_template_icon_low_bg
 drawable notification_tile_bg
 drawable notify_panel_notification_icon_bg
 drawable rounded_rectangle_background
+drawable splash_background
+drawable splash_background_night
 drawable test_level_drawable
 drawable tooltip_frame_dark
 drawable tooltip_frame_light
@@ -3245,9 +3231,7 @@ id animateToEnd
 id animateToStart
 id antiClockwise
 id anticipate
-id appLogo
-id appName
-id appTagline
+id appNameTextView
 id arc
 id asConfigured
 id async
@@ -3292,7 +3276,6 @@ id checkbox
 id checked
 id chronometer
 id circle_center
-id clearCache
 id clear_text
 id clip_horizontal
 id clip_vertical
@@ -3447,6 +3430,7 @@ id line3
 id linear
 id listMode
 id list_item
+id logoImageView
 id m3_side_sheet
 id manageCategories
 id marquee
@@ -3551,12 +3535,10 @@ id pooling_container_listener_holder_tag
 id position
 id postLayout
 id pressed
-id privacyPolicy
 id progressBar
 id progress_circular
 id progress_horizontal
 id radio
-id rateApp
 id ratio
 id rectangles
 id recyclerViewCategories
@@ -3607,7 +3589,6 @@ id search_voice_btn
 id select_dialog_listview
 id selected
 id selection_type
-id shareApp
 id sharedValueSet
 id sharedValueUnset
 id shortcut
@@ -3625,7 +3606,6 @@ id snapMargins
 id south
 id spacer
 id special_effects_controller_view_tag
-id splashscreen_icon_view
 id spline
 id split_action_bar
 id spread
@@ -3647,13 +3627,10 @@ id stretch
 id submenuarrow
 id submit_area
 id supportScrollUp
-id switchAskDocumentName
 id switchAutoDetectDocument
 id switchAutoEnhance
-id switchAutoSave
 id switchCameraButton
 id switchDarkMode
-id switchEnableOcr
 id switchHighQualityScan
 id switchUseFlash
 id switchUseGrid
@@ -3713,7 +3690,6 @@ id uniform
 id unlabeled
 id up
 id useLogo
-id versionText
 id vertical_only
 id viewFinder
 id view_offset_helper
@@ -3741,7 +3717,6 @@ integer app_bar_elevation_anim_duration
 integer bottom_sheet_slide_duration
 integer cancel_button_image_alpha
 integer config_tooltipAnimTime
-integer default_icon_animation_duration
 integer design_snackbar_text_max_lines
 integer design_tab_indicator_anim_duration_ms
 integer google_play_services_version
@@ -3936,7 +3911,6 @@ layout notification_template_part_time
 layout select_dialog_item_material
 layout select_dialog_multichoice_material
 layout select_dialog_singlechoice_material
-layout splash_screen_view
 layout support_simple_spinner_dropdown_item
 layout top_defaults_view_color_picker_popup
 menu menu_document_edit
@@ -4340,6 +4314,7 @@ style Animation_Design_BottomSheetDialog
 style Animation_Material3_BottomSheetDialog
 style Animation_Material3_SideSheetDialog
 style Animation_MaterialComponents_BottomSheetDialog
+style AppTheme_Toolbar
 style Base_AlertDialog_AppCompat
 style Base_AlertDialog_AppCompat_Light
 style Base_Animation_AppCompat_Dialog
@@ -4445,9 +4420,6 @@ style Base_Theme_MaterialComponents_Light_Dialog_Bridge
 style Base_Theme_MaterialComponents_Light_Dialog_FixedSize
 style Base_Theme_MaterialComponents_Light_Dialog_MinWidth
 style Base_Theme_MaterialComponents_Light_DialogWhenLarge
-style Base_Theme_SplashScreen
-style Base_Theme_SplashScreen_DayNight
-style Base_Theme_SplashScreen_Light
 style Base_ThemeOverlay_AppCompat
 style Base_ThemeOverlay_AppCompat_ActionBar
 style Base_ThemeOverlay_AppCompat_Dark
@@ -4615,10 +4587,6 @@ style Base_Widget_MaterialComponents_Snackbar
 style Base_Widget_MaterialComponents_TextInputEditText
 style Base_Widget_MaterialComponents_TextInputLayout
 style Base_Widget_MaterialComponents_TextView
-style Base_v21_Theme_SplashScreen
-style Base_v21_Theme_SplashScreen_Light
-style Base_v27_Theme_SplashScreen
-style Base_v27_Theme_SplashScreen_Light
 style CardView
 style CardView_Dark
 style CardView_Light
@@ -4959,9 +4927,6 @@ style Theme_MaterialComponents_Light_NoActionBar
 style Theme_MaterialComponents_Light_NoActionBar_Bridge
 style Theme_MaterialComponents_NoActionBar
 style Theme_MaterialComponents_NoActionBar_Bridge
-style Theme_SplashScreen
-style Theme_SplashScreen_Common
-style Theme_SplashScreen_IconBackground
 style ThemeOverlay_AppCompat
 style ThemeOverlay_AppCompat_ActionBar
 style ThemeOverlay_AppCompat_Dark

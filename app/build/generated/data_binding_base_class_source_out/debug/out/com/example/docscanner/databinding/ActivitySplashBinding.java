@@ -21,20 +21,16 @@ public final class ActivitySplashBinding implements ViewBinding {
   private final ConstraintLayout rootView;
 
   @NonNull
-  public final ImageView appLogo;
+  public final TextView appNameTextView;
 
   @NonNull
-  public final TextView appName;
+  public final ImageView logoImageView;
 
-  @NonNull
-  public final TextView appTagline;
-
-  private ActivitySplashBinding(@NonNull ConstraintLayout rootView, @NonNull ImageView appLogo,
-      @NonNull TextView appName, @NonNull TextView appTagline) {
+  private ActivitySplashBinding(@NonNull ConstraintLayout rootView,
+      @NonNull TextView appNameTextView, @NonNull ImageView logoImageView) {
     this.rootView = rootView;
-    this.appLogo = appLogo;
-    this.appName = appName;
-    this.appTagline = appTagline;
+    this.appNameTextView = appNameTextView;
+    this.logoImageView = logoImageView;
   }
 
   @Override
@@ -64,25 +60,19 @@ public final class ActivitySplashBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
-      id = R.id.appLogo;
-      ImageView appLogo = ViewBindings.findChildViewById(rootView, id);
-      if (appLogo == null) {
+      id = R.id.appNameTextView;
+      TextView appNameTextView = ViewBindings.findChildViewById(rootView, id);
+      if (appNameTextView == null) {
         break missingId;
       }
 
-      id = R.id.appName;
-      TextView appName = ViewBindings.findChildViewById(rootView, id);
-      if (appName == null) {
+      id = R.id.logoImageView;
+      ImageView logoImageView = ViewBindings.findChildViewById(rootView, id);
+      if (logoImageView == null) {
         break missingId;
       }
 
-      id = R.id.appTagline;
-      TextView appTagline = ViewBindings.findChildViewById(rootView, id);
-      if (appTagline == null) {
-        break missingId;
-      }
-
-      return new ActivitySplashBinding((ConstraintLayout) rootView, appLogo, appName, appTagline);
+      return new ActivitySplashBinding((ConstraintLayout) rootView, appNameTextView, logoImageView);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

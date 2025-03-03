@@ -8,6 +8,7 @@
         android:minSdkVersion="26"
         android:targetSdkVersion="34" />
 
+    <!-- Your existing permissions -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission
@@ -42,6 +43,7 @@
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:debuggable="true"
+        android:enableOnBackInvokedCallback="true"
         android:extractNativeLibs="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -50,7 +52,7 @@
         android:testOnly="true"
         android:theme="@style/Theme.DocScanner" >
 
-        <!-- SplashActivity - теперь это новая точка входа -->
+        <!-- Add SplashActivity as the launcher -->
         <activity
             android:name="com.example.docscanner.ui.SplashActivity"
             android:exported="true"
@@ -61,6 +63,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Other activities without the MAIN/LAUNCHER intent filter -->
         <activity
             android:name="com.example.docscanner.ui.settings.SettingsActivity"
             android:exported="false" />
@@ -77,6 +81,7 @@
             android:name="com.example.docscanner.MainActivity"
             android:exported="false" />
 
+        <!-- Provider stays the same -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="com.example.docscanner.provider"

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.docscanner.app-mergeDebugResources-71:/values-iw/values-iw.xml",
+            "outputFile": "com.example.docscanner.app-mergeDebugResources-70:/values-iw/values-iw.xml",
             "map": [
                 {
                     "source": "C:\\Users\\rinat\\.gradle\\caches\\transforms-4\\2d7fc3f707170b69d00fcd96a6c7b1c6\\transformed\\ui-release\\res\\values-iw\\values-iw.xml",

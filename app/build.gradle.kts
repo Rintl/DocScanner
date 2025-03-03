@@ -98,8 +98,6 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.3.0")
     implementation("androidx.camera:camera-view:1.3.0")
 
-    implementation("androidx.core:core-splashscreen:1.0.1")
-
     // ML Kit для OCR
     implementation("com.google.mlkit:text-recognition:16.0.0")
 

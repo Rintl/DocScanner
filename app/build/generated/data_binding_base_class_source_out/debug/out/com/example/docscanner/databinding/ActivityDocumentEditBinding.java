@@ -10,11 +10,11 @@ import android.widget.ProgressBar;
 import android.widget.Spinner;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.example.docscanner.R;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.textfield.TextInputEditText;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -49,14 +49,14 @@ public final class ActivityDocumentEditBinding implements ViewBinding {
   public final TextInputEditText titleEditField;
 
   @NonNull
-  public final Toolbar toolbar;
+  public final MaterialToolbar toolbar;
 
   private ActivityDocumentEditBinding(@NonNull CoordinatorLayout rootView,
       @NonNull Button autoClassifyButton, @NonNull Spinner categorySpinner,
       @NonNull Button extractKeywordsButton, @NonNull ImageView imageView,
       @NonNull TextInputEditText keywordsEditField, @NonNull ProgressBar progressBar,
       @NonNull TextInputEditText textEditField, @NonNull TextInputEditText titleEditField,
-      @NonNull Toolbar toolbar) {
+      @NonNull MaterialToolbar toolbar) {
     this.rootView = rootView;
     this.autoClassifyButton = autoClassifyButton;
     this.categorySpinner = categorySpinner;
@@ -145,7 +145,7 @@ public final class ActivityDocumentEditBinding implements ViewBinding {
       }
 
       id = R.id.toolbar;
-      Toolbar toolbar = ViewBindings.findChildViewById(rootView, id);
+      MaterialToolbar toolbar = ViewBindings.findChildViewById(rootView, id);
       if (toolbar == null) {
         break missingId;
       }

@@ -13,11 +13,11 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.widget.Toolbar;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.example.docscanner.R;
+import com.google.android.material.appbar.MaterialToolbar;
 import java.lang.NullPointerException;
 import java.lang.Override;
 import java.lang.String;
@@ -54,13 +54,13 @@ public final class ActivityImagePreviewBinding implements ViewBinding {
   public final TextView textPreview;
 
   @NonNull
-  public final Toolbar toolbar;
+  public final MaterialToolbar toolbar;
 
   private ActivityImagePreviewBinding(@NonNull ConstraintLayout rootView,
       @NonNull ImageButton backButton, @NonNull LinearLayout buttonsContainer,
       @NonNull Button editButton, @NonNull ImageView imageView, @NonNull ProgressBar progressBar,
       @NonNull Button rescanButton, @NonNull Button saveButton, @NonNull ScrollView scrollView,
-      @NonNull TextView textPreview, @NonNull Toolbar toolbar) {
+      @NonNull TextView textPreview, @NonNull MaterialToolbar toolbar) {
     this.rootView = rootView;
     this.backButton = backButton;
     this.buttonsContainer = buttonsContainer;
@@ -156,7 +156,7 @@ public final class ActivityImagePreviewBinding implements ViewBinding {
       }
 
       id = R.id.toolbar;
-      Toolbar toolbar = ViewBindings.findChildViewById(rootView, id);
+      MaterialToolbar toolbar = ViewBindings.findChildViewById(rootView, id);
       if (toolbar == null) {
         break missingId;
       }

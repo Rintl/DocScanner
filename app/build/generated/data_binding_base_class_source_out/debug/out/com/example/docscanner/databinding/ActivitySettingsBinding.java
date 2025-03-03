@@ -6,14 +6,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
-import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SwitchCompat;
-import androidx.appcompat.widget.Toolbar;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.example.docscanner.R;
+import com.google.android.material.appbar.MaterialToolbar;
 import java.lang.NullPointerException;
 import java.lang.Override;
 import java.lang.String;
@@ -23,25 +22,10 @@ public final class ActivitySettingsBinding implements ViewBinding {
   private final LinearLayout rootView;
 
   @NonNull
-  public final LinearLayout clearCache;
-
-  @NonNull
   public final Spinner defaultCategorySpinner;
 
   @NonNull
   public final LinearLayout manageCategories;
-
-  @NonNull
-  public final LinearLayout privacyPolicy;
-
-  @NonNull
-  public final LinearLayout rateApp;
-
-  @NonNull
-  public final LinearLayout shareApp;
-
-  @NonNull
-  public final SwitchCompat switchAskDocumentName;
 
   @NonNull
   public final SwitchCompat switchAutoDetectDocument;
@@ -50,13 +34,7 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final SwitchCompat switchAutoEnhance;
 
   @NonNull
-  public final SwitchCompat switchAutoSave;
-
-  @NonNull
   public final SwitchCompat switchDarkMode;
-
-  @NonNull
-  public final SwitchCompat switchEnableOcr;
 
   @NonNull
   public final SwitchCompat switchHighQualityScan;
@@ -68,38 +46,24 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final SwitchCompat switchUseGrid;
 
   @NonNull
-  public final Toolbar toolbar;
+  public final MaterialToolbar toolbar;
 
-  @NonNull
-  public final TextView versionText;
-
-  private ActivitySettingsBinding(@NonNull LinearLayout rootView, @NonNull LinearLayout clearCache,
+  private ActivitySettingsBinding(@NonNull LinearLayout rootView,
       @NonNull Spinner defaultCategorySpinner, @NonNull LinearLayout manageCategories,
-      @NonNull LinearLayout privacyPolicy, @NonNull LinearLayout rateApp,
-      @NonNull LinearLayout shareApp, @NonNull SwitchCompat switchAskDocumentName,
       @NonNull SwitchCompat switchAutoDetectDocument, @NonNull SwitchCompat switchAutoEnhance,
-      @NonNull SwitchCompat switchAutoSave, @NonNull SwitchCompat switchDarkMode,
-      @NonNull SwitchCompat switchEnableOcr, @NonNull SwitchCompat switchHighQualityScan,
+      @NonNull SwitchCompat switchDarkMode, @NonNull SwitchCompat switchHighQualityScan,
       @NonNull SwitchCompat switchUseFlash, @NonNull SwitchCompat switchUseGrid,
-      @NonNull Toolbar toolbar, @NonNull TextView versionText) {
+      @NonNull MaterialToolbar toolbar) {
     this.rootView = rootView;
-    this.clearCache = clearCache;
     this.defaultCategorySpinner = defaultCategorySpinner;
     this.manageCategories = manageCategories;
-    this.privacyPolicy = privacyPolicy;
-    this.rateApp = rateApp;
-    this.shareApp = shareApp;
-    this.switchAskDocumentName = switchAskDocumentName;
     this.switchAutoDetectDocument = switchAutoDetectDocument;
     this.switchAutoEnhance = switchAutoEnhance;
-    this.switchAutoSave = switchAutoSave;
     this.switchDarkMode = switchDarkMode;
-    this.switchEnableOcr = switchEnableOcr;
     this.switchHighQualityScan = switchHighQualityScan;
     this.switchUseFlash = switchUseFlash;
     this.switchUseGrid = switchUseGrid;
     this.toolbar = toolbar;
-    this.versionText = versionText;
   }
 
   @Override
@@ -129,12 +93,6 @@ public final class ActivitySettingsBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
-      id = R.id.clearCache;
-      LinearLayout clearCache = ViewBindings.findChildViewById(rootView, id);
-      if (clearCache == null) {
-        break missingId;
-      }
-
       id = R.id.defaultCategorySpinner;
       Spinner defaultCategorySpinner = ViewBindings.findChildViewById(rootView, id);
       if (defaultCategorySpinner == null) {
@@ -144,30 +102,6 @@ public final class ActivitySettingsBinding implements ViewBinding {
       id = R.id.manageCategories;
       LinearLayout manageCategories = ViewBindings.findChildViewById(rootView, id);
       if (manageCategories == null) {
-        break missingId;
-      }
-
-      id = R.id.privacyPolicy;
-      LinearLayout privacyPolicy = ViewBindings.findChildViewById(rootView, id);
-      if (privacyPolicy == null) {
-        break missingId;
-      }
-
-      id = R.id.rateApp;
-      LinearLayout rateApp = ViewBindings.findChildViewById(rootView, id);
-      if (rateApp == null) {
-        break missingId;
-      }
-
-      id = R.id.shareApp;
-      LinearLayout shareApp = ViewBindings.findChildViewById(rootView, id);
-      if (shareApp == null) {
-        break missingId;
-      }
-
-      id = R.id.switchAskDocumentName;
-      SwitchCompat switchAskDocumentName = ViewBindings.findChildViewById(rootView, id);
-      if (switchAskDocumentName == null) {
         break missingId;
       }
 
@@ -183,21 +117,9 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.switchAutoSave;
-      SwitchCompat switchAutoSave = ViewBindings.findChildViewById(rootView, id);
-      if (switchAutoSave == null) {
-        break missingId;
-      }
-
       id = R.id.switchDarkMode;
       SwitchCompat switchDarkMode = ViewBindings.findChildViewById(rootView, id);
       if (switchDarkMode == null) {
-        break missingId;
-      }
-
-      id = R.id.switchEnableOcr;
-      SwitchCompat switchEnableOcr = ViewBindings.findChildViewById(rootView, id);
-      if (switchEnableOcr == null) {
         break missingId;
       }
 
@@ -220,22 +142,14 @@ public final class ActivitySettingsBinding implements ViewBinding {
       }
 
       id = R.id.toolbar;
-      Toolbar toolbar = ViewBindings.findChildViewById(rootView, id);
+      MaterialToolbar toolbar = ViewBindings.findChildViewById(rootView, id);
       if (toolbar == null) {
         break missingId;
       }
 
-      id = R.id.versionText;
-      TextView versionText = ViewBindings.findChildViewById(rootView, id);
-      if (versionText == null) {
-        break missingId;
-      }
-
-      return new ActivitySettingsBinding((LinearLayout) rootView, clearCache,
-          defaultCategorySpinner, manageCategories, privacyPolicy, rateApp, shareApp,
-          switchAskDocumentName, switchAutoDetectDocument, switchAutoEnhance, switchAutoSave,
-          switchDarkMode, switchEnableOcr, switchHighQualityScan, switchUseFlash, switchUseGrid,
-          toolbar, versionText);
+      return new ActivitySettingsBinding((LinearLayout) rootView, defaultCategorySpinner,
+          manageCategories, switchAutoDetectDocument, switchAutoEnhance, switchDarkMode,
+          switchHighQualityScan, switchUseFlash, switchUseGrid, toolbar);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

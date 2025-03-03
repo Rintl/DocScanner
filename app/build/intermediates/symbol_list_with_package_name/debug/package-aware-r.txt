@@ -3856,7 +3856,6 @@ layout material_time_input
 layout material_timepicker
 layout material_timepicker_dialog
 layout material_timepicker_textinput_display
-layout menu_document_edit
 layout mtrl_alert_dialog
 layout mtrl_alert_dialog_actions
 layout mtrl_alert_dialog_title
@@ -3900,6 +3899,7 @@ layout select_dialog_multichoice_material
 layout select_dialog_singlechoice_material
 layout support_simple_spinner_dropdown_item
 layout top_defaults_view_color_picker_popup
+menu menu_document_edit
 mipmap ic_launcher
 mipmap ic_launcher_round
 plurals mtrl_badge_content_description

@@ -4,8 +4,10 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -17,6 +19,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -31,6 +34,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.docscanner.R
 import com.example.docscanner.data.Category
 import com.example.docscanner.ui.components.DocumentListItem
+import com.example.docscanner.ui.theme.getColorFromHex
 import com.example.docscanner.viewmodel.MainViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -52,27 +56,27 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
     var showDeleteDialog by remember { mutableStateOf<Long?>(null) }
     var showRenameDialog by remember { mutableStateOf<Long?>(null) }
 
-    // Фильтры поиска
+    // Search filters
     var selectedCategoryId by remember { mutableStateOf<Long?>(null) }
     var isFavoriteOnly by remember { mutableStateOf(false) }
     var sortBy by remember { mutableStateOf("date_modified") }
     var sortDirection by remember { mutableStateOf("DESC") }
 
-    // Для диалога переименования
+    // For rename dialog
     var newDocumentTitle by remember { mutableStateOf("") }
 
-    // Функция для выполнения поиска с учетом фильтров
+    // Function to perform search with filters
     fun performSearch() {
         if (searchQuery.isBlank() && selectedCategoryId == null && !isFavoriteOnly) {
             return
         }
 
-        // Сохраняем поисковый запрос в истории
+        // Save search query to history
         if (searchQuery.isNotBlank() && !previousSearches.contains(searchQuery)) {
             previousSearches = previousSearches.take(4) + searchQuery
         }
 
-        // Формируем опции фильтрации
+        // Build filter options
         val filterOptions = mutableMapOf<String, Any>()
 
         if (selectedCategoryId != null) {
@@ -86,10 +90,10 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
         filterOptions["sortBy"] = sortBy
         filterOptions["sortDirection"] = sortDirection
 
-        // Запускаем поиск
+        // Start search
         viewModel.searchDocuments(searchQuery, filterOptions)
 
-        // Скрываем клавиатуру
+        // Hide keyboard
         keyboardController?.hide()
     }
 
@@ -110,15 +114,15 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
                 .padding(paddingValues)
                 .padding(horizontal = 16.dp)
         ) {
-            // Поле поиска
+            // Search field
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = {
                     searchQuery = it
-                    // Выполняем поиск с задержкой для автокомплита
+                    // Auto-search after typing (with delay)
                     if (it.length >= 2) {
                         coroutineScope.launch {
-                            delay(300) // Небольшая задержка для избежания частых запросов
+                            delay(300) // Small delay to avoid too frequent requests
                             performSearch()
                         }
                     }
@@ -156,7 +160,7 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
                 keyboardActions = KeyboardActions(onSearch = { performSearch() })
             )
 
-            // Опции фильтрации
+            // Filter options
             AnimatedVisibility(
                 visible = showFilterOptions,
                 enter = fadeIn(),
@@ -173,7 +177,7 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
                         modifier = Modifier.padding(vertical = 8.dp)
                     )
 
-                    // Фильтр по категории
+                    // Category filter
                     Text(
                         text = stringResource(R.string.category),
                         modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)
@@ -206,7 +210,7 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
                         }
                     }
 
-                    // Фильтр "Только избранное"
+                    // "Favorites only" filter
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.padding(vertical = 4.dp)
@@ -221,7 +225,7 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
                         )
                     }
 
-                    // Сортировка
+                    // Sorting
                     Text(
                         text = stringResource(R.string.sort_by),
                         modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)
@@ -231,7 +235,7 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.padding(vertical = 4.dp)
                     ) {
-                        // Опции сортировки
+                        // Sort options
                         SegmentedButton(
                             options = listOf(
                                 stringResource(R.string.date),
@@ -255,7 +259,7 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
 
                         Spacer(modifier = Modifier.width(8.dp))
 
-                        // Направление сортировки
+                        // Sort direction
                         IconButton(
                             onClick = { sortDirection = if (sortDirection == "ASC") "DESC" else "ASC" }
                         ) {
@@ -269,7 +273,7 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
                         }
                     }
 
-                    // Кнопка применения фильтров
+                    // Apply filters button
                     Button(
                         onClick = {
                             showFilterOptions = false
@@ -284,7 +288,7 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
                 }
             }
 
-            // История поисковых запросов (если есть)
+            // Search history (if any)
             if (previousSearches.isNotEmpty() && searchQuery.isEmpty() && searchResults.isEmpty()) {
                 Column(
                     modifier = Modifier
@@ -333,7 +337,7 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
                 }
             }
 
-            // Результаты поиска
+            // Search results
             if (isLoading) {
                 Box(
                     modifier = Modifier
@@ -362,13 +366,13 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
                             },
                             onDeleteClick = { showDeleteDialog = document.id },
                             onFavoriteToggle = { viewModel.toggleFavorite(document.id) },
-                            onShareClick = { /* Реализация шаринга */ },
-                            onClick = { /* Переход к просмотру документа */ }
+                            onShareClick = { /* Share implementation */ },
+                            onClick = { /* Navigate to document view */ }
                         )
                     }
                 }
             } else if (searchQuery.isNotBlank() || selectedCategoryId != null || isFavoriteOnly) {
-                // Нет результатов поиска
+                // No search results
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -403,7 +407,7 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
             }
         }
 
-        // Диалог удаления
+        // Delete dialog
         if (showDeleteDialog != null) {
             val document = searchResults.find { it.id == showDeleteDialog }
             if (document != null) {
@@ -435,7 +439,7 @@ fun SearchScreen(viewModel: MainViewModel = viewModel()) {
             }
         }
 
-        // Диалог переименования
+        // Rename dialog
         if (showRenameDialog != null) {
             AlertDialog(
                 onDismissRequest = { showRenameDialog = null },

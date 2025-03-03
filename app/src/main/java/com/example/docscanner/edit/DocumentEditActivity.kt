@@ -1,4 +1,4 @@
-package com.example.docscanner.ui.edit
+package com.example.docscanner.edit
 
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -36,55 +36,55 @@ class DocumentEditActivity : AppCompatActivity() {
         binding = ActivityDocumentEditBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Инициализируем базу данных
+        // Initialize database
         dbHelper = DatabaseHelper(this)
 
-        // Настраиваем toolbar
+        // Setup toolbar
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.title = getString(R.string.edit_document)
 
-        // Получаем данные из intent
+        // Get data from intent
         imageUri = Uri.parse(intent.getStringExtra(EXTRA_IMAGE_URI) ?: "")
         documentText = intent.getStringExtra(EXTRA_TEXT) ?: ""
 
-        // Загружаем изображение
+        // Load image
         try {
             val inputStream = contentResolver.openInputStream(imageUri)
             val bitmap = BitmapFactory.decodeStream(inputStream)
             binding.imageView.setImageBitmap(bitmap)
             inputStream?.close()
         } catch (e: Exception) {
-            Log.e(TAG, "Ошибка при загрузке изображения: ${e.message}", e)
+            Log.e(TAG, "Error loading image: ${e.message}", e)
         }
 
-        // Заполняем поле редактирования текста
+        // Fill text edit field
         binding.textEditField.setText(documentText)
 
-        // Генерируем заголовок документа
+        // Generate document title
         val suggestedTitle = generateTitle(documentText)
         binding.titleEditField.setText(suggestedTitle)
 
-        // Загружаем категории и настраиваем спиннер
+        // Load categories and setup spinner
         loadCategories()
 
-        // Настраиваем обработчики событий
+        // Setup event listeners
         setupListeners()
     }
 
     private fun setupListeners() {
-        // Слушатель для спиннера категорий
+        // Category spinner listener
         binding.categorySpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
                 selectedCategoryId = categories[position].id
             }
 
             override fun onNothingSelected(parent: AdapterView<*>) {
-                // Ничего не делаем
+                // Do nothing
             }
         }
 
-        // Кнопка автоклассификации
+        // Auto-classify button
         binding.autoClassifyButton.setOnClickListener {
             val text = binding.textEditField.text.toString()
             val category = Classifier.classifyDocument(text)
@@ -94,7 +94,7 @@ class DocumentEditActivity : AppCompatActivity() {
             }
         }
 
-        // Кнопка извлечения ключевых слов
+        // Extract keywords button
         binding.extractKeywordsButton.setOnClickListener {
             val text = binding.textEditField.text.toString()
             val keywords = Classifier.extractKeywords(text)
@@ -106,12 +106,12 @@ class DocumentEditActivity : AppCompatActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             categories = dbHelper.getAllCategories()
 
-            // Определяем наиболее подходящую категорию
+            // Determine best category
             val suggestedCategory = Classifier.classifyDocument(documentText)
             val suggestedCategoryIndex = categories.indexOfFirst { it.name == suggestedCategory }
 
             withContext(Dispatchers.Main) {
-                // Настраиваем спиннер с категориями
+                // Setup spinner with categories
                 val adapter = ArrayAdapter(
                     this@DocumentEditActivity,
                     android.R.layout.simple_spinner_item,
@@ -120,7 +120,7 @@ class DocumentEditActivity : AppCompatActivity() {
                 adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                 binding.categorySpinner.adapter = adapter
 
-                // Выбираем предложенную категорию
+                // Select suggested category
                 if (suggestedCategoryIndex != -1) {
                     binding.categorySpinner.setSelection(suggestedCategoryIndex)
                     selectedCategoryId = categories[suggestedCategoryIndex].id
@@ -132,7 +132,7 @@ class DocumentEditActivity : AppCompatActivity() {
     private fun saveDocument() {
         val title = binding.titleEditField.text.toString()
         if (title.isBlank()) {
-            Toast.makeText(this, "Введите название документа", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Enter document title", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -140,15 +140,15 @@ class DocumentEditActivity : AppCompatActivity() {
         val keywords = binding.keywordsEditField.text.toString()
 
         lifecycleScope.launch {
-            // Показываем прогресс
+            // Show progress
             binding.progressBar.visibility = View.VISIBLE
 
             try {
-                // Копируем файл в постоянное хранилище
+                // Copy file to permanent storage
                 val permanentFilePath = saveToPermanentStorage()
 
                 if (permanentFilePath != null) {
-                    // Сохраняем в базу данных
+                    // Save to database
                     withContext(Dispatchers.IO) {
                         dbHelper.addDocument(
                             title = title,
@@ -159,34 +159,34 @@ class DocumentEditActivity : AppCompatActivity() {
                         )
                     }
 
-                    Toast.makeText(this@DocumentEditActivity, "Документ сохранен", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@DocumentEditActivity, "Document saved", Toast.LENGTH_SHORT).show()
                     finish()
                 } else {
-                    Toast.makeText(this@DocumentEditActivity, "Не удалось сохранить изображение", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@DocumentEditActivity, "Could not save image", Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
-                Log.e(TAG, "Ошибка при сохранении документа: ${e.message}", e)
-                Toast.makeText(this@DocumentEditActivity, "Ошибка при сохранении документа", Toast.LENGTH_SHORT).show()
+                Log.e(TAG, "Error saving document: ${e.message}", e)
+                Toast.makeText(this@DocumentEditActivity, "Error saving document", Toast.LENGTH_SHORT).show()
             } finally {
-                // Скрываем прогресс
+                // Hide progress
                 binding.progressBar.visibility = View.GONE
             }
         }
     }
 
     private fun generateTitle(text: String): String {
-        // Берем первую строку текста или первые несколько слов
+        // Use first line or first few words
         val firstLine = text.split("\n").firstOrNull()?.trim() ?: ""
 
         return if (firstLine.length > 5) {
-            // Если строка слишком длинная, обрезаем
+            // Truncate if too long
             if (firstLine.length > 30) {
                 firstLine.take(30) + "..."
             } else {
                 firstLine
             }
         } else {
-            // Если первая строка слишком короткая или пустая, используем категорию и дату
+            // If first line too short/empty, use category and timestamp
             val category = Classifier.classifyDocument(text)
             "$category ${System.currentTimeMillis()}"
         }
@@ -194,18 +194,18 @@ class DocumentEditActivity : AppCompatActivity() {
 
     private suspend fun saveToPermanentStorage(): String? = withContext(Dispatchers.IO) {
         try {
-            // Создаем директорию для постоянного хранения, если еще не создана
+            // Create directory for permanent storage if not exists
             val storageDir = File(getExternalFilesDir(null), "Documents")
             if (!storageDir.exists()) {
                 storageDir.mkdirs()
             }
 
-            // Создаем новый файл
+            // Create new file
             val sourceFile = File(imageUri.path ?: "")
             val fileName = "DOC_${System.currentTimeMillis()}.jpg"
             val destinationFile = File(storageDir, fileName)
 
-            // Копируем файл
+            // Copy file
             sourceFile.inputStream().use { input ->
                 destinationFile.outputStream().use { output ->
                     input.copyTo(output)
@@ -214,7 +214,7 @@ class DocumentEditActivity : AppCompatActivity() {
 
             return@withContext destinationFile.absolutePath
         } catch (e: IOException) {
-            Log.e(TAG, "Ошибка при сохранении файла: ${e.message}", e)
+            Log.e(TAG, "File save error: ${e.message}", e)
             return@withContext null
         }
     }

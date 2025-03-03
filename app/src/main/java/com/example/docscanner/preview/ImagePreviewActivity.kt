@@ -1,4 +1,4 @@
-package com.example.docscanner.ui.preview
+package com.example.docscanner.preview
 
 import android.content.Intent
 import android.graphics.BitmapFactory
@@ -11,7 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.docscanner.data.DatabaseHelper
 import com.example.docscanner.databinding.ActivityImagePreviewBinding
-import com.example.docscanner.ui.edit.DocumentEditActivity
+import com.example.docscanner.edit.DocumentEditActivity
 import com.example.docscanner.utils.Classifier
 import com.example.docscanner.utils.OcrProcessor
 import kotlinx.coroutines.Dispatchers
@@ -31,83 +31,83 @@ class ImagePreviewActivity : AppCompatActivity() {
         binding = ActivityImagePreviewBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Получаем URI изображения
+        // Get image URI
         val uriString = intent.getStringExtra(EXTRA_IMAGE_URI)
         if (uriString == null) {
-            Toast.makeText(this, "Ошибка загрузки изображения", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Error loading image", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
 
         imageUri = Uri.parse(uriString)
 
-        // Загружаем изображение
+        // Load image
         try {
             val inputStream = contentResolver.openInputStream(imageUri)
             val bitmap = BitmapFactory.decodeStream(inputStream)
             binding.imageView.setImageBitmap(bitmap)
             inputStream?.close()
         } catch (e: Exception) {
-            Log.e(TAG, "Ошибка при загрузке изображения: ${e.message}", e)
-            Toast.makeText(this, "Не удалось открыть изображение", Toast.LENGTH_SHORT).show()
+            Log.e(TAG, "Error loading image: ${e.message}", e)
+            Toast.makeText(this, "Could not open image", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
 
-        // Настраиваем UI
+        // Setup UI
         setupUI()
 
-        // Автоматически начинаем распознавание текста
+        // Automatically start text recognition
         processImage()
     }
 
     private fun setupUI() {
-        // Кнопка возврата
+        // Back button
         binding.backButton.setOnClickListener {
             finish()
         }
 
-        // Кнопка повторного сканирования
+        // Rescan button
         binding.rescanButton.setOnClickListener {
             if (!isProcessing) {
                 processImage()
             }
         }
 
-        // Кнопка редактирования
+        // Edit button
         binding.editButton.setOnClickListener {
             if (recognizedText.isNotBlank()) {
                 navigateToEdit()
             } else {
-                Toast.makeText(this, "Дождитесь окончания распознавания текста", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Wait for text recognition to complete", Toast.LENGTH_SHORT).show()
             }
         }
 
-        // Кнопка сохранения
+        // Save button
         binding.saveButton.setOnClickListener {
             if (recognizedText.isNotBlank()) {
                 saveDocument()
             } else {
-                Toast.makeText(this, "Дождитесь окончания распознавания текста", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Wait for text recognition to complete", Toast.LENGTH_SHORT).show()
             }
         }
     }
 
     private fun processImage() {
         binding.progressBar.visibility = View.VISIBLE
-        binding.textPreview.text = "Распознавание текста..."
+        binding.textPreview.text = "Recognizing text..."
         isProcessing = true
 
         lifecycleScope.launch {
             try {
-                // Распознаем текст
+                // Recognize text
                 recognizedText = OcrProcessor.processImage(this@ImagePreviewActivity, imageUri)
 
-                // Показываем предпросмотр текста
-                if (recognizedText.isBlank() || recognizedText == "Текст не распознан") {
-                    binding.textPreview.text = "Не удалось распознать текст. Попробуйте сделать более четкое фото."
+                // Show text preview
+                if (recognizedText.isBlank() || recognizedText == "Text not recognized") {
+                    binding.textPreview.text = "Could not recognize text. Try taking a clearer photo."
                 } else {
-                    // Обрезаем текст для предпросмотра, если он слишком длинный
+                    // Truncate text for preview if too long
                     val previewText = if (recognizedText.length > 300) {
                         recognizedText.take(300) + "..."
                     } else {
@@ -116,8 +116,8 @@ class ImagePreviewActivity : AppCompatActivity() {
                     binding.textPreview.text = previewText
                 }
             } catch (e: Exception) {
-                Log.e(TAG, "Ошибка при обработке изображения: ${e.message}", e)
-                binding.textPreview.text = "Ошибка при распознавании текста"
+                Log.e(TAG, "Image processing error: ${e.message}", e)
+                binding.textPreview.text = "Text recognition error"
             } finally {
                 binding.progressBar.visibility = View.GONE
                 isProcessing = false
@@ -138,16 +138,16 @@ class ImagePreviewActivity : AppCompatActivity() {
         val keywords = Classifier.extractKeywords(recognizedText)
         val title = generateTitle(recognizedText, category)
 
-        // Копируем файл в постоянное хранилище
+        // Copy file to permanent storage
         val permanentFilePath = saveToPermanentStorage()
 
         if (permanentFilePath != null) {
-            // Сохраняем в базу данных
+            // Save to database
             lifecycleScope.launch(Dispatchers.IO) {
                 try {
                     val dbHelper = DatabaseHelper(this@ImagePreviewActivity)
 
-                    // Получаем ID категории
+                    // Get category ID
                     val categories = dbHelper.getAllCategories()
                     val categoryId = categories.find { it.name == category }?.id ?: 1L
 
@@ -162,58 +162,58 @@ class ImagePreviewActivity : AppCompatActivity() {
                     withContext(Dispatchers.Main) {
                         Toast.makeText(
                             this@ImagePreviewActivity,
-                            "Документ сохранен",
+                            "Document saved",
                             Toast.LENGTH_SHORT
                         ).show()
                         finish()
                     }
                 } catch (e: Exception) {
-                    Log.e(TAG, "Ошибка при сохранении документа: ${e.message}", e)
+                    Log.e(TAG, "Error saving document: ${e.message}", e)
                     withContext(Dispatchers.Main) {
                         Toast.makeText(
                             this@ImagePreviewActivity,
-                            "Ошибка при сохранении документа",
+                            "Error saving document",
                             Toast.LENGTH_SHORT
                         ).show()
                     }
                 }
             }
         } else {
-            Toast.makeText(this, "Не удалось сохранить изображение", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Could not save image", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun generateTitle(text: String, category: String): String {
-        // Берем первую строку текста или первые несколько слов
+        // Use first line or first few words
         val firstLine = text.split("\n").firstOrNull()?.trim() ?: ""
 
         return if (firstLine.length > 5) {
-            // Если строка слишком длинная, обрезаем
+            // Truncate if too long
             if (firstLine.length > 30) {
                 firstLine.take(30) + "..."
             } else {
                 firstLine
             }
         } else {
-            // Если первая строка слишком короткая или пустая, используем категорию и дату
+            // If first line too short/empty, use category and timestamp
             "$category ${System.currentTimeMillis()}"
         }
     }
 
     private fun saveToPermanentStorage(): String? {
         try {
-            // Создаем директорию для постоянного хранения, если еще не создана
+            // Create directory for permanent storage if not exists
             val storageDir = File(getExternalFilesDir(null), "Documents")
             if (!storageDir.exists()) {
                 storageDir.mkdirs()
             }
 
-            // Создаем новый файл
+            // Create new file
             val sourceFile = File(imageUri.path ?: "")
             val fileName = "DOC_${System.currentTimeMillis()}.jpg"
             val destinationFile = File(storageDir, fileName)
 
-            // Копируем файл
+            // Copy file
             sourceFile.inputStream().use { input ->
                 destinationFile.outputStream().use { output ->
                     input.copyTo(output)
@@ -222,7 +222,7 @@ class ImagePreviewActivity : AppCompatActivity() {
 
             return destinationFile.absolutePath
         } catch (e: IOException) {
-            Log.e(TAG, "Ошибка при сохранении файла: ${e.message}", e)
+            Log.e(TAG, "File save error: ${e.message}", e)
             return null
         }
     }

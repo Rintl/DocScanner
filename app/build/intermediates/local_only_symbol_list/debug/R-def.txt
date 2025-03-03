@@ -109,7 +109,7 @@ layout activity_settings
 layout dialog_add_edit_category
 layout fragment_categories_dialog
 layout item_category
-layout menu_document_edit
+menu menu_document_edit
 mipmap ic_launcher
 mipmap ic_launcher_round
 string add

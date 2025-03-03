@@ -1,4 +1,4 @@
-package com.example.docscanner.ui.camera
+package com.example.docscanner.camera
 
 import android.content.Intent
 import android.net.Uri
@@ -15,6 +15,8 @@ import com.example.docscanner.R
 import com.example.docscanner.data.AppPreferences
 import com.example.docscanner.databinding.ActivityCameraBinding
 import com.example.docscanner.preview.ImagePreviewActivity
+import com.example.docscanner.ui.camera.DocumentBoundsAnalyzer
+import com.example.docscanner.ui.camera.GridOverlayView
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*
@@ -32,12 +34,12 @@ class CameraActivity : AppCompatActivity() {
     private var flashMode = ImageCapture.FLASH_MODE_OFF
     private var cameraProvider: ProcessCameraProvider? = null
 
-    // Запуск галереи для выбора изображения
+    // Launch gallery to pick image
     private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         uri?.let { processUri(it) }
     }
 
-    // Запуск разрешения камеры
+    // Request camera permission
     private val requestCameraPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (isGranted) {
@@ -61,31 +63,31 @@ class CameraActivity : AppCompatActivity() {
         outputDirectory = getOutputDirectory()
         cameraExecutor = Executors.newSingleThreadExecutor()
 
-        // Запрос разрешения на использование камеры
+        // Request camera permission
         requestCameraPermission.launch(android.Manifest.permission.CAMERA)
 
-        // Настраиваем кнопки
+        // Setup UI buttons
         setupUI()
     }
 
     private fun setupUI() {
-        // Кнопка съемки
+        // Capture button
         binding.captureButton.setOnClickListener {
             takePicture()
         }
 
-        // Кнопка переключения камеры
+        // Camera switch button
         binding.switchCameraButton.setOnClickListener {
             lensFacing = if (lensFacing == CameraSelector.LENS_FACING_BACK) {
                 CameraSelector.LENS_FACING_FRONT
             } else {
                 CameraSelector.LENS_FACING_BACK
             }
-            // Перезапуск камеры с новой камерой
+            // Restart camera with new camera
             bindCameraUseCases()
         }
 
-        // Кнопка вспышки
+        // Flash button
         binding.flashButton.setOnClickListener {
             when (flashMode) {
                 ImageCapture.FLASH_MODE_OFF -> {
@@ -101,21 +103,21 @@ class CameraActivity : AppCompatActivity() {
                     binding.flashButton.setImageResource(R.drawable.ic_flash_off)
                 }
             }
-            // Обновляем настройки вспышки
+            // Update flash settings
             imageCapture?.flashMode = flashMode
         }
 
-        // Кнопка галереи
+        // Gallery button
         binding.galleryButton.setOnClickListener {
             pickImage.launch("image/*")
         }
 
-        // Кнопка возврата
+        // Back button
         binding.backButton.setOnClickListener {
             finish()
         }
 
-        // Включение/выключение сетки
+        // Enable/disable grid
         updateGridVisibility()
     }
 
@@ -123,13 +125,13 @@ class CameraActivity : AppCompatActivity() {
         val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
 
         cameraProviderFuture.addListener({
-            // Получаем провайдер камеры
+            // Get camera provider
             cameraProvider = cameraProviderFuture.get()
 
-            // Настраиваем параметры камеры
+            // Setup camera parameters
             lensFacing = CameraSelector.LENS_FACING_BACK
 
-            // Инициализируем режим вспышки
+            // Initialize flash mode
             flashMode = if (preferences.getUseFlash()) {
                 binding.flashButton.setImageResource(R.drawable.ic_flash_on)
                 ImageCapture.FLASH_MODE_ON
@@ -138,7 +140,7 @@ class CameraActivity : AppCompatActivity() {
                 ImageCapture.FLASH_MODE_OFF
             }
 
-            // Привязываем use cases камеры
+            // Bind camera use cases
             bindCameraUseCases()
 
         }, ContextCompat.getMainExecutor(this))
@@ -148,28 +150,28 @@ class CameraActivity : AppCompatActivity() {
         val cameraProvider = cameraProvider ?: return
 
         try {
-            // Отвязываем предыдущие use cases
+            // Unbind previous use cases
             cameraProvider.unbindAll()
 
-            // Выбираем камеру (фронтальная или задняя)
+            // Select camera (front or back)
             val cameraSelector = CameraSelector.Builder()
                 .requireLensFacing(lensFacing)
                 .build()
 
-            // Настраиваем предварительный просмотр
+            // Setup preview
             val preview = Preview.Builder()
                 .build()
                 .also {
                     it.setSurfaceProvider(binding.viewFinder.surfaceProvider)
                 }
 
-            // Настраиваем захват изображения
+            // Setup image capture
             imageCapture = ImageCapture.Builder()
                 .setTargetRotation(binding.viewFinder.display.rotation)
                 .setFlashMode(flashMode)
                 .build()
 
-            // Если включено автообнаружение документов, добавляем анализ изображения
+            // If auto document detection enabled, add image analyzer
             val imageAnalyzer = if (preferences.getAutoDetectDocument()) {
                 ImageAnalysis.Builder()
                     .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
@@ -181,7 +183,7 @@ class CameraActivity : AppCompatActivity() {
                     }
             } else null
 
-            // Привязываем use cases к жизненному циклу активности
+            // Bind use cases to lifecycle
             if (imageAnalyzer != null) {
                 cameraProvider.bindToLifecycle(
                     this, cameraSelector, preview, imageCapture, imageAnalyzer
@@ -192,24 +194,24 @@ class CameraActivity : AppCompatActivity() {
                 )
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Ошибка привязки use cases: ${e.message}", e)
-            Toast.makeText(this, "Не удалось инициализировать камеру", Toast.LENGTH_SHORT).show()
+            Log.e(TAG, "Use case binding failed: ${e.message}", e)
+            Toast.makeText(this, "Failed to initialize camera", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun takePicture() {
         val imageCapture = imageCapture ?: return
 
-        // Создаем временный файл для сохранения фото
+        // Create temp file for photo
         val photoFile = createTempImageFile()
 
-        // Настраиваем параметры вывода
+        // Setup output options
         val outputOptions = ImageCapture.OutputFileOptions.Builder(photoFile).build()
 
-        // Включаем индикатор загрузки
+        // Show loading indicator
         binding.progressBar.visibility = View.VISIBLE
 
-        // Делаем снимок
+        // Take picture
         imageCapture.takePicture(
             outputOptions,
             ContextCompat.getMainExecutor(this),
@@ -219,7 +221,7 @@ class CameraActivity : AppCompatActivity() {
 
                     val savedUri = output.savedUri ?: Uri.fromFile(photoFile)
 
-                    // Запускаем активность предпросмотра
+                    // Launch preview activity
                     val intent = Intent(this@CameraActivity, ImagePreviewActivity::class.java).apply {
                         putExtra(ImagePreviewActivity.EXTRA_IMAGE_URI, savedUri.toString())
                     }
@@ -228,10 +230,10 @@ class CameraActivity : AppCompatActivity() {
 
                 override fun onError(exception: ImageCaptureException) {
                     binding.progressBar.visibility = View.GONE
-                    Log.e(TAG, "Ошибка при сохранении фото: ${exception.message}", exception)
+                    Log.e(TAG, "Photo capture failed: ${exception.message}", exception)
                     Toast.makeText(
                         this@CameraActivity,
-                        "Ошибка при сохранении фото: ${exception.message}",
+                        "Error saving photo: ${exception.message}",
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -240,7 +242,7 @@ class CameraActivity : AppCompatActivity() {
     }
 
     private fun processUri(uri: Uri) {
-        // Копируем выбранное изображение во временный файл
+        // Copy selected image to temp file
         val photoFile = createTempImageFile()
         val outputStream = contentResolver.openOutputStream(Uri.fromFile(photoFile))
         val inputStream = contentResolver.openInputStream(uri)
@@ -250,14 +252,14 @@ class CameraActivity : AppCompatActivity() {
             inputStream.close()
             outputStream.close()
 
-            // Запускаем активность предпросмотра
+            // Launch preview activity
             val savedUri = Uri.fromFile(photoFile)
             val intent = Intent(this, ImagePreviewActivity::class.java).apply {
                 putExtra(ImagePreviewActivity.EXTRA_IMAGE_URI, savedUri.toString())
             }
             startActivity(intent)
         } else {
-            Toast.makeText(this, "Не удалось обработать изображение", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Failed to process image", Toast.LENGTH_SHORT).show()
         }
     }
 

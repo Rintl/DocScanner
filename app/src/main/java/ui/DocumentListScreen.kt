@@ -29,7 +29,6 @@ import com.example.docscanner.data.Document
 import com.example.docscanner.ui.components.DocumentListItem
 import com.example.docscanner.ui.theme.getColorFromHex
 import com.example.docscanner.viewmodel.MainViewModel
-import kotlinx.coroutines.flow.collectLatest
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,20 +44,20 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
     var showDeleteDialog by remember { mutableStateOf<Document?>(null) }
     var showRenameDialog by remember { mutableStateOf<Document?>(null) }
 
-    // Сортировка по умолчанию (по дате изменения, по убыванию)
+    // Default sort (by modification date, descending)
     var sortOrder by remember { mutableStateOf(SortOrder.DATE_DESC) }
 
-    // Отсортированный список документов
+    // Sorted document list
     val sortedDocuments = remember(documents, sortOrder, selectedCategoryId) {
         var filteredDocs = documents
 
-        // Применяем фильтрацию по категории, если выбрана
+        // Apply category filter if selected
         if (selectedCategoryId != null) {
             val categoryName = categories.find { it.id == selectedCategoryId }?.name
             filteredDocs = filteredDocs.filter { it.category == categoryName }
         }
 
-        // Применяем сортировку
+        // Apply sorting
         when (sortOrder) {
             SortOrder.TITLE_ASC -> filteredDocs.sortedBy { it.title }
             SortOrder.TITLE_DESC -> filteredDocs.sortedByDescending { it.title }
@@ -68,10 +67,10 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
         }
     }
 
-    // Запоминаем новое название для диалога переименования
+    // Remember new title for rename dialog
     var newTitle by remember { mutableStateOf("") }
 
-    // Слушаем изменения в данных
+    // Listen for data changes
     LaunchedEffect(Unit) {
         viewModel.loadAllData()
     }
@@ -81,7 +80,7 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
             TopAppBar(
                 title = { Text(stringResource(R.string.documents)) },
                 actions = {
-                    // Кнопка фильтра
+                    // Filter button
                     IconButton(onClick = { showFilterDialog = true }) {
                         Icon(
                             imageVector = Icons.Default.FilterList,
@@ -89,7 +88,7 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
                         )
                     }
 
-                    // Кнопка сортировки
+                    // Sort button
                     IconButton(onClick = { showSortMenu = true }) {
                         Icon(
                             imageVector = Icons.Default.Sort,
@@ -97,7 +96,7 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
                         )
                     }
 
-                    // Выпадающее меню сортировки
+                    // Sort dropdown menu
                     DropdownMenu(
                         expanded = showSortMenu,
                         onDismissRequest = { showSortMenu = false }
@@ -156,7 +155,7 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
                     modifier = Modifier.align(Alignment.Center)
                 )
             } else if (sortedDocuments.isEmpty()) {
-                // Показываем сообщение, если документов нет
+                // Show message if no documents
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
@@ -188,7 +187,7 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
                         .fillMaxSize()
                         .padding(horizontal = 16.dp)
                 ) {
-                    // Показываем информацию о текущем фильтре, если выбран
+                    // Show current filter info if selected
                     if (selectedCategoryId != null) {
                         val categoryName = categories.find { it.id == selectedCategoryId }?.name ?: ""
                         item {
@@ -214,7 +213,7 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
                         }
                     }
 
-                    // Отображаем список документов
+                    // Show document list
                     items(sortedDocuments) { document ->
                         DocumentListItem(
                             document = document,
@@ -224,14 +223,14 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
                             },
                             onDeleteClick = { showDeleteDialog = document },
                             onFavoriteToggle = { viewModel.toggleFavorite(document.id) },
-                            onShareClick = { /* Реализация шаринга */ },
-                            onClick = { /* Переход к просмотру документа */ }
+                            onShareClick = { /* Share implementation */ },
+                            onClick = { /* Navigate to document view */ }
                         )
                     }
                 }
             }
 
-            // Диалог удаления
+            // Delete dialog
             if (showDeleteDialog != null) {
                 AlertDialog(
                     onDismissRequest = { showDeleteDialog = null },
@@ -255,7 +254,7 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
                 )
             }
 
-            // Диалог переименования
+            // Rename dialog
             if (showRenameDialog != null) {
                 AlertDialog(
                     onDismissRequest = { showRenameDialog = null },
@@ -287,7 +286,7 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
                 )
             }
 
-            // Диалог выбора категории для фильтрации
+            // Category filter dialog
             if (showFilterDialog) {
                 AlertDialog(
                     onDismissRequest = { showFilterDialog = false },
@@ -330,7 +329,7 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
     }
 }
 
-// Перечисление для вариантов сортировки
+// Sort order enum
 enum class SortOrder {
     TITLE_ASC,
     TITLE_DESC,

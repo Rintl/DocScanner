@@ -17,7 +17,6 @@ C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\java\ui\DocumentLis
 C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\java\com\example\docscanner\camera\CameraActivity.kt
 C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\java\com\example\docscanner\Type.kt
 C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\java\com\example\docscanner\MainViewModel.kt
-C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\java\com\example\docscanner\Color.kt
 C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\java\com\example\docscanner\camera\GridOverlayView.kt
 C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\java\com\example\docscanner\AppPreferences.kt
 C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\java\com\example\docscanner\FavoritesScreen.kt

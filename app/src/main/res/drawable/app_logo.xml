@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Основной круг (фон) -->
+    <path
+        android:pathData="M60,60m-55,0a55,55 0,1 1,110 0a55,55 0,1 1,-110 0"
+        android:fillColor="#6750A4" />
+
+    <!-- Документ (стилизованный лист бумаги) -->
+    <path
+        android:pathData="M30,25L77,25A3,3 0,0 1,80 28L80,92A3,3 0,0 1,77 95L30,95A3,3 0,0 1,27 92L27,28A3,3 0,0 1,30 25z"
+        android:fillColor="#EADDFF"
+        android:strokeColor="#4F378B"
+        android:strokeWidth="2" />
+
+    <!-- Сгиб страницы в правом верхнем углу -->
+    <path
+        android:pathData="M80,25 L80,35 L70,25 Z"
+        android:fillColor="#4F378B" />
+
+    <!-- Линии текста на документе -->
+    <path
+        android:pathData="M40,40L70,40"
+        android:strokeColor="#4F378B"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round" />
+
+    <path
+        android:pathData="M40,50L70,50"
+        android:strokeColor="#4F378B"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round" />
+
+    <path
+        android:pathData="M40,60L70,60"
+        android:strokeColor="#4F378B"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round" />
+
+    <path
+        android:pathData="M40,70L60,70"
+        android:strokeColor="#4F378B"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round" />
+
+    <!-- Сканирующий элемент (рамка) - сплошная линия -->
+    <path
+        android:pathData="M30,25L85,25A5,5 0,0 1,90 30L90,90A5,5 0,0 1,85 95L30,95A5,5 0,0 1,25 90L25,30A5,5 0,0 1,30 25z"
+        android:strokeColor="#EADDFF"
+        android:strokeWidth="2"
+        android:fillColor="#00000000" />
+
+    <!-- Уголки сканера -->
+    <path
+        android:pathData="M25,30 L25,25 L30,25"
+        android:strokeColor="#EADDFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:pathData="M80,25 L85,25 L85,30"
+        android:strokeColor="#EADDFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:pathData="M85,90 L85,95 L80,95"
+        android:strokeColor="#EADDFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:pathData="M30,95 L25,95 L25,90"
+        android:strokeColor="#EADDFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Круг-объектив внизу -->
+    <path
+        android:pathData="M60,95m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0"
+        android:fillColor="#4F378B"
+        android:strokeColor="#EADDFF"
+        android:strokeWidth="2" />
+
+    <path
+        android:pathData="M57,92m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0"
+        android:fillColor="#EADDFF" />
+</vector>

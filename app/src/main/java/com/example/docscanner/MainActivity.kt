@@ -4,9 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -17,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.*
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -56,7 +56,7 @@ sealed class Screen(val route: String, val icon: androidx.compose.ui.graphics.ve
     object Search : Screen("search", Icons.Filled.Search, R.string.search)
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalAnimationApi::class)
 @Composable
 fun MainScreen(
     onScanClick: () -> Unit,
@@ -72,7 +72,15 @@ fun MainScreen(
         Screen.Search
     )
 
-    var showFab by remember { mutableStateOf(true) }
+    // Track current route for UI state
+    val currentRoute = remember { mutableStateOf(Screen.Home.route) }
+
+    // Update current route when navigation changes
+    LaunchedEffect(navController) {
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            currentRoute.value = destination.route ?: Screen.Home.route
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -100,14 +108,22 @@ fun MainScreen(
                         label = { Text(stringResource(screen.resourceId)) },
                         selected = currentDestination?.hierarchy?.any { it.route == screen.route } == true,
                         onClick = {
-                            navController.navigate(screen.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
+                            // Only navigate if we're not already on this screen
+                            if (currentDestination?.route != screen.route) {
+                                navController.navigate(screen.route) {
+                                    // Pop up to the start destination of the graph to
+                                    // avoid building up a large stack of destinations
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    // Avoid multiple copies of the same destination when
+                                    // reselecting the same item
+                                    launchSingleTop = true
+                                    // Restore state when reselecting a previously selected item
+                                    restoreState = true
                                 }
-                                launchSingleTop = true
-                                restoreState = true
                             }
-                            showFab = screen.route == "home"
+                            currentRoute.value = screen.route
                         }
                     )
                 }
@@ -115,9 +131,11 @@ fun MainScreen(
         },
         floatingActionButton = {
             AnimatedVisibility(
-                visible = showFab,
-                enter = fadeIn(),
-                exit = fadeOut()
+                visible = currentRoute.value == Screen.Home.route,
+                enter = fadeIn(animationSpec = tween(300)) +
+                        scaleIn(animationSpec = tween(300)),
+                exit = fadeOut(animationSpec = tween(300)) +
+                        scaleOut(animationSpec = tween(300))
             ) {
                 FloatingActionButton(
                     onClick = onScanClick,
@@ -133,20 +151,80 @@ fun MainScreen(
             startDestination = Screen.Home.route,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable(Screen.Home.route) {
+            composable(
+                route = Screen.Home.route,
+                enterTransition = { fadeIn(animationSpec = tween(300)) },
+                exitTransition = { fadeOut(animationSpec = tween(300)) }
+            ) {
                 HomeScreen(
                     onScanClick = onScanClick,
-                    onDocumentsClick = { navController.navigate(Screen.Documents.route) },
-                    onSearchClick = { navController.navigate(Screen.Search.route) },
-                    onRecentClick = { navController.navigate(Screen.Recent.route) },
-                    onFavoritesClick = { navController.navigate(Screen.Favorites.route) },
+                    onDocumentsClick = {
+                        navController.navigate(Screen.Documents.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onSearchClick = {
+                        navController.navigate(Screen.Search.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onRecentClick = {
+                        navController.navigate(Screen.Recent.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onFavoritesClick = {
+                        navController.navigate(Screen.Favorites.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
                     onExitClick = onExitClick
                 )
             }
-            composable(Screen.Documents.route) { DocumentListScreen() }
-            composable(Screen.Recent.route) { RecentDocumentsScreen() }
-            composable(Screen.Favorites.route) { FavoritesScreen() }
-            composable(Screen.Search.route) { SearchScreen() }
+            composable(
+                route = Screen.Documents.route,
+                enterTransition = { fadeIn(animationSpec = tween(300)) },
+                exitTransition = { fadeOut(animationSpec = tween(300)) }
+            ) {
+                DocumentListScreen()
+            }
+            composable(
+                route = Screen.Recent.route,
+                enterTransition = { fadeIn(animationSpec = tween(300)) },
+                exitTransition = { fadeOut(animationSpec = tween(300)) }
+            ) {
+                RecentDocumentsScreen()
+            }
+            composable(
+                route = Screen.Favorites.route,
+                enterTransition = { fadeIn(animationSpec = tween(300)) },
+                exitTransition = { fadeOut(animationSpec = tween(300)) }
+            ) {
+                FavoritesScreen()
+            }
+            composable(
+                route = Screen.Search.route,
+                enterTransition = { fadeIn(animationSpec = tween(300)) },
+                exitTransition = { fadeOut(animationSpec = tween(300)) }
+            ) {
+                SearchScreen()
+            }
         }
     }
 }

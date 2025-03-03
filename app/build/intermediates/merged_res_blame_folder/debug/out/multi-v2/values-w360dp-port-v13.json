@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.docscanner.app-mergeDebugResources-70:/values-w360dp-port-v13/values-w360dp-port-v13.xml",
+            "outputFile": "com.example.docscanner.app-mergeDebugResources-71:/values-w360dp-port-v13/values-w360dp-port-v13.xml",
             "map": [
                 {
                     "source": "C:\\Users\\rinat\\.gradle\\caches\\transforms-4\\096a535187e5358838cf80c2b7be76b4\\transformed\\material-1.9.0\\res\\values-w360dp-port-v13\\values-w360dp-port-v13.xml",

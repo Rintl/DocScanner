@@ -127,4 +127,33 @@
     <string name="cannot_delete_default_category">Нельзя удалить стандартную категорию</string>
     <string name="no_custom_categories">Пока нет пользовательских категорий</string>
     <string name="add">Добавить</string>
+
+    <!-- Новые строки для сплеш-экрана -->
+    <string name="app_tagline">Умное сканирование документов</string>
+    <string name="app_copyright">© 2025 Doc Scanner</string>
+
+    <!-- Новые строки для настроек -->
+    <string name="workflow">Рабочий процесс</string>
+    <string name="auto_save">Автосохранение</string>
+    <string name="auto_save_description">Автоматически сохранять документы после сканирования</string>
+    <string name="ask_document_name">Запрашивать имя документа</string>
+    <string name="ask_document_name_description">Запрашивать имя документа перед сохранением</string>
+    <string name="enable_ocr">Включить распознавание текста</string>
+    <string name="enable_ocr_description">Автоматически распознавать текст на документах</string>
+
+    <string name="version">Версия</string>
+    <string name="app_version">Версия %1$s</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="rate_app">Оценить приложение</string>
+    <string name="share_app">Поделиться приложением</string>
+    <string name="share_app_text">Попробуйте Doc Scanner - умное приложение для сканирования документов! %1$s</string>
+    <string name="about_app">О приложении</string>
+
+    <string name="clear_cache">Очистить кэш</string>
+    <string name="clear_cache_description">Удалить временные файлы для освобождения места</string>
+    <string name="clear_cache_confirmation">Вы уверены, что хотите очистить кэш приложения?</string>
+    <string name="cache_cleared">Кэш очищен</string>
+    <string name="error_clearing_cache">Ошибка при очистке кэша</string>
+    <string name="clear_cache_action">Очистить</string>
+    <string name="unable_to_open_link">Не удалось открыть ссылку</string>
 </resources>

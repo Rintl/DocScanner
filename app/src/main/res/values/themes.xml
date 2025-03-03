@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
+    <!-- Базовая тема приложения -->
     <style name="Theme.DocScanner" parent="Theme.MaterialComponents.DayNight.NoActionBar" />
+
+    <!-- Тема для сплеш-экрана -->
+    <style name="Theme.DocScanner.Splash" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">?attr/colorPrimaryContainer</item>
+        <item name="android:statusBarColor">?attr/colorPrimaryContainer</item>
+        <item name="android:navigationBarColor">?attr/colorPrimaryContainer</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
 </resources>

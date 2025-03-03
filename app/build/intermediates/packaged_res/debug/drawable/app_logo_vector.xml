@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Основной круг (фон) -->
+    <path
+        android:name="background"
+        android:pathData="M60,60m-55,0a55,55 0,1 1,110 0a55,55 0,1 1,-110 0"
+        android:fillColor="#6750A4" />
+
+    <!-- Документ (стилизованный лист бумаги) -->
+    <group android:name="document" android:pivotX="60" android:pivotY="60">
+        <path
+            android:name="paper"
+            android:pathData="M30,25L77,25A3,3 0,0 1,80 28L80,92A3,3 0,0 1,77 95L30,95A3,3 0,0 1,27 92L27,28A3,3 0,0 1,30 25z"
+            android:fillColor="#EADDFF"
+            android:strokeColor="#4F378B"
+            android:strokeWidth="2" />
+
+        <!-- Сгиб страницы в правом верхнем углу -->
+        <path
+            android:name="pageFold"
+            android:pathData="M80,25 L80,35 L70,25 Z"
+            android:fillColor="#4F378B" />
+    </group>
+
+    <!-- Линии текста на документе -->
+    <group android:name="textLines">
+        <path
+            android:name="line1"
+            android:pathData="M40,40L70,40"
+            android:strokeColor="#4F378B"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round" />
+
+        <path
+            android:name="line2"
+            android:pathData="M40,50L70,50"
+            android:strokeColor="#4F378B"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round" />
+
+        <path
+            android:name="line3"
+            android:pathData="M40,60L70,60"
+            android:strokeColor="#4F378B"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round" />
+
+        <path
+            android:name="line4"
+            android:pathData="M40,70L60,70"
+            android:strokeColor="#4F378B"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round" />
+    </group>
+
+    <!-- Сканирующий элемент (рамка) - сплошная линия -->
+    <path
+        android:name="scanFrame"
+        android:pathData="M30,25L85,25A5,5 0,0 1,90 30L90,90A5,5 0,0 1,85 95L30,95A5,5 0,0 1,25 90L25,30A5,5 0,0 1,30 25z"
+        android:strokeColor="#EADDFF"
+        android:strokeWidth="2"
+        android:fillColor="#00000000" />
+
+    <!-- Сканирующий луч -->
+    <path
+        android:name="scanBeam"
+        android:pathData="M27,58L87,58A2,2 0,0 1,89 60L89,60A2,2 0,0 1,87 62L27,62A2,2 0,0 1,25 60L25,60A2,2 0,0 1,27 58z"
+        android:fillColor="#EADDFF"
+        android:fillAlpha="0.7" />
+
+    <!-- Уголки сканера -->
+    <group android:name="cornerGroup">
+        <path
+            android:name="topLeftCorner"
+            android:pathData="M25,30 L25,25 L30,25"
+            android:strokeColor="#EADDFF"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <path
+            android:name="topRightCorner"
+            android:pathData="M80,25 L85,25 L85,30"
+            android:strokeColor="#EADDFF"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <path
+            android:name="bottomRightCorner"
+            android:pathData="M85,90 L85,95 L80,95"
+            android:strokeColor="#EADDFF"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <path
+            android:name="bottomLeftCorner"
+            android:pathData="M30,95 L25,95 L25,90"
+            android:strokeColor="#EADDFF"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+
+    <!-- Круг-объектив внизу -->
+    <path
+        android:name="lens"
+        android:pathData="M60,95m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0"
+        android:fillColor="#4F378B"
+        android:strokeColor="#EADDFF"
+        android:strokeWidth="2" />
+
+    <path
+        android:name="lensHighlight"
+        android:pathData="M57,92m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0"
+        android:fillColor="#EADDFF" />
+</vector>

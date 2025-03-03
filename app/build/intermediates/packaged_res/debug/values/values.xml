@@ -24,18 +24,27 @@
     <color name="tertiary_dark">#FF018786</color>
     <color name="tertiary_light">#FF4FD8EB</color>
     <color name="white">#FFFFFFFF</color>
+    <string name="about_app">О приложении</string>
     <string name="add">Добавить</string>
     <string name="add_category">Добавить категорию</string>
     <string name="all">Все</string>
+    <string name="app_copyright">© 2025 Doc Scanner</string>
     <string name="app_name">Doc Scanner</string>
+    <string name="app_tagline">Умное сканирование документов</string>
+    <string name="app_version">Версия %1$s</string>
     <string name="appearance">Внешний вид</string>
     <string name="apply_filters">Применить фильтры</string>
+    <string name="ask_document_name">Запрашивать имя документа</string>
+    <string name="ask_document_name_description">Запрашивать имя документа перед сохранением</string>
     <string name="auto_classify">Автоклассификация</string>
     <string name="auto_detect_document">Автоопределение документа</string>
     <string name="auto_detect_document_description">Автоматически определять границы документа</string>
     <string name="auto_enhance_images">Автоулучшение изображений</string>
     <string name="auto_enhance_images_description">Автоматически улучшать контраст и четкость изображений</string>
+    <string name="auto_save">Автосохранение</string>
+    <string name="auto_save_description">Автоматически сохранять документы после сканирования</string>
     <string name="back">Назад</string>
+    <string name="cache_cleared">Кэш очищен</string>
     <string name="camera_and_scanning">Камера и сканирование</string>
     <string name="camera_permission_required">Требуется разрешение на использование камеры</string>
     <string name="cancel">Отмена</string>
@@ -48,6 +57,10 @@
     <string name="category_updated_successfully">Категория успешно обновлена</string>
     <string name="choose">Выбрать</string>
     <string name="clear">Очистить</string>
+    <string name="clear_cache">Очистить кэш</string>
+    <string name="clear_cache_action">Очистить</string>
+    <string name="clear_cache_confirmation">Вы уверены, что хотите очистить кэш приложения?</string>
+    <string name="clear_cache_description">Удалить временные файлы для освобождения места</string>
     <string name="clear_filter">Очистить фильтр</string>
     <string name="close">Закрыть</string>
     <string name="dark_theme">Темная тема</string>
@@ -69,7 +82,10 @@
     <string name="edit">Редактировать</string>
     <string name="edit_category">Редактировать категорию</string>
     <string name="edit_document">Редактирование документа</string>
+    <string name="enable_ocr">Включить распознавание текста</string>
+    <string name="enable_ocr_description">Автоматически распознавать текст на документах</string>
     <string name="error_adding_category">Ошибка при добавлении категории</string>
+    <string name="error_clearing_cache">Ошибка при очистке кэша</string>
     <string name="error_deleting_category">Ошибка при удалении категории</string>
     <string name="error_updating_category">Ошибка при обновлении категории</string>
     <string name="exit">Выход</string>
@@ -99,6 +115,8 @@
     <string name="no_recent_documents">Нет недавних документов</string>
     <string name="no_results">Результаты не найдены</string>
     <string name="preview_document">Предпросмотр документа</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="rate_app">Оценить приложение</string>
     <string name="recent">Недавние</string>
     <string name="recent_documents">Недавние документы</string>
     <string name="recent_searches">Недавние запросы</string>
@@ -117,6 +135,8 @@
     <string name="search_hint">Введите запрос для поиска</string>
     <string name="settings">Настройки</string>
     <string name="share">Поделиться</string>
+    <string name="share_app">Поделиться приложением</string>
+    <string name="share_app_text">Попробуйте Doc Scanner - умное приложение для сканирования документов! %1$s</string>
     <string name="show_grid">Показывать сетку</string>
     <string name="show_grid_description">Отображать вспомогательную сетку при сканировании</string>
     <string name="sort_by">Сортировать по</string>
@@ -131,7 +151,16 @@
     <string name="tap_to_change_color">Нажмите для изменения цвета</string>
     <string name="title">Названию</string>
     <string name="try_different_search">Попробуйте другой поисковый запрос или фильтры</string>
+    <string name="unable_to_open_link">Не удалось открыть ссылку</string>
     <string name="use_flash">Использовать вспышку</string>
     <string name="use_flash_description">Автоматически включать вспышку при сканировании</string>
+    <string name="version">Версия</string>
+    <string name="workflow">Рабочий процесс</string>
     <style name="Theme.DocScanner" parent="Theme.MaterialComponents.DayNight.NoActionBar"/>
+    <style name="Theme.DocScanner.Splash" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">?attr/colorPrimaryContainer</item>
+        <item name="android:statusBarColor">?attr/colorPrimaryContainer</item>
+        <item name="android:navigationBarColor">?attr/colorPrimaryContainer</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
 </resources>

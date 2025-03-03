@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.docscanner.app-mergeDebugResources-70:/values-es-rUS/values-es-rUS.xml",
+            "outputFile": "com.example.docscanner.app-mergeDebugResources-71:/values-es-rUS/values-es-rUS.xml",
             "map": [
                 {
                     "source": "C:\\Users\\rinat\\.gradle\\caches\\transforms-4\\79df9afcbba068cffcb0cae8db4433d8\\transformed\\material3-1.1.2\\res\\values-es-rUS\\values-es-rUS.xml",

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.docscanner.app-mergeDebugResources-70:/values-fr-rCA/values-fr-rCA.xml",
+            "outputFile": "com.example.docscanner.app-mergeDebugResources-71:/values-fr-rCA/values-fr-rCA.xml",
             "map": [
                 {
                     "source": "C:\\Users\\rinat\\.gradle\\caches\\transforms-4\\afed68f99b5506dc43ddf196080072b6\\transformed\\play-services-base-18.1.0\\res\\values-fr-rCA\\values.xml",

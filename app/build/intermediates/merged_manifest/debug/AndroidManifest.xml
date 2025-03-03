@@ -49,6 +49,18 @@
         android:supportsRtl="true"
         android:testOnly="true"
         android:theme="@style/Theme.DocScanner" >
+
+        <!-- SplashActivity - теперь это новая точка входа -->
+        <activity
+            android:name="com.example.docscanner.ui.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.DocScanner.Splash" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name="com.example.docscanner.ui.settings.SettingsActivity"
             android:exported="false" />
@@ -63,13 +75,7 @@
             android:exported="false" />
         <activity
             android:name="com.example.docscanner.MainActivity"
-            android:exported="true" >
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

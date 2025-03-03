@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/app_logo_vector">
+
+    <!-- Анимация сканирующего луча -->
+    <target
+        android:name="scanBeam"
+        android:animation="@animator/scan_beam_animator" />
+
+    <!-- Анимация пульсации уголков -->
+    <target
+        android:name="cornerGroup"
+        android:animation="@animator/corner_pulse_animator" />
+
+    <!-- Анимация появления документа -->
+    <target
+        android:name="document"
+        android:animation="@animator/document_appear_animator" />
+
+    <!-- Анимация появления линий текста -->
+    <target
+        android:name="textLines"
+        android:animation="@animator/text_lines_animator" />
+
+</animated-vector>

@@ -62,30 +62,16 @@ class SettingsActivity : AppCompatActivity() {
         binding.switchUseGrid.isChecked = preferences.getUseGrid()
         binding.switchAutoEnhance.isChecked = preferences.getAutoEnhance()
 
-        // New settings - проверка наличия элементов перед установкой значений
-        if (::binding.isInitialized) {
-            if (this::binding.isInitialized && binding.switchAutoSave != null) {
-                binding.switchAutoSave.isChecked = preferences.getAutoSave()
-            }
+        // New settings - safely handle UI elements that might not be present
+        binding.switchAutoSave?.isChecked = preferences.getAutoSave()
+        binding.switchAskDocumentName?.isChecked = preferences.getAskDocumentName()
+        binding.switchEnableOcr?.isChecked = preferences.getEnableOcr()
 
-            if (this::binding.isInitialized && binding.switchAskDocumentName != null) {
-                binding.switchAskDocumentName.isChecked = preferences.getAskDocumentName()
-            }
-
-            if (this::binding.isInitialized && binding.switchEnableOcr != null) {
-                binding.switchEnableOcr.isChecked = preferences.getEnableOcr()
-            }
-
-            // Проверка наличия текстового поля версии
-            if (this::binding.isInitialized && binding.versionText != null) {
-                try {
-                    val packageInfo = packageManager.getPackageInfo(packageName, 0)
-                    val versionName = packageInfo.versionName
-                    binding.versionText.text = getString(R.string.app_version, versionName)
-                } catch (e: PackageManager.NameNotFoundException) {
-                    binding.versionText.text = getString(R.string.app_version, "1.0.0")
-                }
-            }
+        // Set version text if view exists
+        try {
+            binding.versionText?.text = packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (e: PackageManager.NameNotFoundException) {
+            binding.versionText?.text = "1.0.0"
         }
 
         // Fill categories list
@@ -111,7 +97,7 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun setupPreferenceChangeListener() {
-        listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
+        listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             when (key) {
                 AppPreferences.KEY_DARK_MODE -> {
                     binding.switchDarkMode.isChecked = preferences.getDarkMode()
@@ -132,22 +118,14 @@ class SettingsActivity : AppCompatActivity() {
                 AppPreferences.KEY_AUTO_ENHANCE -> {
                     binding.switchAutoEnhance.isChecked = preferences.getAutoEnhance()
                 }
-
-                // Проверка наличия новых элементов перед их использованием
                 AppPreferences.KEY_AUTO_SAVE -> {
-                    if (this::binding.isInitialized && binding.switchAutoSave != null) {
-                        binding.switchAutoSave.isChecked = preferences.getAutoSave()
-                    }
+                    binding.switchAutoSave?.isChecked = preferences.getAutoSave()
                 }
                 AppPreferences.KEY_ASK_DOCUMENT_NAME -> {
-                    if (this::binding.isInitialized && binding.switchAskDocumentName != null) {
-                        binding.switchAskDocumentName.isChecked = preferences.getAskDocumentName()
-                    }
+                    binding.switchAskDocumentName?.isChecked = preferences.getAskDocumentName()
                 }
                 AppPreferences.KEY_ENABLE_OCR -> {
-                    if (this::binding.isInitialized && binding.switchEnableOcr != null) {
-                        binding.switchEnableOcr.isChecked = preferences.getEnableOcr()
-                    }
+                    binding.switchEnableOcr?.isChecked = preferences.getEnableOcr()
                 }
             }
         }
@@ -186,81 +164,69 @@ class SettingsActivity : AppCompatActivity() {
             preferences.setAutoEnhance(isChecked)
         }
 
-        // Проверяем наличие новых элементов перед установкой слушателей
-        if (this::binding.isInitialized) {
-            // Auto-save
-            if (binding.switchAutoSave != null) {
-                binding.switchAutoSave.setOnCheckedChangeListener { _, isChecked ->
-                    preferences.setAutoSave(isChecked)
-                    // If auto-save is enabled, ensure "ask for document name" is disabled
-                    if (isChecked && binding.switchAskDocumentName != null) {
-                        binding.switchAskDocumentName.isChecked = false
-                        preferences.setAskDocumentName(false)
-                    }
+        // Handle optional fields that might not exist in older layouts
+        // Auto-save
+        binding.switchAutoSave?.setOnCheckedChangeListener { _, isChecked ->
+            preferences.setAutoSave(isChecked)
+            // If auto-save is enabled, ensure "ask for document name" is disabled
+            if (isChecked) {
+                binding.switchAskDocumentName?.let { switch ->
+                    switch.isChecked = false
+                    preferences.setAskDocumentName(false)
                 }
             }
+        }
 
-            // Ask for document name
-            if (binding.switchAskDocumentName != null) {
-                binding.switchAskDocumentName.setOnCheckedChangeListener { _, isChecked ->
-                    preferences.setAskDocumentName(isChecked)
-                    // If ask for name is enabled, ensure auto-save is disabled
-                    if (isChecked && binding.switchAutoSave != null) {
-                        binding.switchAutoSave.isChecked = false
-                        preferences.setAutoSave(false)
-                    }
+        // Ask for document name
+        binding.switchAskDocumentName?.setOnCheckedChangeListener { _, isChecked ->
+            preferences.setAskDocumentName(isChecked)
+            // If ask for name is enabled, ensure auto-save is disabled
+            if (isChecked) {
+                binding.switchAutoSave?.let { switch ->
+                    switch.isChecked = false
+                    preferences.setAutoSave(false)
                 }
             }
+        }
 
-            // Enable OCR
-            if (binding.switchEnableOcr != null) {
-                binding.switchEnableOcr.setOnCheckedChangeListener { _, isChecked ->
-                    preferences.setEnableOcr(isChecked)
-                }
-            }
+        // Enable OCR
+        binding.switchEnableOcr?.setOnCheckedChangeListener { _, isChecked ->
+            preferences.setEnableOcr(isChecked)
+        }
 
-            // Clear cache
-            if (binding.clearCache != null) {
-                binding.clearCache.setOnClickListener {
-                    showClearCacheDialog()
-                }
-            }
+        // Clear cache
+        binding.clearCache?.setOnClickListener {
+            showClearCacheDialog()
+        }
 
-            // Privacy policy
-            if (binding.privacyPolicy != null) {
-                binding.privacyPolicy.setOnClickListener {
-                    // Open your privacy policy URL
-                    try {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com/privacy"))
-                        startActivity(intent)
-                    } catch (e: Exception) {
-                        Toast.makeText(this, getString(R.string.unable_to_open_link), Toast.LENGTH_SHORT).show()
-                    }
-                }
+        // Privacy policy
+        binding.privacyPolicy?.setOnClickListener {
+            // Open your privacy policy URL
+            try {
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com/privacy"))
+                startActivity(intent)
+            } catch (e: Exception) {
+                Toast.makeText(this, getString(R.string.unable_to_open_link), Toast.LENGTH_SHORT).show()
             }
+        }
 
-            // Rate app
-            if (binding.rateApp != null) {
-                binding.rateApp.setOnClickListener {
-                    try {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${packageName}")))
-                    } catch (e: Exception) {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=${packageName}")))
-                    }
-                }
+        // Rate app
+        binding.rateApp?.setOnClickListener {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${packageName}")))
+            } catch (e: Exception) {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=${packageName}")))
             }
+        }
 
-            // Share app
-            if (binding.shareApp != null) {
-                binding.shareApp.setOnClickListener {
-                    val shareIntent = Intent().apply {
-                        action = Intent.ACTION_SEND
-                        putExtra(Intent.EXTRA_TEXT, getString(R.string.share_app_text, "https://play.google.com/store/apps/details?id=${packageName}"))
-                        type = "text/plain"
-                    }
-                    startActivity(Intent.createChooser(shareIntent, getString(R.string.share_app)))
-                }
+        // Share app
+        binding.shareApp?.setOnClickListener {
+            val shareIntent = Intent().apply {
+                action = Intent.ACTION_SEND
+                putExtra(Intent.EXTRA_TEXT, getString(R.string.share_app_text, "https://play.google.com/store/apps/details?id=${packageName}"))
+                type = "text/plain"
             }
+            startActivity(Intent.createChooser(shareIntent, getString(R.string.share_app)))
         }
 
         // Default category selection

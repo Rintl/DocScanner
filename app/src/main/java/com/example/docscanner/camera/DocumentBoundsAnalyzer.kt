@@ -5,49 +5,62 @@ import android.media.Image
 import android.util.Log
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Анализатор изображений для простого определения границ документа
- * Использует заглушку вместо реальной обработки OpenCV
+ * Analyzer for detecting document boundaries in camera preview
  */
 class DocumentBoundsAnalyzer(
     private val listener: (List<PointF>?) -> Unit
 ) : ImageAnalysis.Analyzer {
 
     private var lastProcessTimeMs = 0L
-    private val processingInterval = 300L // Обрабатываем не чаще, чем раз в 300 мс
+    private val processingInterval = 300L // Process no more than once every 300ms
+    private val isProcessing = AtomicBoolean(false)
 
     @androidx.camera.core.ExperimentalGetImage
     override fun analyze(imageProxy: ImageProxy) {
         val currentTime = System.currentTimeMillis()
-        if (currentTime - lastProcessTimeMs < processingInterval) {
+
+        // Skip processing if we processed recently or if we're already processing
+        if (currentTime - lastProcessTimeMs < processingInterval || isProcessing.get()) {
             imageProxy.close()
             return
         }
 
         val mediaImage = imageProxy.image
-        if (mediaImage != null) {
-            try {
-                val corners = detectDocumentCorners(
-                    mediaImage.width,
-                    mediaImage.height,
-                    imageProxy.imageInfo.rotationDegrees
-                )
-                listener(corners)
-                lastProcessTimeMs = currentTime
-            } catch (e: Exception) {
-                Log.e(TAG, "Ошибка анализа изображения: ${e.message}")
-                // При ошибках очищаем границы, передавая null
-                listener(null)
-            }
+        if (mediaImage == null) {
+            imageProxy.close()
+            return
         }
 
-        imageProxy.close()
+        try {
+            isProcessing.set(true)
+
+            // Simple detection based on image dimensions and rotation
+            val corners = detectDocumentCorners(
+                mediaImage.width,
+                mediaImage.height,
+                imageProxy.imageInfo.rotationDegrees
+            )
+
+            // Update last processing time
+            lastProcessTimeMs = currentTime
+
+            // Notify listener with detected bounds
+            listener(corners)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error analyzing image: ${e.message}", e)
+            listener(null)
+        } finally {
+            isProcessing.set(false)
+            imageProxy.close()
+        }
     }
 
     /**
-     * Упрощенное обнаружение границ документа
-     * Возвращает прямоугольник с отступами от краев изображения
+     * Simple document bounds detection
+     * Returns rectangle with margins from image edges
      */
     private fun detectDocumentCorners(
         width: Int,
@@ -55,12 +68,12 @@ class DocumentBoundsAnalyzer(
         rotationDegrees: Int
     ): List<PointF> {
         try {
-            // Определяем размеры с учетом возможного поворота
+            // Determine dimensions accounting for rotation
             val imageWidth: Int
             val imageHeight: Int
 
             if (rotationDegrees == 90 || rotationDegrees == 270) {
-                // Поворот на 90 или 270 градусов меняет ширину и высоту местами
+                // Rotation 90/270 swaps width and height
                 imageWidth = height
                 imageHeight = width
             } else {
@@ -68,20 +81,19 @@ class DocumentBoundsAnalyzer(
                 imageHeight = height
             }
 
-            // Определяем смещение от краев (20% от размера)
+            // Calculate margin (20% from edges)
             val offsetX = imageWidth * 0.2f
             val offsetY = imageHeight * 0.2f
 
-            // Создаем прямоугольник, имитирующий документ
-            val docCorners = ArrayList<PointF>()
-            docCorners.add(PointF(offsetX, offsetY)) // Верхний левый
-            docCorners.add(PointF(imageWidth - offsetX, offsetY)) // Верхний правый
-            docCorners.add(PointF(imageWidth - offsetX, imageHeight - offsetY)) // Нижний правый
-            docCorners.add(PointF(offsetX, imageHeight - offsetY)) // Нижний левый
-
-            return docCorners
+            // Create rectangle simulating document bounds
+            return listOf(
+                PointF(offsetX, offsetY),                        // Top-left
+                PointF(imageWidth - offsetX, offsetY),           // Top-right
+                PointF(imageWidth - offsetX, imageHeight - offsetY), // Bottom-right
+                PointF(offsetX, imageHeight - offsetY)           // Bottom-left
+            )
         } catch (e: Exception) {
-            Log.e(TAG, "Ошибка при определении границ документа: ${e.message}")
+            Log.e(TAG, "Error detecting document bounds: ${e.message}", e)
             return emptyList()
         }
     }

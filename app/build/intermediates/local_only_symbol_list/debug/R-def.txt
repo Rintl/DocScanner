@@ -81,6 +81,7 @@ id captureButton
 id categoryColor
 id categoryName
 id categorySpinner
+id clearCache
 id colorPreview
 id defaultCategorySpinner
 id deleteButton
@@ -97,15 +98,21 @@ id imageView
 id keywordsEditField
 id logoImageView
 id manageCategories
+id privacyPolicy
 id progressBar
+id rateApp
 id recyclerViewCategories
 id rescanButton
 id saveButton
 id scrollView
+id shareApp
+id switchAskDocumentName
 id switchAutoDetectDocument
 id switchAutoEnhance
+id switchAutoSave
 id switchCameraButton
 id switchDarkMode
+id switchEnableOcr
 id switchHighQualityScan
 id switchUseFlash
 id switchUseGrid
@@ -114,6 +121,7 @@ id textPreview
 id titleEditField
 id titleTextView
 id toolbar
+id versionText
 id viewFinder
 layout activity_camera
 layout activity_document_edit

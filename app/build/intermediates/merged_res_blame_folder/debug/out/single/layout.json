@@ -4,31 +4,35 @@
         "source": "com.example.docscanner.app-main-74:/layout/activity_settings.xml"
     },
     {
-        "merged": "com.example.docscanner.app-mergeDebugResources-71:/layout/activity_splash.xml",
-        "source": "com.example.docscanner.app-main-74:/layout/activity_splash.xml"
+        "merged": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-mergeDebugResources-71:\\layout\\activity_settings.xml",
+        "source": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-main-74:\\layout\\activity_settings.xml"
     },
     {
-        "merged": "com.example.docscanner.app-mergeDebugResources-71:/layout/fragment_categories_dialog.xml",
-        "source": "com.example.docscanner.app-main-74:/layout/fragment_categories_dialog.xml"
+        "merged": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-mergeDebugResources-71:\\layout\\fragment_categories_dialog.xml",
+        "source": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-main-74:\\layout\\fragment_categories_dialog.xml"
     },
     {
-        "merged": "com.example.docscanner.app-mergeDebugResources-71:/layout/activity_document_edit.xml",
-        "source": "com.example.docscanner.app-main-74:/layout/activity_document_edit.xml"
+        "merged": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-mergeDebugResources-71:\\layout\\activity_camera.xml",
+        "source": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-main-74:\\layout\\activity_camera.xml"
     },
     {
-        "merged": "com.example.docscanner.app-mergeDebugResources-71:/layout/activity_image_preview.xml",
-        "source": "com.example.docscanner.app-main-74:/layout/activity_image_preview.xml"
+        "merged": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-mergeDebugResources-71:\\layout\\activity_document_edit.xml",
+        "source": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-main-74:\\layout\\activity_document_edit.xml"
     },
     {
-        "merged": "com.example.docscanner.app-mergeDebugResources-71:/layout/dialog_add_edit_category.xml",
-        "source": "com.example.docscanner.app-main-74:/layout/dialog_add_edit_category.xml"
+        "merged": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-mergeDebugResources-71:\\layout\\activity_splash.xml",
+        "source": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-main-74:\\layout\\activity_splash.xml"
     },
     {
-        "merged": "com.example.docscanner.app-mergeDebugResources-71:/layout/item_category.xml",
-        "source": "com.example.docscanner.app-main-74:/layout/item_category.xml"
+        "merged": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-mergeDebugResources-71:\\layout\\activity_image_preview.xml",
+        "source": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-main-74:\\layout\\activity_image_preview.xml"
     },
     {
-        "merged": "com.example.docscanner.app-mergeDebugResources-71:/layout/activity_camera.xml",
-        "source": "com.example.docscanner.app-main-74:/layout/activity_camera.xml"
+        "merged": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-mergeDebugResources-71:\\layout\\dialog_add_edit_category.xml",
+        "source": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-main-74:\\layout\\dialog_add_edit_category.xml"
+    },
+    {
+        "merged": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-mergeDebugResources-71:\\layout\\item_category.xml",
+        "source": "C:\\Users\\rinat\\.gradle\\daemon\\8.6\\com.example.docscanner.app-main-74:\\layout\\item_category.xml"
     }
 ]

@@ -16,7 +16,6 @@ import com.example.docscanner.data.AppPreferences
 import com.example.docscanner.databinding.ActivityCameraBinding
 import com.example.docscanner.preview.ImagePreviewActivity
 import com.example.docscanner.ui.camera.DocumentBoundsAnalyzer
-import com.example.docscanner.ui.camera.GridOverlayView
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*
@@ -33,6 +32,7 @@ class CameraActivity : AppCompatActivity() {
     private var lensFacing = CameraSelector.LENS_FACING_BACK
     private var flashMode = ImageCapture.FLASH_MODE_OFF
     private var cameraProvider: ProcessCameraProvider? = null
+    private var camera: Camera? = null
 
     // Launch gallery to pick image
     private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
@@ -125,24 +125,29 @@ class CameraActivity : AppCompatActivity() {
         val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
 
         cameraProviderFuture.addListener({
-            // Get camera provider
-            cameraProvider = cameraProviderFuture.get()
+            try {
+                // Get camera provider
+                cameraProvider = cameraProviderFuture.get()
 
-            // Setup camera parameters
-            lensFacing = CameraSelector.LENS_FACING_BACK
+                // Setup camera parameters
+                lensFacing = CameraSelector.LENS_FACING_BACK
 
-            // Initialize flash mode
-            flashMode = if (preferences.getUseFlash()) {
-                binding.flashButton.setImageResource(R.drawable.ic_flash_on)
-                ImageCapture.FLASH_MODE_ON
-            } else {
-                binding.flashButton.setImageResource(R.drawable.ic_flash_off)
-                ImageCapture.FLASH_MODE_OFF
+                // Initialize flash mode
+                flashMode = if (preferences.getUseFlash()) {
+                    binding.flashButton.setImageResource(R.drawable.ic_flash_on)
+                    ImageCapture.FLASH_MODE_ON
+                } else {
+                    binding.flashButton.setImageResource(R.drawable.ic_flash_off)
+                    ImageCapture.FLASH_MODE_OFF
+                }
+
+                // Bind camera use cases
+                bindCameraUseCases()
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to start camera: ${e.message}", e)
+                Toast.makeText(this, "Failed to start camera", Toast.LENGTH_SHORT).show()
+                finish()
             }
-
-            // Bind camera use cases
-            bindCameraUseCases()
-
         }, ContextCompat.getMainExecutor(this))
     }
 
@@ -167,6 +172,12 @@ class CameraActivity : AppCompatActivity() {
 
             // Setup image capture
             imageCapture = ImageCapture.Builder()
+                .setCaptureMode(
+                    if (preferences.getHighQualityScan())
+                        ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY
+                    else
+                        ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY
+                )
                 .setTargetRotation(binding.viewFinder.display.rotation)
                 .setFlashMode(flashMode)
                 .build()
@@ -178,13 +189,15 @@ class CameraActivity : AppCompatActivity() {
                     .build()
                     .also { analysis ->
                         analysis.setAnalyzer(cameraExecutor, DocumentBoundsAnalyzer { bounds ->
-                            binding.documentOverlay.setBounds(bounds)
+                            runOnUiThread {
+                                binding.documentOverlay.setBounds(bounds)
+                            }
                         })
                     }
             } else null
 
             // Bind use cases to lifecycle
-            if (imageAnalyzer != null) {
+            camera = if (imageAnalyzer != null) {
                 cameraProvider.bindToLifecycle(
                     this, cameraSelector, preview, imageCapture, imageAnalyzer
                 )
@@ -242,24 +255,29 @@ class CameraActivity : AppCompatActivity() {
     }
 
     private fun processUri(uri: Uri) {
-        // Copy selected image to temp file
-        val photoFile = createTempImageFile()
-        val outputStream = contentResolver.openOutputStream(Uri.fromFile(photoFile))
-        val inputStream = contentResolver.openInputStream(uri)
+        try {
+            // Copy selected image to temp file
+            val photoFile = createTempImageFile()
+            val outputStream = contentResolver.openOutputStream(Uri.fromFile(photoFile))
+            val inputStream = contentResolver.openInputStream(uri)
 
-        if (inputStream != null && outputStream != null) {
-            inputStream.copyTo(outputStream)
-            inputStream.close()
-            outputStream.close()
+            if (inputStream != null && outputStream != null) {
+                inputStream.copyTo(outputStream)
+                inputStream.close()
+                outputStream.close()
 
-            // Launch preview activity
-            val savedUri = Uri.fromFile(photoFile)
-            val intent = Intent(this, ImagePreviewActivity::class.java).apply {
-                putExtra(ImagePreviewActivity.EXTRA_IMAGE_URI, savedUri.toString())
+                // Launch preview activity
+                val savedUri = Uri.fromFile(photoFile)
+                val intent = Intent(this, ImagePreviewActivity::class.java).apply {
+                    putExtra(ImagePreviewActivity.EXTRA_IMAGE_URI, savedUri.toString())
+                }
+                startActivity(intent)
+            } else {
+                Toast.makeText(this, "Failed to process image", Toast.LENGTH_SHORT).show()
             }
-            startActivity(intent)
-        } else {
-            Toast.makeText(this, "Failed to process image", Toast.LENGTH_SHORT).show()
+        } catch (e: Exception) {
+            Log.e(TAG, "Error processing URI: ${e.message}", e)
+            Toast.makeText(this, "Error processing image", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -278,6 +296,24 @@ class CameraActivity : AppCompatActivity() {
 
     private fun updateGridVisibility() {
         binding.gridOverlay.visibility = if (preferences.getUseGrid()) View.VISIBLE else View.GONE
+    }
+
+    override fun onPause() {
+        super.onPause()
+        // Make sure we don't leave the camera running when paused
+        try {
+            cameraProvider?.unbindAll()
+        } catch (e: Exception) {
+            Log.e(TAG, "Error unbinding camera use cases: ${e.message}")
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Restart camera when activity resumes
+        if (cameraProvider != null) {
+            bindCameraUseCases()
+        }
     }
 
     override fun onDestroy() {

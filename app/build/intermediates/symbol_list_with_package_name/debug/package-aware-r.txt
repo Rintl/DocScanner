@@ -3276,6 +3276,7 @@ id checkbox
 id checked
 id chronometer
 id circle_center
+id clearCache
 id clear_text
 id clip_horizontal
 id clip_vertical
@@ -3535,10 +3536,12 @@ id pooling_container_listener_holder_tag
 id position
 id postLayout
 id pressed
+id privacyPolicy
 id progressBar
 id progress_circular
 id progress_horizontal
 id radio
+id rateApp
 id ratio
 id rectangles
 id recyclerViewCategories
@@ -3589,6 +3592,7 @@ id search_voice_btn
 id select_dialog_listview
 id selected
 id selection_type
+id shareApp
 id sharedValueSet
 id sharedValueUnset
 id shortcut
@@ -3627,10 +3631,13 @@ id stretch
 id submenuarrow
 id submit_area
 id supportScrollUp
+id switchAskDocumentName
 id switchAutoDetectDocument
 id switchAutoEnhance
+id switchAutoSave
 id switchCameraButton
 id switchDarkMode
+id switchEnableOcr
 id switchHighQualityScan
 id switchUseFlash
 id switchUseGrid
@@ -3690,6 +3697,7 @@ id uniform
 id unlabeled
 id up
 id useLogo
+id versionText
 id vertical_only
 id viewFinder
 id view_offset_helper

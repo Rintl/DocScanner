@@ -6,23 +6,13 @@ import com.example.docscanner.data.AppPreferences
 
 class DocScannerApplication : Application() {
 
-    init {
-        // Инициализация OpenCV при создании приложения
-        try {
-            System.loadLibrary("opencv_java4")
-            android.util.Log.d("OpenCV", "OpenCV успешно инициализирован")
-        } catch (e: Exception) {
-            android.util.Log.e("OpenCV", "Ошибка инициализации OpenCV: ${e.message}")
-        }
-    }
-
     override fun onCreate() {
         super.onCreate()
 
-        // Initialize preferences
+        // Инициализация настроек
         val preferences = AppPreferences(this)
 
-        // Apply theme based on saved preference
+        // Применяем тему в зависимости от сохранённых настроек
         if (preferences.getDarkMode()) {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         } else {

@@ -4,17 +4,17 @@ import android.graphics.PointF
 import android.util.Log
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
-import java.nio.ByteBuffer
 
 /**
- * Image analyzer for document boundary detection with JavaCV
+ * Анализатор изображений для определения границ документа
+ * В будущем здесь будет использоваться JavaCV для точного определения границ
  */
 class DocumentBoundsAnalyzer(
     private val listener: (List<PointF>?) -> Unit
 ) : ImageAnalysis.Analyzer {
 
     private var lastProcessTimeMs = 0L
-    private val processingInterval = 500L // Process no more than once every 500ms
+    private val processingInterval = 500L // Обрабатываем не чаще, чем раз в 500 мс
 
     @androidx.camera.core.ExperimentalGetImage
     override fun analyze(imageProxy: ImageProxy) {
@@ -27,22 +27,16 @@ class DocumentBoundsAnalyzer(
         val mediaImage = imageProxy.image
         if (mediaImage != null) {
             try {
-                // Convert image to ByteBuffer
-                val buffer = ByteBuffer.allocate(mediaImage.width * mediaImage.height * 3)
-                // Logic for converting image to buffer would go here
-                // Simplified in this version
-
+                // Пока просто используем заглушку для определения углов документа
                 val corners = detectDocumentCorners(
-                    buffer,
                     mediaImage.width,
-                    mediaImage.height,
-                    imageProxy.imageInfo.rotationDegrees
+                    mediaImage.height
                 )
 
                 listener(corners)
                 lastProcessTimeMs = currentTime
             } catch (e: Exception) {
-                Log.e(TAG, "Image analysis error: ${e.message}")
+                Log.e(TAG, "Ошибка анализа изображения: ${e.message}")
             }
         }
 
@@ -50,16 +44,14 @@ class DocumentBoundsAnalyzer(
     }
 
     private fun detectDocumentCorners(
-        buffer: ByteBuffer,
         width: Int,
-        height: Int,
-        rotation: Int
+        height: Int
     ): List<PointF>? {
         try {
-            // Simplified version returning a rectangle's corners
-            // Real implementation would require full OpenCV/JavaCV access
+            // Упрощенная версия, возвращающая углы прямоугольника
+            // В будущей реализации будет использоваться JavaCV
 
-            // Create four corners of a rectangle
+            // Создаем четыре угла прямоугольника
             val margin = 100f
             val docCorners = ArrayList<PointF>()
             docCorners.add(PointF(margin, margin))
@@ -69,7 +61,7 @@ class DocumentBoundsAnalyzer(
 
             return docCorners
         } catch (e: Exception) {
-            Log.e(TAG, "Image processing error: ${e.message}")
+            Log.e(TAG, "Ошибка обработки изображения: ${e.message}")
             return null
         }
     }

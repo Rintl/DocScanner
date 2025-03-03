@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import android.util.Log
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -16,6 +17,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         private const val TABLE_CATEGORIES = "Categories"
         private const val TABLE_TAGS = "Tags"
         private const val TABLE_DOCUMENT_TAGS = "DocumentTags"
+        private const val TAG = "DatabaseHelper"
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -72,19 +74,24 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         db.execSQL(createDocumentTagsTable)
 
         // Create FTS table for full-text search
-        val createFtsTable = """
-            CREATE VIRTUAL TABLE Documents_fts USING fts5(
-                title, 
-                text_content, 
-                keywords,
-                content='$TABLE_DOCUMENTS',
-                content_rowid='id'
-            )
-        """.trimIndent()
-        db.execSQL(createFtsTable)
+        try {
+            // Используем FTS4 вместо FTS5 для лучшей совместимости
+            val createFtsTable = """
+                CREATE VIRTUAL TABLE Documents_fts USING fts4(
+                    title, 
+                    text_content, 
+                    keywords,
+                    content='$TABLE_DOCUMENTS',
+                    content_rowid='id'
+                )
+            """.trimIndent()
+            db.execSQL(createFtsTable)
 
-        // Create triggers to keep FTS table in sync
-        createFtsTriggers(db)
+            // Create triggers to keep FTS table in sync
+            createFtsTriggers(db)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to create FTS table: ${e.message}")
+        }
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -196,32 +203,38 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
     }
 
     private fun createFtsTriggers(db: SQLiteDatabase) {
-        // Insert trigger
-        db.execSQL("""
-            CREATE TRIGGER documents_ai AFTER INSERT ON $TABLE_DOCUMENTS BEGIN
-                INSERT INTO Documents_fts(rowid, title, text_content, keywords)
-                VALUES (new.id, new.title, new.text_content, new.keywords);
-            END
-        """.trimIndent())
+        try {
+            // Insert trigger
+            db.execSQL("""
+                CREATE TRIGGER documents_ai AFTER INSERT ON $TABLE_DOCUMENTS BEGIN
+                    INSERT INTO Documents_fts(rowid, title, text_content, keywords)
+                    VALUES (new.id, new.title, new.text_content, new.keywords);
+                END
+            """.trimIndent())
 
-        // Delete trigger
-        db.execSQL("""
-            CREATE TRIGGER documents_ad AFTER DELETE ON $TABLE_DOCUMENTS BEGIN
-                INSERT INTO Documents_fts(Documents_fts, rowid, title, text_content, keywords)
-                VALUES('delete', old.id, old.title, old.text_content, old.keywords);
-            END
-        """.trimIndent())
+            // Delete trigger
+            db.execSQL("""
+                CREATE TRIGGER documents_ad AFTER DELETE ON $TABLE_DOCUMENTS BEGIN
+                    INSERT INTO Documents_fts(Documents_fts, rowid, title, text_content, keywords)
+                    VALUES('delete', old.id, old.title, old.text_content, old.keywords);
+                END
+            """.trimIndent())
 
-        // Update trigger
-        db.execSQL("""
-            CREATE TRIGGER documents_au AFTER UPDATE ON $TABLE_DOCUMENTS BEGIN
-                INSERT INTO Documents_fts(Documents_fts, rowid, title, text_content, keywords)
-                VALUES('delete', old.id, old.title, old.text_content, old.keywords);
-                INSERT INTO Documents_fts(rowid, title, text_content, keywords)
-                VALUES (new.id, new.title, new.text_content, new.keywords);
-            END
-        """.trimIndent())
+            // Update trigger
+            db.execSQL("""
+                CREATE TRIGGER documents_au AFTER UPDATE ON $TABLE_DOCUMENTS BEGIN
+                    INSERT INTO Documents_fts(Documents_fts, rowid, title, text_content, keywords)
+                    VALUES('delete', old.id, old.title, old.text_content, old.keywords);
+                    INSERT INTO Documents_fts(rowid, title, text_content, keywords)
+                    VALUES (new.id, new.title, new.text_content, new.keywords);
+                END
+            """.trimIndent())
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to create FTS triggers: ${e.message}")
+        }
     }
+
+    // Методы для документов
 
     fun addDocument(title: String, categoryId: Long, textContent: String, imagePath: String, keywords: String): Long {
         val db = writableDatabase
@@ -369,72 +382,90 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         val documents = mutableListOf<Document>()
         val db = readableDatabase
 
-        // Prepare query parameters
-        val searchTerms = query.split(" ").filter { it.isNotEmpty() }
-            .joinToString(" OR ", prefix = "(", postfix = ")*")
+        try {
+            // Prepare query parameters
+            val searchTerms = query.split(" ").filter { it.isNotEmpty() }
+                .joinToString(" OR ", prefix = "(", postfix = ")*")
 
-        // Build the base query
-        var sqlQuery = """
-            SELECT d.id, d.title, c.name, d.text_content, d.image_path, d.date, d.date_modified, 
-                   d.keywords, d.is_favorite, d.is_archived, c.color
-            FROM $TABLE_DOCUMENTS d
-            INNER JOIN $TABLE_CATEGORIES c ON d.category_id = c.id
-            WHERE d.is_archived = 0 AND d.id IN (
-                SELECT rowid FROM Documents_fts WHERE Documents_fts MATCH ?
-            )
-        """.trimIndent()
+            // Build the base query
+            var sqlQuery = """
+                SELECT d.id, d.title, c.name, d.text_content, d.image_path, d.date, d.date_modified, 
+                       d.keywords, d.is_favorite, d.is_archived, c.color
+                FROM $TABLE_DOCUMENTS d
+                INNER JOIN $TABLE_CATEGORIES c ON d.category_id = c.id
+                WHERE d.is_archived = 0
+            """.trimIndent()
 
-        // Add filters if present
-        val args = mutableListOf<String>(searchTerms)
+            val args = mutableListOf<String>()
 
-        // Category filter
-        if (filterOptions.containsKey("categoryId")) {
-            sqlQuery += " AND d.category_id = ?"
-            args.add(filterOptions["categoryId"].toString())
-        }
+            // Добавляем поиск по FTS только если запрос непустой
+            if (query.isNotBlank()) {
+                try {
+                    sqlQuery += " AND d.id IN (SELECT rowid FROM Documents_fts WHERE Documents_fts MATCH ?)"
+                    args.add(searchTerms)
+                } catch (e: Exception) {
+                    Log.e(TAG, "FTS search failed, falling back to LIKE: ${e.message}")
+                    // Если FTS не работает, используем LIKE
+                    sqlQuery += " AND (d.title LIKE ? OR d.text_content LIKE ? OR d.keywords LIKE ?)"
+                    val likeParam = "%$query%"
+                    args.add(likeParam)
+                    args.add(likeParam)
+                    args.add(likeParam)
+                }
+            }
 
-        // Favorite filter
-        if (filterOptions.containsKey("isFavorite") && filterOptions["isFavorite"] as Boolean) {
-            sqlQuery += " AND d.is_favorite = 1"
-        }
+            // Category filter
+            if (filterOptions.containsKey("categoryId")) {
+                sqlQuery += " AND d.category_id = ?"
+                args.add(filterOptions["categoryId"].toString())
+            }
 
-        // Date range filter
-        if (filterOptions.containsKey("dateFrom")) {
-            sqlQuery += " AND d.date >= ?"
-            args.add(filterOptions["dateFrom"].toString())
-        }
+            // Favorite filter
+            if (filterOptions.containsKey("isFavorite") && filterOptions["isFavorite"] as Boolean) {
+                sqlQuery += " AND d.is_favorite = 1"
+            }
 
-        if (filterOptions.containsKey("dateTo")) {
-            sqlQuery += " AND d.date <= ?"
-            args.add(filterOptions["dateTo"].toString())
-        }
+            // Date range filter
+            if (filterOptions.containsKey("dateFrom")) {
+                sqlQuery += " AND d.date >= ?"
+                args.add(filterOptions["dateFrom"].toString())
+            }
 
-        // Add order by clause
-        val sortBy = filterOptions["sortBy"]?.toString() ?: "date_modified"
-        val sortDirection = filterOptions["sortDirection"]?.toString() ?: "DESC"
-        sqlQuery += " ORDER BY d.$sortBy $sortDirection"
+            if (filterOptions.containsKey("dateTo")) {
+                sqlQuery += " AND d.date <= ?"
+                args.add(filterOptions["dateTo"].toString())
+            }
 
-        // Execute query
-        val cursor = db.rawQuery(sqlQuery, args.toTypedArray())
+            // Add order by clause
+            val sortBy = filterOptions["sortBy"]?.toString() ?: "date_modified"
+            val sortDirection = filterOptions["sortDirection"]?.toString() ?: "DESC"
+            sqlQuery += " ORDER BY d.$sortBy $sortDirection"
 
-        while (cursor.moveToNext()) {
-            documents.add(
-                Document(
-                    id = cursor.getLong(0),
-                    title = cursor.getString(1),
-                    category = cursor.getString(2),
-                    textContent = cursor.getString(3),
-                    imagePath = cursor.getString(4),
-                    date = cursor.getString(5),
-                    dateModified = cursor.getString(6),
-                    keywords = cursor.getString(7),
-                    isFavorite = cursor.getInt(8) == 1,
-                    isArchived = cursor.getInt(9) == 1,
-                    categoryColor = cursor.getString(10)
+            // Execute query
+            val cursor = db.rawQuery(sqlQuery, args.toTypedArray())
+
+            while (cursor.moveToNext()) {
+                documents.add(
+                    Document(
+                        id = cursor.getLong(0),
+                        title = cursor.getString(1),
+                        category = cursor.getString(2),
+                        textContent = cursor.getString(3),
+                        imagePath = cursor.getString(4),
+                        date = cursor.getString(5),
+                        dateModified = cursor.getString(6),
+                        keywords = cursor.getString(7),
+                        isFavorite = cursor.getInt(8) == 1,
+                        isArchived = cursor.getInt(9) == 1,
+                        categoryColor = cursor.getString(10)
+                    )
                 )
-            )
+            }
+            cursor.close()
+        } catch (e: Exception) {
+            Log.e(TAG, "Search error: ${e.message}")
         }
-        cursor.close()
+
         return documents
     }
 
@@ -520,7 +551,8 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         return document
     }
 
-    // Category methods
+    // Методы для категорий
+
     fun getAllCategories(): List<Category> {
         val categories = mutableListOf<Category>()
         val db = readableDatabase
@@ -574,7 +606,8 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         return db.delete(TABLE_CATEGORIES, "id = ?", arrayOf(id.toString()))
     }
 
-    // Tag methods
+    // Методы для тегов и связей
+
     fun getAllTags(): List<Tag> {
         val tags = mutableListOf<Tag>()
         val db = readableDatabase

@@ -101,16 +101,14 @@ dependencies {
     // ML Kit для OCR
     implementation("com.google.mlkit:text-recognition:16.0.0")
 
-    // JavaCV и OpenCV с правильными классификаторами
+    // JavaCV с правильными зависимостями
     implementation("org.bytedeco:javacv:1.5.9")
-    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-arm") // Для armeabi-v7a
-    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-arm64") // Для arm64-v8a
-    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-x86") // Для x86
-    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-x86_64") // Для x86_64
-    implementation("org.bytedeco:openblas:0.3.21-1.5.9:android-arm64")
-    implementation("org.bytedeco:openblas:0.3.21-1.5.9:android-x86_64")
-    implementation("org.bytedeco:openblas:0.3.21-1.5.9:android-arm")
-    implementation("org.bytedeco:openblas:0.3.21-1.5.9:android-x86")
+
+    // Платформенно-специфические библиотеки для Android (правильный формат)
+    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-arm64")
+    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-arm")
+    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-x86")
+    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-x86_64")
 
     // ExifInterface для работы с метаданными изображений
     implementation("androidx.exifinterface:exifinterface:1.3.6")

@@ -1,13 +1,10 @@
-#Mon Mar 03 14:48:45 YEKT 2025
+#Mon Mar 03 15:25:47 YEKT 2025
 base.0=C\:\\Users\\rinat\\AndroidStudioProjects\\docscanner\\app\\build\\intermediates\\dex\\debugAndroidTest\\mergeExtDexDebugAndroidTest\\classes.dex
 base.1=C\:\\Users\\rinat\\AndroidStudioProjects\\docscanner\\app\\build\\intermediates\\dex\\debugAndroidTest\\mergeProjectDexDebugAndroidTest\\0\\classes.dex
-base.2=C\:\\Users\\rinat\\AndroidStudioProjects\\docscanner\\app\\build\\intermediates\\dex\\debugAndroidTest\\mergeProjectDexDebugAndroidTest\\10\\classes.dex
-base.3=C\:\\Users\\rinat\\AndroidStudioProjects\\docscanner\\app\\build\\intermediates\\dex\\debugAndroidTest\\mergeProjectDexDebugAndroidTest\\7\\classes.dex
+base.2=C\:\\Users\\rinat\\AndroidStudioProjects\\docscanner\\app\\build\\intermediates\\dex\\debugAndroidTest\\mergeProjectDexDebugAndroidTest\\7\\classes.dex
 path.0=classes.dex
 path.1=0/classes.dex
-path.2=10/classes.dex
-path.3=7/classes.dex
+path.2=7/classes.dex
 renamed.0=classes.dex
 renamed.1=classes2.dex
 renamed.2=classes3.dex
-renamed.3=classes4.dex

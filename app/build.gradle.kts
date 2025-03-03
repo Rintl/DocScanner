@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.docscanner"
-        minSdk = 26 // Повысили до 26 для поддержки MethodHandle
+        minSdk = 26
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
@@ -19,7 +19,6 @@ android {
             useSupportLibrary = true
         }
 
-        // Для поддержки нативных библиотек JavaCV
         ndk {
             abiFilters.add("armeabi-v7a")
             abiFilters.add("arm64-v8a")
@@ -41,6 +40,7 @@ android {
     buildFeatures {
         compose = true
         viewBinding = true
+        buildConfig = false
     }
 
     composeOptions {
@@ -56,11 +56,9 @@ android {
         jvmTarget = "17"
     }
 
-    // Исправлено: packagingOptions изменено на packaging
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
-            // Исключения для предотвращения конфликтов в JavaCV
             excludes += "META-INF/DEPENDENCIES"
             excludes += "META-INF/LICENSE"
             excludes += "META-INF/LICENSE.txt"
@@ -70,7 +68,6 @@ android {
             excludes += "META-INF/notice.txt"
             excludes += "META-INF/INDEX.LIST"
         }
-        // Нужно для JavaCV
         jniLibs {
             useLegacyPackaging = true
         }
@@ -93,7 +90,7 @@ dependencies {
     implementation("androidx.compose.runtime:runtime-livedata:1.5.4")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2")
     implementation("androidx.navigation:navigation-compose:2.7.4")
-    implementation("androidx.compose.material:material-icons-extended:1.5.4") // Добавили иконки расширенные
+    implementation("androidx.compose.material:material-icons-extended:1.5.4")
 
     // CameraX
     implementation("androidx.camera:camera-core:1.3.0")
@@ -104,13 +101,16 @@ dependencies {
     // ML Kit для OCR
     implementation("com.google.mlkit:text-recognition:16.0.0")
 
-    // JavaCV вместо OpenCV
+    // JavaCV и OpenCV с правильными классификаторами
     implementation("org.bytedeco:javacv:1.5.9")
-    implementation("org.bytedeco:opencv:4.7.0-1.5.9")
-    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-arm64")
-    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-x86_64")
+    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-arm") // Для armeabi-v7a
+    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-arm64") // Для arm64-v8a
+    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-x86") // Для x86
+    implementation("org.bytedeco:opencv:4.7.0-1.5.9:android-x86_64") // Для x86_64
     implementation("org.bytedeco:openblas:0.3.21-1.5.9:android-arm64")
     implementation("org.bytedeco:openblas:0.3.21-1.5.9:android-x86_64")
+    implementation("org.bytedeco:openblas:0.3.21-1.5.9:android-arm")
+    implementation("org.bytedeco:openblas:0.3.21-1.5.9:android-x86")
 
     // ExifInterface для работы с метаданными изображений
     implementation("androidx.exifinterface:exifinterface:1.3.6")

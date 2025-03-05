@@ -1,7 +1,10 @@
 package com.example.docscanner.camera
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -12,11 +15,12 @@ import androidx.camera.core.*
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import com.example.docscanner.R
-import com.example.docscanner.data.AppPreferences
+import data.AppPreferences
 import com.example.docscanner.databinding.ActivityCameraBinding
-import com.example.docscanner.preview.ImagePreviewActivity
+import ui.preview.ImagePreviewActivity
 import com.example.docscanner.ui.camera.DocumentBoundsAnalyzer
 import java.io.File
+import java.io.FileOutputStream
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.ExecutorService
@@ -34,15 +38,25 @@ class CameraActivity : AppCompatActivity() {
     private var cameraProvider: ProcessCameraProvider? = null
     private var camera: Camera? = null
 
+    private var isTakingPicture = false
+
     // Launch gallery to pick image
     private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         uri?.let { processUri(it) }
     }
 
     // Request camera permission
-    private val requestCameraPermission =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
-            if (isGranted) {
+    private val requestPermissions =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
+            var allGranted = true
+            permissions.entries.forEach {
+                if (!it.value) {
+                    allGranted = false
+                    return@forEach
+                }
+            }
+
+            if (allGranted) {
                 startCamera()
             } else {
                 Toast.makeText(
@@ -63,17 +77,43 @@ class CameraActivity : AppCompatActivity() {
         outputDirectory = getOutputDirectory()
         cameraExecutor = Executors.newSingleThreadExecutor()
 
-        // Request camera permission
-        requestCameraPermission.launch(android.Manifest.permission.CAMERA)
+        // Request necessary permissions
+        requestRequiredPermissions()
 
         // Setup UI buttons
         setupUI()
     }
 
+    private fun requestRequiredPermissions() {
+        val permissionsToRequest = mutableListOf(
+            Manifest.permission.CAMERA
+        )
+
+        // Add storage permissions based on Android version
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
+            permissionsToRequest.add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            permissionsToRequest.add(Manifest.permission.READ_EXTERNAL_STORAGE)
+        }
+
+        // Check if any permissions need to be requested
+        val permissionsToRequestFiltered = permissionsToRequest.filter {
+            ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
+        }
+
+        if (permissionsToRequestFiltered.isNotEmpty()) {
+            requestPermissions.launch(permissionsToRequestFiltered.toTypedArray())
+        } else {
+            // All permissions already granted
+            startCamera()
+        }
+    }
+
     private fun setupUI() {
         // Capture button
         binding.captureButton.setOnClickListener {
-            takePicture()
+            if (!isTakingPicture) {
+                takePicture()
+            }
         }
 
         // Camera switch button
@@ -145,7 +185,7 @@ class CameraActivity : AppCompatActivity() {
                 bindCameraUseCases()
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to start camera: ${e.message}", e)
-                Toast.makeText(this, "Failed to start camera", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Failed to start camera: ${e.message}", Toast.LENGTH_SHORT).show()
                 finish()
             }
         }, ContextCompat.getMainExecutor(this))
@@ -206,92 +246,159 @@ class CameraActivity : AppCompatActivity() {
                     this, cameraSelector, preview, imageCapture
                 )
             }
+
+            Log.d(TAG, "Camera use cases bound successfully")
         } catch (e: Exception) {
             Log.e(TAG, "Use case binding failed: ${e.message}", e)
-            Toast.makeText(this, "Failed to initialize camera", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Failed to initialize camera: ${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun takePicture() {
         val imageCapture = imageCapture ?: return
 
-        // Create temp file for photo
-        val photoFile = createTempImageFile()
+        // Prevent multiple taps
+        if (isTakingPicture) return
+        isTakingPicture = true
 
-        // Setup output options
-        val outputOptions = ImageCapture.OutputFileOptions.Builder(photoFile).build()
+        try {
+            // Create temp file for photo
+            val photoFile = createTempImageFile()
+            Log.d(TAG, "Saving photo to: ${photoFile.absolutePath}")
 
-        // Show loading indicator
-        binding.progressBar.visibility = View.VISIBLE
+            // Setup output options
+            val outputOptions = ImageCapture.OutputFileOptions.Builder(photoFile).build()
 
-        // Take picture
-        imageCapture.takePicture(
-            outputOptions,
-            ContextCompat.getMainExecutor(this),
-            object : ImageCapture.OnImageSavedCallback {
-                override fun onImageSaved(output: ImageCapture.OutputFileResults) {
-                    binding.progressBar.visibility = View.GONE
+            // Show loading indicator
+            binding.progressBar.visibility = View.VISIBLE
 
-                    val savedUri = output.savedUri ?: Uri.fromFile(photoFile)
+            // Take picture
+            imageCapture.takePicture(
+                outputOptions,
+                ContextCompat.getMainExecutor(this),
+                object : ImageCapture.OnImageSavedCallback {
+                    override fun onImageSaved(output: ImageCapture.OutputFileResults) {
+                        binding.progressBar.visibility = View.GONE
+                        isTakingPicture = false
 
-                    // Launch preview activity
-                    val intent = Intent(this@CameraActivity, ImagePreviewActivity::class.java).apply {
-                        putExtra(ImagePreviewActivity.EXTRA_IMAGE_URI, savedUri.toString())
+                        val savedUri = output.savedUri ?: Uri.fromFile(photoFile)
+                        Log.d(TAG, "Photo saved successfully at URI: $savedUri")
+
+                        try {
+                            // Launch preview activity
+                            val intent = Intent(this@CameraActivity, ImagePreviewActivity::class.java).apply {
+                                putExtra(ImagePreviewActivity.EXTRA_IMAGE_URI, savedUri.toString())
+                            }
+                            startActivity(intent)
+                        } catch (e: Exception) {
+                            Log.e(TAG, "Error starting preview activity: ${e.message}", e)
+                            Toast.makeText(
+                                this@CameraActivity,
+                                "Error previewing photo: ${e.message}",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
                     }
-                    startActivity(intent)
-                }
 
-                override fun onError(exception: ImageCaptureException) {
-                    binding.progressBar.visibility = View.GONE
-                    Log.e(TAG, "Photo capture failed: ${exception.message}", exception)
-                    Toast.makeText(
-                        this@CameraActivity,
-                        "Error saving photo: ${exception.message}",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    override fun onError(exception: ImageCaptureException) {
+                        binding.progressBar.visibility = View.GONE
+                        isTakingPicture = false
+
+                        Log.e(TAG, "Photo capture failed: ${exception.message}", exception)
+                        Toast.makeText(
+                            this@CameraActivity,
+                            "Error saving photo: ${exception.message}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 }
-            }
-        )
+            )
+        } catch (e: Exception) {
+            binding.progressBar.visibility = View.GONE
+            isTakingPicture = false
+
+            Log.e(TAG, "Error during photo capture: ${e.message}", e)
+            Toast.makeText(this, "Error taking photo: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun processUri(uri: Uri) {
+        binding.progressBar.visibility = View.VISIBLE
+
         try {
             // Copy selected image to temp file
             val photoFile = createTempImageFile()
-            val outputStream = contentResolver.openOutputStream(Uri.fromFile(photoFile))
+            Log.d(TAG, "Processing image from gallery to: ${photoFile.absolutePath}")
+
+            val outputStream = FileOutputStream(photoFile)
             val inputStream = contentResolver.openInputStream(uri)
 
-            if (inputStream != null && outputStream != null) {
-                inputStream.copyTo(outputStream)
+            if (inputStream != null) {
+                val buffer = ByteArray(1024)
+                var bytesRead: Int
+                while (inputStream.read(buffer).also { bytesRead = it } != -1) {
+                    outputStream.write(buffer, 0, bytesRead)
+                }
+
                 inputStream.close()
+                outputStream.flush()
                 outputStream.close()
 
                 // Launch preview activity
                 val savedUri = Uri.fromFile(photoFile)
+                Log.d(TAG, "Gallery image processed successfully to URI: $savedUri")
+
                 val intent = Intent(this, ImagePreviewActivity::class.java).apply {
                     putExtra(ImagePreviewActivity.EXTRA_IMAGE_URI, savedUri.toString())
                 }
                 startActivity(intent)
             } else {
-                Toast.makeText(this, "Failed to process image", Toast.LENGTH_SHORT).show()
+                binding.progressBar.visibility = View.GONE
+                Log.e(TAG, "Failed to open input stream for gallery image")
+                Toast.makeText(this, "Failed to process image - couldn't read file", Toast.LENGTH_SHORT).show()
             }
         } catch (e: Exception) {
+            binding.progressBar.visibility = View.GONE
             Log.e(TAG, "Error processing URI: ${e.message}", e)
-            Toast.makeText(this, "Error processing image", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Error processing image: ${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun createTempImageFile(): File {
         val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
         val fileName = "SCAN_${timeStamp}.jpg"
-        return File(outputDirectory, fileName)
+        val file = File(outputDirectory, fileName)
+
+        // Ensure directory exists
+        if (!outputDirectory.exists()) {
+            outputDirectory.mkdirs()
+        }
+
+        // Create empty file
+        if (!file.exists()) {
+            file.createNewFile()
+        }
+
+        return file
     }
 
     private fun getOutputDirectory(): File {
+        // Try to use the external media directory first
         val mediaDir = externalMediaDirs.firstOrNull()?.let {
-            File(it, "DocScanner").apply { mkdirs() }
+            File(it, "DocScanner").apply {
+                if (!exists()) mkdirs()
+            }
         }
-        return if (mediaDir != null && mediaDir.exists()) mediaDir else filesDir
+
+        // If external media directory doesn't exist or can't be created,
+        // fall back to app's internal files directory
+        return if (mediaDir != null && mediaDir.exists()) {
+            Log.d(TAG, "Using external media directory: ${mediaDir.absolutePath}")
+            mediaDir
+        } else {
+            Log.d(TAG, "Using internal files directory: ${filesDir.absolutePath}")
+            filesDir
+        }
     }
 
     private fun updateGridVisibility() {
@@ -310,6 +417,9 @@ class CameraActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Reset taking picture flag
+        isTakingPicture = false
+
         // Restart camera when activity resumes
         if (cameraProvider != null) {
             bindCameraUseCases()

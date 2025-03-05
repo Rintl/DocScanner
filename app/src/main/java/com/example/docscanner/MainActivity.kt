@@ -30,7 +30,7 @@ import com.example.docscanner.ui.recent.RecentDocumentsScreen
 import com.example.docscanner.ui.search.SearchScreen
 import com.example.docscanner.ui.settings.SettingsActivity
 import com.example.docscanner.ui.theme.DocScannerTheme
-import com.example.docscanner.viewmodel.MainViewModel
+import ui.MainViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

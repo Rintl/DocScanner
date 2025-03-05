@@ -1,99 +1,159 @@
 package com.example.docscanner.utils
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.Matrix
+import android.graphics.*
 import android.net.Uri
 import android.util.Log
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.exifinterface.media.ExifInterface
-import com.example.docscanner.data.AppPreferences
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.IOException
-import java.util.Locale
+import java.security.MessageDigest
+import java.util.*
 import java.util.regex.Pattern
+import javax.inject.Inject
+import javax.inject.Singleton
 
-object OcrProcessor {
-    private const val TAG = "OcrProcessor"
+/**
+ * Результат процесса распознавания текста с изображения
+ */
+sealed class OcrResult {
+    data class Success(val text: String) : OcrResult()
+    data class Error(val exception: Exception) : OcrResult()
+    data object NoTextDetected : OcrResult()
+}
+
+/**
+ * Кеш для сохранения результатов OCR
+ */
+@Singleton
+class OcrCache @Inject constructor(
+    private val dataStore: DataStore<Preferences>
+) {
+    private val cacheExpirationTime = 24 * 60 * 60 * 1000L // 24 часа
 
     /**
-     * Process image for text recognition
+     * Получить кешированный результат OCR
      */
-    suspend fun processImage(context: Context, uri: Uri): String = withContext(Dispatchers.IO) {
+    suspend fun getCachedOcrResult(imageHash: String): String? {
+        val cacheData = dataStore.data.firstOrNull() ?: return null
+        val cachedResult = cacheData[stringPreferencesKey("ocr_$imageHash")] ?: return null
+        val cachedTime = cacheData[longPreferencesKey("ocr_time_$imageHash")] ?: return null
+
+        // Проверка, не истек ли срок кеша
+        if (System.currentTimeMillis() - cachedTime > cacheExpirationTime) {
+            return null
+        }
+
+        return cachedResult
+    }
+
+    /**
+     * Сохранить результат OCR в кеш
+     */
+    suspend fun cacheOcrResult(imageHash: String, result: String) {
+        dataStore.edit { preferences ->
+            preferences[stringPreferencesKey("ocr_$imageHash")] = result
+            preferences[longPreferencesKey("ocr_time_$imageHash")] = System.currentTimeMillis()
+        }
+    }
+}
+
+/**
+ * Класс для распознавания текста на изображениях
+ */
+@Singleton
+class OcrProcessor @Inject constructor(
+    private val context: Context,
+    private val ocrCache: OcrCache
+) {
+    companion object {
+        private const val TAG = "OcrProcessor"
+        private const val MAX_DIMENSION = 1536
+    }
+
+    private val textRecognizer: TextRecognizer by lazy {
+        TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    }
+
+    /**
+     * Обработать изображение и распознать текст
+     */
+    suspend fun processImage(uri: Uri, useCache: Boolean = true): OcrResult = withContext(Dispatchers.IO) {
         try {
-            val preferences = AppPreferences(context)
-            val enhanceImage = preferences.getAutoEnhance()
+            // Проверяем кеш, если разрешено использование кеша
+            if (useCache) {
+                val imageHash = calculateImageHash(uri)
+                val cachedResult = ocrCache.getCachedOcrResult(imageHash)
+
+                if (cachedResult != null) {
+                    Log.d(TAG, "Using cached OCR result for image")
+                    return@withContext if (cachedResult.isBlank()) {
+                        OcrResult.NoTextDetected
+                    } else {
+                        OcrResult.Success(cachedResult)
+                    }
+                }
+            }
 
             Log.d(TAG, "Starting image processing: $uri")
 
-            // Load and prepare the image
-            var bitmap = loadBitmapFromUri(context, uri)
+            // Загружаем и подготавливаем изображение
+            var bitmap = loadBitmapFromUri(uri)
             Log.d(TAG, "Image loaded: ${bitmap.width}x${bitmap.height}")
 
-            // Use ML Kit for text recognition
-            val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+            // Обрабатываем изображение для лучшего распознавания текста
+            bitmap = preprocessImageForOcr(bitmap)
+
+            // Используем ML Kit для распознавания текста
             val image = InputImage.fromBitmap(bitmap, 0)
+            val result = textRecognizer.process(image).await()
+            var text = processTextBlocks(result)
 
-            try {
-                val result = recognizer.process(image).await()
-                val rawText = result.text
+            // Очищаем текст от шумов
+            text = cleanText(text)
+            Log.d(TAG, "Processed and cleaned text: '$text'")
 
-                Log.d(TAG, "Raw recognized text: '$rawText'")
+            // Сохраняем результат в кеш
+            if (useCache) {
+                val imageHash = calculateImageHash(uri)
+                ocrCache.cacheOcrResult(imageHash, text)
+            }
 
-                // Process recognized text blocks for better structure
-                val processedText = processTextBlocks(result)
+            // Освобождаем ресурсы
+            bitmap.recycle()
 
-                // Clean and process the recognized text
-                val cleanedText = cleanText(processedText)
-                Log.d(TAG, "Cleaned text: '$cleanedText'")
-
-                // Free resources
-                bitmap.recycle()
-                recognizer.close()
-
-                return@withContext if (cleanedText.isBlank()) "Text not recognized" else cleanedText
-            } catch (e: Exception) {
-                Log.e(TAG, "Text recognition error: ${e.message}", e)
-                recognizer.close()
-                bitmap.recycle()
-                return@withContext "Error recognizing text: ${e.message}"
+            return@withContext if (text.isBlank()) {
+                OcrResult.NoTextDetected
+            } else {
+                OcrResult.Success(text)
             }
         } catch (e: Exception) {
             Log.e(TAG, "Image processing error: ${e.message}", e)
-            return@withContext "Error processing image: ${e.message}"
+            return@withContext OcrResult.Error(e)
         }
     }
 
     /**
-     * Process text blocks to maintain document structure
+     * Загрузить битмап из Uri с коррекцией ориентации
      */
-    private fun processTextBlocks(result: Text): String {
-        val blockBuilder = StringBuilder()
-
-        for (block in result.textBlocks) {
-            for (line in block.lines) {
-                blockBuilder.append(line.text).append("\n")
-            }
-            // Add extra line break between blocks for better formatting
-            blockBuilder.append("\n")
-        }
-
-        return blockBuilder.toString().trim()
-    }
-
-    /**
-     * Load Bitmap from Uri with orientation correction
-     */
-    private fun loadBitmapFromUri(context: Context, uri: Uri): Bitmap {
+    private fun loadBitmapFromUri(uri: Uri): Bitmap {
         val inputStream = context.contentResolver.openInputStream(uri)
 
-        // Get image orientation information
+        // Получаем информацию об ориентации изображения
         val exif = inputStream?.let {
             try {
                 ExifInterface(it)
@@ -105,7 +165,7 @@ object OcrProcessor {
             }
         }
 
-        // Load image
+        // Загружаем изображение
         val options = BitmapFactory.Options().apply {
             inJustDecodeBounds = true
         }
@@ -113,22 +173,20 @@ object OcrProcessor {
             BitmapFactory.decodeStream(it, null, options)
         }
 
-        // Determine appropriate size for OCR processing
-        val targetWidth = 2048
-        val targetHeight = 2048
-        val scale = calculateInSampleSize(options, targetWidth, targetHeight)
+        // Определяем подходящий размер для обработки OCR
+        val scale = calculateInSampleSize(options, MAX_DIMENSION, MAX_DIMENSION)
 
         options.apply {
             inJustDecodeBounds = false
             inSampleSize = scale
-            inPreferredConfig = Bitmap.Config.ARGB_8888 // Better quality for OCR
+            inPreferredConfig = Bitmap.Config.ARGB_8888 // Лучшее качество для OCR
         }
 
         var bitmap = context.contentResolver.openInputStream(uri)?.use {
             BitmapFactory.decodeStream(it, null, options)
         } ?: throw IOException("Could not load image from Uri: $uri")
 
-        // Apply correct orientation
+        // Применяем корректную ориентацию
         exif?.let {
             val orientation = it.getAttributeInt(
                 ExifInterface.TAG_ORIENTATION,
@@ -157,7 +215,7 @@ object OcrProcessor {
                     val rotatedBitmap = Bitmap.createBitmap(
                         bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true
                     )
-                    // Free the original bitmap if a new one was created
+                    // Освобождаем оригинальный битмап, если был создан новый
                     if (rotatedBitmap != bitmap) {
                         bitmap.recycle()
                         bitmap = rotatedBitmap
@@ -172,7 +230,79 @@ object OcrProcessor {
     }
 
     /**
-     * Calculate sampling size for optimized loading of large images
+     * Предварительная обработка изображения для OCR
+     */
+    private fun preprocessImageForOcr(bitmap: Bitmap): Bitmap {
+        // Изменяем размер, если изображение слишком большое
+        val width = bitmap.width
+        val height = bitmap.height
+
+        if (width <= MAX_DIMENSION && height <= MAX_DIMENSION) {
+            // Если размер в пределах допустимого, просто улучшаем качество
+            return enhanceImageForOcr(bitmap)
+        }
+
+        val ratio = width.toFloat() / height.toFloat()
+        val newWidth: Int
+        val newHeight: Int
+
+        if (width > height) {
+            newWidth = MAX_DIMENSION
+            newHeight = (MAX_DIMENSION / ratio).toInt()
+        } else {
+            newHeight = MAX_DIMENSION
+            newWidth = (MAX_DIMENSION * ratio).toInt()
+        }
+
+        val resizedBitmap = Bitmap.createScaledBitmap(bitmap, newWidth, newHeight, true)
+
+        // Если создан новый битмап, освобождаем старый
+        if (resizedBitmap != bitmap) {
+            bitmap.recycle()
+        }
+
+        // Улучшаем качество для OCR
+        return enhanceImageForOcr(resizedBitmap)
+    }
+
+    /**
+     * Улучшение качества изображения для OCR
+     */
+    private fun enhanceImageForOcr(bitmap: Bitmap): Bitmap {
+        val enhancedBitmap = Bitmap.createBitmap(bitmap.width, bitmap.height, bitmap.config)
+        val canvas = Canvas(enhancedBitmap)
+
+        val paint = Paint().apply {
+            colorFilter = ColorMatrixColorFilter(
+                ColorMatrix().apply {
+                    // Увеличиваем контраст
+                    setSaturation(1.3f)
+                    // Улучшаем чёткость
+                    val contrast = 0.2f
+                    val brightness = 0.0f
+                    val matrix = floatArrayOf(
+                        1 + contrast, 0f, 0f, 0f, brightness,
+                        0f, 1 + contrast, 0f, 0f, brightness,
+                        0f, 0f, 1 + contrast, 0f, brightness,
+                        0f, 0f, 0f, 1f, 0f
+                    )
+                    set(matrix)
+                }
+            )
+        }
+
+        canvas.drawBitmap(bitmap, 0f, 0f, paint)
+
+        // Если создан новый битмап, освобождаем старый
+        if (enhancedBitmap != bitmap) {
+            bitmap.recycle()
+        }
+
+        return enhancedBitmap
+    }
+
+    /**
+     * Вычислить оптимальный размер для загрузки больших изображений
      */
     private fun calculateInSampleSize(
         options: BitmapFactory.Options,
@@ -196,7 +326,24 @@ object OcrProcessor {
     }
 
     /**
-     * Clean the recognized text from noise
+     * Обработать блоки текста для сохранения структуры документа
+     */
+    private fun processTextBlocks(result: Text): String {
+        val blockBuilder = StringBuilder()
+
+        for (block in result.textBlocks) {
+            for (line in block.lines) {
+                blockBuilder.append(line.text).append("\n")
+            }
+            // Добавляем дополнительный перенос строки между блоками для лучшего форматирования
+            blockBuilder.append("\n")
+        }
+
+        return blockBuilder.toString().trim()
+    }
+
+    /**
+     * Очистить распознанный текст от шумов
      */
     private fun cleanText(rawText: String): String {
         if (rawText.isBlank()) return ""
@@ -206,23 +353,23 @@ object OcrProcessor {
             .asSequence()
             .map { it.trim() }
             .filter { line ->
-                line.length > 2 && // filter very short lines
-                        line.contains(Regex("[а-яА-ЯёЁa-zA-Z0-9]")) && // check for presence of letters or digits
-                        !line.matches(Regex("^[0-9%\\s/-]+$")) && // filter lines with only numbers and symbols
-                        !hasUnwantedPatterns(line) // filter unwanted patterns
+                line.length > 2 && // фильтруем очень короткие строки
+                        line.contains(Regex("[а-яА-ЯёЁa-zA-Z0-9]")) && // проверяем наличие букв или цифр
+                        !line.matches(Regex("^[0-9%\\s/-]+$")) && // фильтруем строки только с цифрами и символами
+                        !hasUnwantedPatterns(line) // фильтруем нежелательные шаблоны
             }
             .joinToString("\n")
-            .replace(Regex("\\s{3,}"), " ") // replace multiple spaces with a single space
+            .replace(Regex("\\s{3,}"), " ") // заменяем множественные пробелы одним
             .trim()
     }
 
     /**
-     * Check for unwanted patterns in text
+     * Проверить наличие нежелательных шаблонов в тексте
      */
     private fun hasUnwantedPatterns(text: String): Boolean {
         val lowerText = text.lowercase(Locale.getDefault())
 
-        // List of unwanted phrases and patterns
+        // Список нежелательных фраз и шаблонов
         val unwantedPatterns = listOf(
             "сканировано", "отсканировано", "scan", "scanned with",
             "камер", "camera", "сохранить", "сохранено", "save", "saved",
@@ -238,5 +385,18 @@ object OcrProcessor {
         }
 
         return false
+    }
+
+    /**
+     * Вычислить хеш изображения для кеширования
+     */
+    private fun calculateImageHash(uri: Uri): String {
+        val inputStream = context.contentResolver.openInputStream(uri)
+        val bytes = inputStream?.readBytes()?.takeLast(4096)?.toByteArray() ?: return ""
+        inputStream.close()
+
+        val digest = MessageDigest.getInstance("SHA-256")
+        val hashBytes = digest.digest(bytes)
+        return hashBytes.joinToString("") { "%02x".format(it) }
     }
 }

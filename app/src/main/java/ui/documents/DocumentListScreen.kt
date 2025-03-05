@@ -3,46 +3,85 @@ package com.example.docscanner.ui.documents
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.Sort
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.docscanner.R
-import com.example.docscanner.data.Document
+import com.example.docscanner.data.models.DocumentUiModel
+import com.example.docscanner.ui.MainViewModel
+import com.example.docscanner.ui.components.CategoryFilterDialog
 import com.example.docscanner.ui.components.DocumentListItem
-import com.example.docscanner.ui.theme.getColorFromHex
-import com.example.docscanner.viewmodel.MainViewModel
+
+enum class SortOrder {
+    TITLE_ASC,
+    TITLE_DESC,
+    DATE_ASC,
+    DATE_DESC,
+    CATEGORY
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
-    val context = LocalContext.current
+fun DocumentListScreen(
+    viewModel: MainViewModel = hiltViewModel(),
+    onDocumentClick: (Long) -> Unit = {}
+) {
     val documents by viewModel.documents.collectAsState()
-    val categories by viewModel.categories.collectAsState()
     val selectedCategoryId by viewModel.selectedCategoryId.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
 
     var showSortMenu by remember { mutableStateOf(false) }
     var showFilterDialog by remember { mutableStateOf(false) }
-    var showDeleteDialog by remember { mutableStateOf<Document?>(null) }
-    var showRenameDialog by remember { mutableStateOf<Document?>(null) }
+    var showDeleteDialog by remember { mutableStateOf<DocumentUiModel?>(null) }
+    var showRenameDialog by remember { mutableStateOf<DocumentUiModel?>(null) }
 
     // Default sort (by modification date, descending)
     var sortOrder by remember { mutableStateOf(SortOrder.DATE_DESC) }
@@ -53,8 +92,8 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
 
         // Apply category filter if selected
         if (selectedCategoryId != null) {
-            val categoryName = categories.find { it.id == selectedCategoryId }?.name
-            filteredDocs = filteredDocs.filter { it.category == categoryName }
+            val categoryId = selectedCategoryId.toString()
+            filteredDocs = filteredDocs.filter { it.category == categoryId }
         }
 
         // Apply sorting
@@ -69,11 +108,6 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
 
     // Remember new title for rename dialog
     var newTitle by remember { mutableStateOf("") }
-
-    // Listen for data changes
-    LaunchedEffect(Unit) {
-        viewModel.loadAllData()
-    }
 
     Scaffold(
         topBar = {
@@ -178,23 +212,29 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
                     Text(
                         text = stringResource(R.string.scan_document_to_get_started),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
                     )
                 }
             } else {
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 16.dp)
+                Column(
+                    modifier = Modifier.fillMaxSize()
                 ) {
                     // Show current filter info if selected
-                    if (selectedCategoryId != null) {
-                        val categoryName = categories.find { it.id == selectedCategoryId }?.name ?: ""
-                        item {
+                    AnimatedVisibility(
+                        visible = selectedCategoryId != null,
+                        enter = fadeIn() + slideInVertically(),
+                        exit = fadeOut() + slideOutVertically()
+                    ) {
+                        val categoryName = "Категория" // Из справочника категорий
+                        Surface(
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(vertical = 8.dp),
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
@@ -209,23 +249,34 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
                                     )
                                 }
                             }
-                            Divider()
                         }
                     }
 
                     // Show document list
-                    items(sortedDocuments) { document ->
-                        DocumentListItem(
-                            document = document,
-                            onRenameClick = {
-                                newTitle = document.title
-                                showRenameDialog = document
-                            },
-                            onDeleteClick = { showDeleteDialog = document },
-                            onFavoriteToggle = { viewModel.toggleFavorite(document.id) },
-                            onShareClick = { /* Share implementation */ },
-                            onClick = { /* Navigate to document view */ }
-                        )
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = 16.dp)
+                            .semantics {
+                                contentDescription = "Список документов"
+                            }
+                    ) {
+                        items(
+                            items = sortedDocuments,
+                            key = { it.id }
+                        ) { document ->
+                            DocumentListItem(
+                                document = document,
+                                onRenameClick = {
+                                    newTitle = document.title
+                                    showRenameDialog = document
+                                },
+                                onDeleteClick = { showDeleteDialog = document },
+                                onFavoriteToggle = { viewModel.toggleFavorite(document.id) },
+                                onItemClick = { onDocumentClick(document.id) },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
                     }
                 }
             }
@@ -235,13 +286,21 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
                 AlertDialog(
                     onDismissRequest = { showDeleteDialog = null },
                     title = { Text(stringResource(R.string.delete_document)) },
-                    text = { Text(stringResource(R.string.delete_document_confirmation, showDeleteDialog!!.title)) },
+                    text = {
+                        Text(stringResource(
+                            R.string.delete_document_confirmation,
+                            showDeleteDialog!!.title
+                        ))
+                    },
                     confirmButton = {
                         TextButton(
                             onClick = {
                                 viewModel.deleteDocument(showDeleteDialog!!.id)
                                 showDeleteDialog = null
-                            }
+                            },
+                            colors = ButtonDefaults.textButtonColors(
+                                contentColor = MaterialTheme.colorScheme.error
+                            )
                         ) {
                             Text(stringResource(R.string.delete))
                         }
@@ -263,7 +322,9 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
                         TextField(
                             value = newTitle,
                             onValueChange = { newTitle = it },
-                            label = { Text(stringResource(R.string.new_title)) }
+                            label = { Text(stringResource(R.string.new_title)) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(8.dp)
                         )
                     },
                     confirmButton = {
@@ -288,52 +349,14 @@ fun DocumentListScreen(viewModel: MainViewModel = viewModel()) {
 
             // Category filter dialog
             if (showFilterDialog) {
-                AlertDialog(
-                    onDismissRequest = { showFilterDialog = false },
-                    title = { Text(stringResource(R.string.filter_by_category)) },
-                    text = {
-                        Column {
-                            categories.forEach { category ->
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable {
-                                            viewModel.setSelectedCategory(category.id)
-                                            showFilterDialog = false
-                                        }
-                                        .padding(vertical = 12.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(16.dp)
-                                            .background(
-                                                color = getColorFromHex(category.color),
-                                                shape = RoundedCornerShape(4.dp)
-                                            )
-                                    )
-                                    Spacer(modifier = Modifier.width(12.dp))
-                                    Text(text = category.name)
-                                }
-                            }
-                        }
-                    },
-                    confirmButton = {
-                        TextButton(onClick = { showFilterDialog = false }) {
-                            Text(stringResource(R.string.close))
-                        }
+                CategoryFilterDialog(
+                    onDismiss = { showFilterDialog = false },
+                    onCategorySelected = { categoryId ->
+                        viewModel.setSelectedCategory(categoryId)
+                        showFilterDialog = false
                     }
                 )
             }
         }
     }
-}
-
-// Sort order enum
-enum class SortOrder {
-    TITLE_ASC,
-    TITLE_DESC,
-    DATE_ASC,
-    DATE_DESC,
-    CATEGORY
 }

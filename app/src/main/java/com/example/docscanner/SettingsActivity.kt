@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.example.docscanner.R
-import com.example.docscanner.data.AppPreferences
+import data.AppPreferences
 import com.example.docscanner.databinding.ActivitySettingsBinding
 import com.example.docscanner.viewmodel.SettingsViewModel
 import kotlinx.coroutines.Dispatchers

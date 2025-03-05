@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.docscanner">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Your existing permissions -->
+    <!-- Разрешения -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.FLASHLIGHT" />
+
+    <!-- Функции устройства -->
     <uses-feature android:name="android.hardware.camera" android:required="true" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
@@ -17,14 +19,17 @@
     <application
         android:name=".DocScannerApplication"
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:enableOnBackInvokedCallback="true"
-        android:theme="@style/Theme.DocScanner">
+        android:theme="@style/Theme.DocScanner"
+        tools:targetApi="34">
 
-        <!-- Add SplashActivity as the launcher -->
+        <!-- SplashActivity как основной экран запуска -->
         <activity
             android:name=".ui.SplashActivity"
             android:exported="true"
@@ -35,14 +40,32 @@
             </intent-filter>
         </activity>
 
-        <!-- Other activities without the MAIN/LAUNCHER intent filter -->
-        <activity android:name=".ui.settings.SettingsActivity" android:exported="false" />
-        <activity android:name=".camera.CameraActivity" android:exported="false" />
-        <activity android:name=".preview.ImagePreviewActivity" android:exported="false" />
-        <activity android:name=".edit.DocumentEditActivity" android:exported="false" />
-        <activity android:name=".MainActivity" android:exported="false" />
+        <!-- Основная активность -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
-        <!-- Provider stays the same -->
+        <!-- Активности для работы с камерой и документами -->
+        <activity
+            android:name=".ui.camera.CameraActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.preview.ImagePreviewActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.editor.DocumentEditActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.settings.SettingsActivity"
+            android:exported="false" />
+
+        <!-- FileProvider для безопасного доступа к файлам -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"
@@ -53,4 +76,5 @@
                 android:resource="@xml/file_paths" />
         </provider>
     </application>
+
 </manifest>

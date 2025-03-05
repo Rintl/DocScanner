@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.docscanner.R
 import com.example.docscanner.ui.components.DocumentListItem
-import com.example.docscanner.viewmodel.MainViewModel
+import ui.MainViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

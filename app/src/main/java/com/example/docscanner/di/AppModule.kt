@@ -7,7 +7,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.example.docscanner.data.AppDatabase
 import com.example.docscanner.data.daos.CategoryDao
-import com.example.docscanner.data.daos.DocumentDao
+import data.room.dao.DocumentDao
 import com.example.docscanner.data.daos.DocumentTagDao
 import com.example.docscanner.data.daos.TagDao
 import com.example.docscanner.data.repositories.DocumentRepository

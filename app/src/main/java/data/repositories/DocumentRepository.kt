@@ -1,253 +1,326 @@
-package com.example.docscanner.data.repositories
+package com.example.docscanner.data.repository
 
-import com.example.docscanner.data.daos.DocumentDao
-import com.example.docscanner.data.daos.DocumentTagDao
-import com.example.docscanner.data.entities.DocumentEntity
-import com.example.docscanner.data.entities.DocumentTagCrossRef
-import com.example.docscanner.data.models.DocumentFull
-import com.example.docscanner.data.models.DocumentUiModel
-import com.example.docscanner.data.models.DocumentWithCategory
+import android.content.Context
+import androidx.sqlite.db.SimpleSQLiteQuery
+import com.example.docscanner.data.model.Document
+import com.example.docscanner.data.room.AppDatabase
+import com.example.docscanner.data.room.entity.DocumentEntity
+import com.example.docscanner.data.room.relation.DocumentWithCategory
+import com.example.docscanner.util.FileUtils
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import java.io.File
+import java.time.LocalDateTime
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Интерфейс репозитория для работы с документами
+ * Репозиторий для работы с документами
  */
-interface DocumentRepository {
-    /**
-     * Получить все документы
-     */
-    fun getAllDocuments(): Flow<List<DocumentUiModel>>
+@Singleton
+class DocumentRepository @Inject constructor(
+    private val database: AppDatabase,
+    private val context: Context
+) {
+    private val documentDao = database.documentDao()
+    private val tagDao = database.tagDao()
 
     /**
-     * Получить недавние документы
+     * Получить все документы (не архивированные)
      */
-    fun getRecentDocuments(limit: Int = 10): Flow<List<DocumentUiModel>>
-
-    /**
-     * Получить избранные документы
-     */
-    fun getFavoriteDocuments(): Flow<List<DocumentUiModel>>
-
-    /**
-     * Поиск документов
-     */
-    fun searchDocuments(query: String, sortBy: String = "date_modified"): Flow<List<DocumentUiModel>>
-
-    /**
-     * Фильтрация документов по категории
-     */
-    fun getDocumentsByCategory(categoryId: Long): Flow<List<DocumentUiModel>>
+    fun getAllDocuments(): Flow<List<Document>> {
+        return documentDao.getAllDocuments().map { documents ->
+            documents.map { it.toDocument() }
+        }
+    }
 
     /**
      * Получить документ по ID
      */
-    suspend fun getDocumentById(id: Long): DocumentUiModel?
+    suspend fun getDocumentById(id: Long): Document? {
+        val documentWithCategory = documentDao.getDocumentWithCategory(id)
+        val documentWithTags = documentDao.getDocumentWithTags(id)
+
+        return documentWithCategory?.let {
+            val tags = documentWithTags?.tags ?: emptyList()
+            Document(
+                id = it.document.id,
+                title = it.document.title,
+                category = it.category.name,
+                textContent = it.document.textContent,
+                imagePath = it.document.imagePath,
+                date = it.document.dateCreated.toString(),
+                dateModified = it.document.dateModified.toString(),
+                keywords = it.document.keywords,
+                isFavorite = it.document.isFavorite,
+                isArchived = it.document.isArchived,
+                categoryColor = it.category.color,
+                tags = tags.map { tag -> tag.name },
+                ocrConfidence = it.document.ocrConfidence,
+                fileSize = it.document.fileSize
+            )
+        }
+    }
+
+    /**
+     * Получить последние документы
+     */
+    fun getRecentDocuments(limit: Int = 10): Flow<List<Document>> {
+        return documentDao.getRecentDocuments(limit).map { documents ->
+            documents.map { it.toDocument() }
+        }
+    }
+
+    /**
+     * Получить избранные документы
+     */
+    fun getFavoriteDocuments(): Flow<List<Document>> {
+        return documentDao.getFavoriteDocuments().map { documents ->
+            documents.map { it.toDocument() }
+        }
+    }
+
+    /**
+     * Поиск документов
+     */
+    fun searchDocuments(query: String, sortBy: String = "date"): Flow<List<Document>> {
+        return documentDao.searchDocuments(query, sortBy).map { documents ->
+            documents.map { it.toDocument() }
+        }
+    }
+
+    /**
+     * Расширенный поиск документов с фильтрами
+     */
+    fun advancedSearchDocuments(
+        query: String = "",
+        categoryId: Long? = null,
+        isFavoriteOnly: Boolean = false,
+        fromDate: LocalDateTime? = null,
+        toDate: LocalDateTime? = null,
+        sortBy: String = "date_modified",
+        sortDirection: String = "DESC"
+    ): Flow<List<Document>> {
+        // Строим SQL запрос на основе параметров
+        val queryBuilder = StringBuilder("SELECT d.* FROM documents d WHERE d.is_archived = 0")
+        val params = mutableListOf<Any>()
+
+        // Поисковый запрос
+        if (query.isNotBlank()) {
+            queryBuilder.append(" AND (d.title LIKE ? OR d.text_content LIKE ? OR d.keywords LIKE ?)")
+            val searchParam = "%$query%"
+            params.add(searchParam)
+            params.add(searchParam)
+            params.add(searchParam)
+        }
+
+        // Фильтр по категории
+        if (categoryId != null) {
+            queryBuilder.append(" AND d.category_id = ?")
+            params.add(categoryId)
+        }
+
+        // Фильтр по избранным
+        if (isFavoriteOnly) {
+            queryBuilder.append(" AND d.is_favorite = 1")
+        }
+
+        // Фильтр по дате
+        if (fromDate != null) {
+            queryBuilder.append(" AND d.date_created >= ?")
+            params.add(fromDate.toString())
+        }
+
+        if (toDate != null) {
+            queryBuilder.append(" AND d.date_created <= ?")
+            params.add(toDate.toString())
+        }
+
+        // Сортировка
+        queryBuilder.append(" ORDER BY d.$sortBy $sortDirection")
+
+        // Создаем SQL запрос
+        val query = SimpleSQLiteQuery(queryBuilder.toString(), params.toArray())
+
+        return documentDao.advancedSearchDocuments(query).map { documents ->
+            documents.map { it.toDocument() }
+        }
+    }
 
     /**
      * Добавить новый документ
      */
-    suspend fun addDocument(document: DocumentData): Long
-
-    /**
-     * Обновить документ
-     */
-    suspend fun updateDocument(id: Long, document: DocumentData): Boolean
-
-    /**
-     * Обновить заголовок документа
-     */
-    suspend fun updateDocumentTitle(id: Long, title: String): Boolean
-
-    /**
-     * Удалить документ
-     */
-    suspend fun deleteDocument(id: Long): Boolean
-
-    /**
-     * Переключить избранное
-     */
-    suspend fun toggleFavorite(id: Long): Boolean
-
-    /**
-     * Архивировать документ
-     */
-    suspend fun archiveDocument(id: Long): Boolean
-
-    /**
-     * Восстановить документ из архива
-     */
-    suspend fun restoreDocument(id: Long): Boolean
-
-    /**
-     * Добавить тег к документу
-     */
-    suspend fun addTagToDocument(documentId: Long, tagId: Long): Boolean
-
-    /**
-     * Удалить тег у документа
-     */
-    suspend fun removeTagFromDocument(documentId: Long, tagId: Long): Boolean
-}
-
-/**
- * Класс для передачи данных документа между слоями
- */
-data class DocumentData(
-    val title: String,
-    val categoryId: Long,
-    val textContent: String?,
-    val imagePath: String,
-    val keywords: String?,
-    val tags: List<Long> = emptyList()
-)
-
-/**
- * Реализация репозитория для работы с документами
- */
-@Singleton
-class DocumentRepositoryImpl @Inject constructor(
-    private val documentDao: DocumentDao,
-    private val documentTagDao: DocumentTagDao
-) : DocumentRepository {
-    private val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
-
-    override fun getAllDocuments(): Flow<List<DocumentUiModel>> {
-        return documentDao.getAllDocuments().map { documents ->
-            documents.map { it.toUiModel() }
+    suspend fun addDocument(
+        title: String,
+        categoryId: Long,
+        textContent: String,
+        imagePath: String,
+        keywords: String = "",
+        ocrConfidence: Float = 0f,
+        ocrLanguage: String = "ru"
+    ): Long {
+        // Получаем размер файла
+        val fileSize = try {
+            File(imagePath).length()
+        } catch (e: Exception) {
+            0L
         }
-    }
 
-    override fun getRecentDocuments(limit: Int): Flow<List<DocumentUiModel>> {
-        return documentDao.getRecentDocuments(limit).map { documents ->
-            documents.map { it.toUiModel() }
-        }
-    }
-
-    override fun getFavoriteDocuments(): Flow<List<DocumentUiModel>> {
-        return documentDao.getFavoriteDocuments().map { documents ->
-            documents.map { it.toUiModel() }
-        }
-    }
-
-    override fun searchDocuments(query: String, sortBy: String): Flow<List<DocumentUiModel>> {
-        return documentDao.searchDocuments(query, sortBy).map { documents ->
-            documents.map { it.toUiModel() }
-        }
-    }
-
-    override fun getDocumentsByCategory(categoryId: Long): Flow<List<DocumentUiModel>> {
-        return documentDao.getDocumentsByCategory(categoryId).map { documents ->
-            documents.map { it.toUiModel() }
-        }
-    }
-
-    override suspend fun getDocumentById(id: Long): DocumentUiModel? {
-        val document = documentDao.getDocumentById(id) ?: return null
-        val tags = documentTagDao.getTagsForDocument(id)
-
-        return document.toUiModel(tags.map { it.name })
-    }
-
-    override suspend fun addDocument(document: DocumentData): Long {
-        val now = Date()
-
-        val documentEntity = DocumentEntity(
-            title = document.title,
-            categoryId = document.categoryId,
-            textContent = document.textContent,
-            imagePath = document.imagePath,
-            date = now,
-            dateModified = now,
-            keywords = document.keywords,
-            isFavorite = false,
-            isArchived = false
+        // Создаем сущность документа
+        val document = DocumentEntity(
+            title = title,
+            categoryId = categoryId,
+            textContent = textContent,
+            imagePath = imagePath,
+            keywords = keywords,
+            ocrConfidence = ocrConfidence,
+            ocrLanguage = ocrLanguage,
+            fileSize = fileSize,
+            dateCreated = LocalDateTime.now(),
+            dateModified = LocalDateTime.now()
         )
 
-        val documentId = documentDao.insertDocument(documentEntity)
+        // Вставляем документ и получаем его ID
+        val documentId = documentDao.insertDocument(document)
 
-        // Добавляем теги
-        document.tags.forEach { tagId ->
-            documentTagDao.addTagToDocument(DocumentTagCrossRef(documentId, tagId))
+        // Создаем теги из ключевых слов
+        if (keywords.isNotBlank()) {
+            tagDao.createTagsFromKeywords(documentId, keywords)
         }
 
         return documentId
     }
 
-    override suspend fun updateDocument(id: Long, document: DocumentData): Boolean {
-        val existingDocument = documentDao.getDocumentById(id) ?: return false
+    /**
+     * Обновить документ
+     */
+    suspend fun updateDocument(
+        id: Long,
+        title: String,
+        categoryId: Long,
+        textContent: String,
+        keywords: String = ""
+    ): Boolean {
+        // Получаем текущий документ
+        val currentDocument = documentDao.getDocumentById(id) ?: return false
 
-        val updatedDocument = existingDocument.document.copy(
-            title = document.title,
-            categoryId = document.categoryId,
-            textContent = document.textContent,
-            imagePath = document.imagePath,
-            dateModified = Date(),
-            keywords = document.keywords
+        // Обновляем документ
+        val updatedDocument = currentDocument.copy(
+            title = title,
+            categoryId = categoryId,
+            textContent = textContent,
+            keywords = keywords,
+            dateModified = LocalDateTime.now()
         )
 
-        val result = documentDao.updateDocument(updatedDocument)
+        // Обновляем в базе данных
+        val success = documentDao.updateDocument(updatedDocument) > 0
 
         // Обновляем теги
-        documentTagDao.removeAllTagsFromDocument(id)
-        document.tags.forEach { tagId ->
-            documentTagDao.addTagToDocument(DocumentTagCrossRef(id, tagId))
+        if (success && keywords.isNotBlank()) {
+            // Удаляем старые теги
+            tagDao.removeAllTagsFromDocument(id)
+            // Добавляем новые
+            tagDao.createTagsFromKeywords(id, keywords)
         }
 
-        return result > 0
-    }
-
-    override suspend fun updateDocumentTitle(id: Long, title: String): Boolean {
-        return documentDao.updateDocumentTitle(id, title, Date()) > 0
-    }
-
-    override suspend fun deleteDocument(id: Long): Boolean {
-        return documentDao.deleteDocumentById(id) > 0
-    }
-
-    override suspend fun toggleFavorite(id: Long): Boolean {
-        return documentDao.toggleFavorite(id) > 0
-    }
-
-    override suspend fun archiveDocument(id: Long): Boolean {
-        return documentDao.archiveDocument(id) > 0
-    }
-
-    override suspend fun restoreDocument(id: Long): Boolean {
-        return documentDao.restoreDocument(id) > 0
-    }
-
-    override suspend fun addTagToDocument(documentId: Long, tagId: Long): Boolean {
-        documentTagDao.addTagToDocument(DocumentTagCrossRef(documentId, tagId))
-        return true
-    }
-
-    override suspend fun removeTagFromDocument(documentId: Long, tagId: Long): Boolean {
-        return documentTagDao.removeTagFromDocument(documentId, tagId) > 0
+        return success
     }
 
     /**
-     * Конвертировать DocumentWithCategory в модель UI
+     * Удалить документ
      */
-    private fun DocumentWithCategory.toUiModel(tagNames: List<String> = emptyList()): DocumentUiModel {
-        return DocumentUiModel(
-            id = document.id,
-            title = document.title,
-            category = categoryName,
-            textContent = document.textContent ?: "",
-            imagePath = document.imagePath,
-            date = dateFormat.format(document.date),
-            dateModified = dateFormat.format(document.dateModified),
-            keywords = document.keywords ?: "",
-            isFavorite = document.isFavorite,
-            isArchived = document.isArchived,
-            categoryColor = categoryColor,
-            tags = tagNames
+    suspend fun deleteDocument(id: Long): Boolean {
+        // Получаем документ
+        val document = documentDao.getDocumentById(id) ?: return false
+
+        // Удаляем файл изображения
+        try {
+            if (document.imagePath.isNotBlank()) {
+                File(document.imagePath).delete()
+            }
+            // Удаляем миниатюру, если она есть
+            if (document.thumbnailPath.isNotBlank()) {
+                File(document.thumbnailPath).delete()
+            }
+        } catch (e: Exception) {
+            // Игнорируем ошибки с файлами
+        }
+
+        // Удаляем из базы данных
+        return documentDao.deleteDocumentById(id) > 0
+    }
+
+    /**
+     * Установить флаг избранного для документа
+     */
+    suspend fun toggleFavorite(id: Long): Boolean {
+        val document = documentDao.getDocumentById(id) ?: return false
+        return documentDao.setFavorite(id, !document.isFavorite) > 0
+    }
+
+    /**
+     * Архивировать/разархивировать документ
+     */
+    suspend fun toggleArchive(id: Long): Boolean {
+        val document = documentDao.getDocumentById(id) ?: return false
+        return documentDao.setArchived(id, !document.isArchived) > 0
+    }
+
+    /**
+     * Обновить название документа
+     */
+    suspend fun updateDocumentTitle(id: Long, newTitle: String): Boolean {
+        return documentDao.updateTitle(id, newTitle) > 0
+    }
+
+    /**
+     * Получить количество документов
+     */
+    fun getDocumentCount(): Flow<Int> {
+        return documentDao.getDocumentCount()
+    }
+
+    /**
+     * Получить общий размер всех файлов
+     */
+    suspend fun getTotalStorageUsed(): Long {
+        return documentDao.getTotalStorageUsed() ?: 0L
+    }
+
+    /**
+     * Очистить базу данных от удаленных файлов
+     */
+    suspend fun cleanupDeletedFiles(): Int {
+        return documentDao.cleanupDeletedFiles()
+    }
+
+    /**
+     * Создать временный файл для сканирования
+     */
+    fun createTempImageFile(): File {
+        return FileUtils.createTempImageFile(context)
+    }
+
+    /**
+     * Конвертирует DocumentEntity в Document
+     */
+    private fun DocumentEntity.toDocument(): Document {
+        return Document(
+            id = this.id,
+            title = this.title,
+            category = "", // Заполняется позже через join
+            textContent = this.textContent,
+            imagePath = this.imagePath,
+            date = this.dateCreated.toString(),
+            dateModified = this.dateModified.toString(),
+            keywords = this.keywords,
+            isFavorite = this.isFavorite,
+            isArchived = this.isArchived,
+            categoryColor = "#607D8B", // Заполняется позже через join
+            tags = emptyList(), // Заполняется позже через join
+            ocrConfidence = this.ocrConfidence,
+            fileSize = this.fileSize
         )
     }
 }

@@ -1,14 +1,14 @@
-package com.example.docscanner.data.entities
+package com.example.docscanner.data.room.entity
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import java.util.Date
+import java.time.LocalDateTime
 
 /**
- * Entity класс для документа
+ * Entity класс для хранения информации о документе в базе данных.
  */
 @Entity(
     tableName = "documents",
@@ -17,99 +17,69 @@ import java.util.Date
             entity = CategoryEntity::class,
             parentColumns = ["id"],
             childColumns = ["category_id"],
-            onDelete = ForeignKey.SET_DEFAULT
+            onDelete = ForeignKey.SET_DEFAULT // При удалении категории, устанавливаем категорию по умолчанию
         )
     ],
     indices = [
-        Index("category_id"),
-        Index("is_favorite"),
-        Index("is_archived"),
-        Index("date_modified")
+        Index("category_id"), // Индекс для быстрого поиска по категории
+        Index("is_favorite"), // Индекс для быстрого поиска избранных документов
+        Index("is_archived"), // Индекс для быстрого исключения архивных документов
+        Index("date_created"), // Индекс для сортировки по дате
+        Index("date_modified"), // Индекс для сортировки по дате изменения
     ]
 )
 data class DocumentEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
 
+    @ColumnInfo(name = "title")
     val title: String,
 
-    @ColumnInfo(name = "category_id", defaultValue = "1")
-    val categoryId: Long,
+    @ColumnInfo(name = "category_id", defaultValue = "1") // ID категории "Документ" по умолчанию
+    val categoryId: Long = 1,
 
     @ColumnInfo(name = "text_content")
-    val textContent: String?,
+    val textContent: String = "",
 
     @ColumnInfo(name = "image_path")
     val imagePath: String,
 
-    val date: Date,
+    @ColumnInfo(name = "date_created")
+    val dateCreated: LocalDateTime = LocalDateTime.now(),
 
     @ColumnInfo(name = "date_modified")
-    val dateModified: Date,
+    val dateModified: LocalDateTime = LocalDateTime.now(),
 
-    val keywords: String?,
+    @ColumnInfo(name = "keywords")
+    val keywords: String = "",
 
     @ColumnInfo(name = "is_favorite", defaultValue = "0")
     val isFavorite: Boolean = false,
 
     @ColumnInfo(name = "is_archived", defaultValue = "0")
-    val isArchived: Boolean = false
-)
+    val isArchived: Boolean = false,
 
-/**
- * Entity класс для категории документов
- */
-@Entity(tableName = "categories")
-data class CategoryEntity(
-    @PrimaryKey(autoGenerate = true)
-    val id: Long = 0,
+    @ColumnInfo(name = "ocr_confidence")
+    val ocrConfidence: Float = 0f,
 
-    val name: String,
+    @ColumnInfo(name = "ocr_language")
+    val ocrLanguage: String = "ru",
 
-    @ColumnInfo(defaultValue = "#607D8B")
-    val color: String
-)
+    @ColumnInfo(name = "metadata")
+    val metadata: String = "", // JSON строка с дополнительными метаданными
 
-/**
- * Entity класс для тегов
- */
-@Entity(tableName = "tags")
-data class TagEntity(
-    @PrimaryKey(autoGenerate = true)
-    val id: Long = 0,
+    @ColumnInfo(name = "sync_status", defaultValue = "0")
+    val syncStatus: Int = 0, // 0 - не синхронизирован, 1 - синхронизирован, 2 - ожидает синхронизации
 
-    val name: String
-)
+    @ColumnInfo(name = "file_size")
+    val fileSize: Long = 0, // размер файла в байтах
 
-/**
- * Класс для связи многие-ко-многим между документами и тегами
- */
-@Entity(
-    tableName = "document_tags",
-    primaryKeys = ["document_id", "tag_id"],
-    foreignKeys = [
-        ForeignKey(
-            entity = DocumentEntity::class,
-            parentColumns = ["id"],
-            childColumns = ["document_id"],
-            onDelete = ForeignKey.CASCADE
-        ),
-        ForeignKey(
-            entity = TagEntity::class,
-            parentColumns = ["id"],
-            childColumns = ["tag_id"],
-            onDelete = ForeignKey.CASCADE
-        )
-    ],
-    indices = [
-        Index("document_id"),
-        Index("tag_id")
-    ]
-)
-data class DocumentTagCrossRef(
-    @ColumnInfo(name = "document_id")
-    val documentId: Long,
+    @ColumnInfo(name = "thumbnail_path")
+    val thumbnailPath: String = "", // путь к миниатюре
 
-    @ColumnInfo(name = "tag_id")
-    val tagId: Long
+    @ColumnInfo(name = "uuid")
+    val uuid: String = java.util.UUID.randomUUID().toString(), // Уникальный идентификатор для синхронизации
+
+    @ColumnInfo(name = "validation_status", defaultValue = "0")
+    val validationStatus: Int = 0, // 0 - не проверено, 1 - проверено
 )

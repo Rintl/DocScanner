@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background_dark">#FF121212</color>
+    <color name="black">#FF000000</color>
+    <color name="category_blue">#FF2196F3</color>
+    <color name="category_blue_grey">#FF607D8B</color>
+    <color name="category_green">#FF4CAF50</color>
+    <color name="category_orange">#FFFF9800</color>
+    <color name="category_purple">#FF9C27B0</color>
+    <color name="category_red">#FFF44336</color>
+    <color name="primary">#FF6750A4</color>
+    <color name="primary_dark">#FF4F378B</color>
+    <color name="primary_light">#FFEADDFF</color>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="secondary">#FF9F67FF</color>
+    <color name="secondary_dark">#FF381E72</color>
+    <color name="secondary_light">#FFB79CFF</color>
+    <color name="surface_dark">#FF1E1E1E</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="tertiary">#FF03DAC5</color>
+    <color name="tertiary_dark">#FF018786</color>
+    <color name="tertiary_light">#FF4FD8EB</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="about_app">О приложении</string>
+    <string name="add">Добавить</string>
+    <string name="add_category">Добавить категорию</string>
+    <string name="all">Все</string>
+    <string name="app_copyright">© 2025 Doc Scanner</string>
+    <string name="app_name">Doc Scanner</string>
+    <string name="app_tagline">Умное сканирование документов</string>
+    <string name="app_version">Версия %1$s</string>
+    <string name="appearance">Внешний вид</string>
+    <string name="apply_filters">Применить фильтры</string>
+    <string name="ask_document_name">Запрашивать имя документа</string>
+    <string name="ask_document_name_description">Запрашивать имя документа перед сохранением</string>
+    <string name="auto_classify">Автоклассификация</string>
+    <string name="auto_detect_document">Автоопределение документа</string>
+    <string name="auto_detect_document_description">Автоматически определять границы документа</string>
+    <string name="auto_enhance_images">Автоулучшение изображений</string>
+    <string name="auto_enhance_images_description">Автоматически улучшать контраст и четкость изображений</string>
+    <string name="auto_save">Автосохранение</string>
+    <string name="auto_save_description">Автоматически сохранять документы после сканирования</string>
+    <string name="back">Назад</string>
+    <string name="cache_cleared">Кэш очищен</string>
+    <string name="camera_and_scanning">Камера и сканирование</string>
+    <string name="camera_permission_required">Требуется разрешение на использование камеры</string>
+    <string name="cancel">Отмена</string>
+    <string name="cannot_delete_default_category">Нельзя удалить стандартную категорию</string>
+    <string name="category">Категория</string>
+    <string name="category_added_successfully">Категория успешно добавлена</string>
+    <string name="category_color">Цвет категории</string>
+    <string name="category_deleted_successfully">Категория успешно удалена</string>
+    <string name="category_name">Название категории</string>
+    <string name="category_updated_successfully">Категория успешно обновлена</string>
+    <string name="choose">Выбрать</string>
+    <string name="clear">Очистить</string>
+    <string name="clear_cache">Очистить кэш</string>
+    <string name="clear_cache_action">Очистить</string>
+    <string name="clear_cache_confirmation">Вы уверены, что хотите очистить кэш приложения?</string>
+    <string name="clear_cache_description">Удалить временные файлы для освобождения места</string>
+    <string name="clear_filter">Очистить фильтр</string>
+    <string name="close">Закрыть</string>
+    <string name="dark_theme">Темная тема</string>
+    <string name="dark_theme_description">Использовать темную тему оформления</string>
+    <string name="date">Дате</string>
+    <string name="default_category">Категория по умолчанию</string>
+    <string name="default_category_description">Категория, которая будет выбрана по умолчанию для новых документов</string>
+    <string name="delete">Удалить</string>
+    <string name="delete_category">Удалить категорию</string>
+    <string name="delete_category_confirmation">Вы уверены, что хотите удалить категорию \"%1$s\"?</string>
+    <string name="delete_document">Удалить документ</string>
+    <string name="delete_document_confirmation">Вы уверены, что хотите удалить \"%1$s\"?</string>
+    <string name="document_image">Изображение документа</string>
+    <string name="document_list">Список документов</string>
+    <string name="document_text">Текст документа</string>
+    <string name="document_title">Название документа</string>
+    <string name="documents">Документы</string>
+    <string name="documents_will_appear_here">Здесь будут отображаться ваши последние документы</string>
+    <string name="edit">Редактировать</string>
+    <string name="edit_category">Редактировать категорию</string>
+    <string name="edit_document">Редактирование документа</string>
+    <string name="enable_ocr">Включить распознавание текста</string>
+    <string name="enable_ocr_description">Автоматически распознавать текст на документах</string>
+    <string name="error_adding_category">Ошибка при добавлении категории</string>
+    <string name="error_clearing_cache">Ошибка при очистке кэша</string>
+    <string name="error_deleting_category">Ошибка при удалении категории</string>
+    <string name="error_updating_category">Ошибка при обновлении категории</string>
+    <string name="exit">Выход</string>
+    <string name="extract">Извлечь</string>
+    <string name="favorite">Избранное</string>
+    <string name="favorites">Избранное</string>
+    <string name="favorites_only">Только избранное</string>
+    <string name="filter">Фильтр</string>
+    <string name="filter_by_category">Фильтр по категории</string>
+    <string name="filter_options">Параметры фильтрации</string>
+    <string name="filtered_by">Отфильтровано по: %1$s</string>
+    <string name="flash">Вспышка</string>
+    <string name="gallery">Галерея</string>
+    <string name="high_quality_scan">Высокое качество сканирования</string>
+    <string name="high_quality_scan_description">Использовать максимальное разрешение камеры</string>
+    <string name="home">Главная</string>
+    <string name="keywords">Ключевые слова</string>
+    <string name="manage_categories">Управление категориями</string>
+    <string name="manage_categories_description">Добавление, редактирование и удаление категорий документов</string>
+    <string name="mark_documents_as_favorite">Отмечайте документы как избранные, чтобы они отображались здесь</string>
+    <string name="more_options">Дополнительные опции</string>
+    <string name="name_cannot_be_empty">Название не может быть пустым</string>
+    <string name="new_title">Новое название</string>
+    <string name="no_custom_categories">Пока нет пользовательских категорий</string>
+    <string name="no_documents">Нет документов</string>
+    <string name="no_favorite_documents">Нет избранных документов</string>
+    <string name="no_recent_documents">Нет недавних документов</string>
+    <string name="no_results">Результаты не найдены</string>
+    <string name="preview_document">Предпросмотр документа</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="rate_app">Оценить приложение</string>
+    <string name="recent">Недавние</string>
+    <string name="recent_documents">Недавние документы</string>
+    <string name="recent_searches">Недавние запросы</string>
+    <string name="recognized_text">Распознанный текст</string>
+    <string name="remove">Удалить</string>
+    <string name="rename">Переименовать</string>
+    <string name="rename_document">Переименовать документ</string>
+    <string name="rescan">Пересканировать</string>
+    <string name="results_count">Найдено результатов: %1$d</string>
+    <string name="save">Сохранить</string>
+    <string name="scan_document">Сканировать документ</string>
+    <string name="scan_document_to_get_started">Отсканируйте документ, чтобы начать</string>
+    <string name="scanned_document">Отсканированный документ</string>
+    <string name="search">Поиск</string>
+    <string name="search_documents">Поиск документов</string>
+    <string name="search_hint">Введите запрос для поиска</string>
+    <string name="settings">Настройки</string>
+    <string name="share">Поделиться</string>
+    <string name="share_app">Поделиться приложением</string>
+    <string name="share_app_text">Попробуйте Doc Scanner - умное приложение для сканирования документов! %1$s</string>
+    <string name="show_grid">Показывать сетку</string>
+    <string name="show_grid_description">Отображать вспомогательную сетку при сканировании</string>
+    <string name="sort_by">Сортировать по</string>
+    <string name="sort_by_category">По категории</string>
+    <string name="sort_by_date_asc">По дате (старые)</string>
+    <string name="sort_by_date_desc">По дате (новые)</string>
+    <string name="sort_by_name_asc">По имени (А-Я)</string>
+    <string name="sort_by_name_desc">По имени (Я-А)</string>
+    <string name="sort_direction">Направление сортировки</string>
+    <string name="switch_camera">Переключить камеру</string>
+    <string name="take_photo">Сделать фото</string>
+    <string name="tap_to_change_color">Нажмите для изменения цвета</string>
+    <string name="title">Названию</string>
+    <string name="try_different_search">Попробуйте другой поисковый запрос или фильтры</string>
+    <string name="unable_to_open_link">Не удалось открыть ссылку</string>
+    <string name="use_flash">Использовать вспышку</string>
+    <string name="use_flash_description">Автоматически включать вспышку при сканировании</string>
+    <string name="version">Версия</string>
+    <string name="workflow">Рабочий процесс</string>
+    <style name="AppTheme.Toolbar" parent="Widget.MaterialComponents.Toolbar">
+        <item name="android:background">?attr/colorPrimaryContainer</item>
+        <item name="android:theme">@style/ThemeOverlay.MaterialComponents.Dark.ActionBar</item>
+        <item name="popupTheme">@style/ThemeOverlay.MaterialComponents.Light</item>
+    </style>
+    <style name="Theme.DocScanner" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorSecondaryVariant">@color/secondary_dark</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+
+        
+        <item name="android:colorBackground">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+
+        
+        <item name="colorOnBackground">@color/black</item>
+        <item name="colorOnSurface">@color/black</item>
+
+        
+        <item name="toolbarStyle">@style/Widget.MaterialComponents.Toolbar</item>
+        <item name="materialButtonStyle">@style/Widget.MaterialComponents.Button</item>
+        <item name="appBarLayoutStyle">@style/Widget.MaterialComponents.AppBarLayout.Primary</item>
+
+        
+        <item name="android:windowContentTransitions">true</item>
+    </style>
+    <style name="Theme.DocScanner.Splash" parent="Theme.DocScanner">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:statusBarColor">@color/primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

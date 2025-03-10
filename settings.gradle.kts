@@ -12,7 +12,6 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven { url = uri("https://jitpack.io") }
-        // Добавляем репозиторий для TensorFlow
         maven { url = uri("https://repo.maven.apache.org/maven2") }
     }
 }

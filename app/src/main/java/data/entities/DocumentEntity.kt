@@ -5,7 +5,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import java.time.LocalDateTime
+import java.util.Date
 
 /**
  * Entity класс для хранения информации о документе в базе данных.
@@ -26,6 +26,7 @@ import java.time.LocalDateTime
         Index("is_archived"), // Индекс для быстрого исключения архивных документов
         Index("date_created"), // Индекс для сортировки по дате
         Index("date_modified"), // Индекс для сортировки по дате изменения
+        Index("document_number") // Индекс для поиска по номеру документа
     ]
 )
 data class DocumentEntity(
@@ -45,10 +46,10 @@ data class DocumentEntity(
     val imagePath: String,
 
     @ColumnInfo(name = "date_created")
-    val dateCreated: LocalDateTime = LocalDateTime.now(),
+    val dateCreated: Date = Date(),
 
     @ColumnInfo(name = "date_modified")
-    val dateModified: LocalDateTime = LocalDateTime.now(),
+    val dateModified: Date = Date(),
 
     @ColumnInfo(name = "keywords")
     val keywords: String = "",
@@ -65,21 +66,37 @@ data class DocumentEntity(
     @ColumnInfo(name = "ocr_language")
     val ocrLanguage: String = "ru",
 
-    @ColumnInfo(name = "metadata")
-    val metadata: String = "", // JSON строка с дополнительными метаданными
+    @ColumnInfo(name = "file_size")
+    val fileSize: Long = 0,
+
+    @ColumnInfo(name = "thumbnail_path")
+    val thumbnailPath: String = "",
+
+    @ColumnInfo(name = "uuid")
+    val uuid: String = java.util.UUID.randomUUID().toString(),
+
+    // Дополнительные поля для бизнес-документов
+    @ColumnInfo(name = "document_number")
+    val documentNumber: String? = null,
+
+    @ColumnInfo(name = "document_date")
+    val documentDate: Date? = null,
+
+    @ColumnInfo(name = "amount")
+    val amount: Double? = null,
+
+    @ColumnInfo(name = "vendor_name")
+    val vendorName: String? = null,
+
+    @ColumnInfo(name = "currency")
+    val currency: String? = null,
+
+    @ColumnInfo(name = "status")
+    val status: String? = null,
 
     @ColumnInfo(name = "sync_status", defaultValue = "0")
     val syncStatus: Int = 0, // 0 - не синхронизирован, 1 - синхронизирован, 2 - ожидает синхронизации
 
-    @ColumnInfo(name = "file_size")
-    val fileSize: Long = 0, // размер файла в байтах
-
-    @ColumnInfo(name = "thumbnail_path")
-    val thumbnailPath: String = "", // путь к миниатюре
-
-    @ColumnInfo(name = "uuid")
-    val uuid: String = java.util.UUID.randomUUID().toString(), // Уникальный идентификатор для синхронизации
-
     @ColumnInfo(name = "validation_status", defaultValue = "0")
-    val validationStatus: Int = 0, // 0 - не проверено, 1 - проверено
+    val validationStatus: Int = 0 // 0 - не проверено, 1 - проверено, 2 - требует проверки
 )

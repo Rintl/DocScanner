@@ -2,6 +2,7 @@ package com.example.docscanner.data.model
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
+import java.util.Date
 
 /**
  * Модель данных документа для представления в UI
@@ -10,18 +11,24 @@ import kotlinx.parcelize.Parcelize
 data class Document(
     val id: Long = 0,
     val title: String,
+    val categoryId: Long = 1,
     val category: String,
     val textContent: String = "",
     val imagePath: String,
-    val date: String,
-    val dateModified: String,
+    val dateCreated: Date = Date(),
+    val dateModified: Date = Date(),
     val keywords: String = "",
     val isFavorite: Boolean = false,
     val isArchived: Boolean = false,
     val categoryColor: String = "#607D8B",
     val tags: List<String> = emptyList(),
     val ocrConfidence: Float = 0f,
-    val fileSize: Long = 0
+    val fileSize: Long = 0,
+    val documentNumber: String? = null,
+    val documentDate: Date? = null,
+    val amount: Double? = null,
+    val vendorName: String? = null,
+    val sync: Boolean = false
 ) : Parcelable {
 
     /**
@@ -47,13 +54,6 @@ data class Document(
     }
 
     /**
-     * Проверяет, является ли документ пустым (без текста)
-     */
-    fun isEmpty(): Boolean {
-        return textContent.isBlank()
-    }
-
-    /**
      * Проверяет, имеет ли документ высокое качество OCR
      */
     fun hasHighQualityOcr(): Boolean {
@@ -70,7 +70,9 @@ data class Document(
         return title.lowercase().contains(lowerQuery) ||
                 textContent.lowercase().contains(lowerQuery) ||
                 keywords.lowercase().contains(lowerQuery) ||
-                tags.any { it.lowercase().contains(lowerQuery) }
+                tags.any { it.lowercase().contains(lowerQuery) } ||
+                documentNumber?.lowercase()?.contains(lowerQuery) == true ||
+                vendorName?.lowercase()?.contains(lowerQuery) == true
     }
 
     companion object {
@@ -84,11 +86,8 @@ data class Document(
                 category = "Документ",
                 textContent = "",
                 imagePath = "",
-                date = "",
-                dateModified = "",
-                keywords = "",
-                isFavorite = false,
-                isArchived = false
+                dateCreated = Date(),
+                dateModified = Date()
             )
         }
     }

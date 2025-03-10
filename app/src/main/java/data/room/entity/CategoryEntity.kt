@@ -36,6 +36,6 @@ data class CategoryEntity(
     @ColumnInfo(name = "description", defaultValue = "")
     val description: String = "", // Описание категории
 
-    @ColumnInfo(name = "parent_id", defaultValue = "0")
-    val parentId: Long = 0 // ID родительской категории (для иерархии)
+    @ColumnInfo(name = "sync_id")
+    val syncId: String? = null // ID для синхронизации с внешними системами
 )

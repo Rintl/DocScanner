@@ -2,10 +2,13 @@ package com.example.docscanner.data.room.dao
 
 import androidx.lifecycle.LiveData
 import androidx.room.*
+import androidx.sqlite.db.SupportSQLiteQuery
 import com.example.docscanner.data.room.entity.DocumentEntity
 import com.example.docscanner.data.room.relation.DocumentWithCategory
 import com.example.docscanner.data.room.relation.DocumentWithTags
+import com.example.docscanner.data.room.relation.FullDocumentInfo
 import kotlinx.coroutines.flow.Flow
+import java.util.Date
 
 /**
  * DAO для работы с документами в базе данных.
@@ -56,6 +59,18 @@ interface DocumentDao {
     fun getArchivedDocuments(): Flow<List<DocumentEntity>>
 
     /**
+     * Получить несинхронизированные документы.
+     */
+    @Query("SELECT * FROM documents WHERE sync_status = 0 ORDER BY date_modified DESC")
+    fun getUnsyncedDocuments(): Flow<List<DocumentEntity>>
+
+    /**
+     * Получить документы, требующие проверки.
+     */
+    @Query("SELECT * FROM documents WHERE validation_status = 2 ORDER BY date_modified DESC")
+    fun getDocumentsRequiringValidation(): Flow<List<DocumentEntity>>
+
+    /**
      * Поиск документов по тексту.
      */
     @Query(
@@ -64,7 +79,9 @@ interface DocumentDao {
         WHERE d.is_archived = 0 AND
         (d.title LIKE '%' || :query || '%' OR
          d.text_content LIKE '%' || :query || '%' OR
-         d.keywords LIKE '%' || :query || '%')
+         d.keywords LIKE '%' || :query || '%' OR
+         d.document_number LIKE '%' || :query || '%' OR
+         d.vendor_name LIKE '%' || :query || '%')
         ORDER BY 
         CASE WHEN :sortBy = 'title' THEN d.title ELSE NULL END COLLATE NOCASE ASC,
         CASE WHEN :sortBy = 'date' THEN d.date_modified ELSE NULL END DESC
@@ -74,16 +91,9 @@ interface DocumentDao {
 
     /**
      * Расширенный поиск документов с фильтрами.
-     * @param query поисковый запрос
-     * @param categoryId ID категории (null для всех категорий)
-     * @param isFavoriteOnly искать только в избранных
-     * @param fromDate начальная дата (timestamp)
-     * @param toDate конечная дата (timestamp)
-     * @param sortBy поле сортировки ('title', 'date', 'category')
-     * @param sortDirection направление сортировки ('ASC', 'DESC')
      */
     @RawQuery(observedEntities = [DocumentEntity::class])
-    fun advancedSearchDocuments(query: androidx.sqlite.db.SupportSQLiteQuery): Flow<List<DocumentEntity>>
+    fun advancedSearchDocuments(query: SupportSQLiteQuery): Flow<List<DocumentEntity>>
 
     /**
      * Получить документ с подробной информацией о категории.
@@ -100,10 +110,23 @@ interface DocumentDao {
     suspend fun getDocumentWithTags(documentId: Long): DocumentWithTags?
 
     /**
+     * Полная информация о документе
+     */
+    @Transaction
+    @Query("SELECT * FROM documents WHERE id = :documentId")
+    suspend fun getFullDocumentInfo(documentId: Long): FullDocumentInfo?
+
+    /**
      * Вставить новый документ.
      */
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertDocument(document: DocumentEntity): Long
+
+    /**
+     * Вставить несколько документов.
+     */
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertDocuments(documents: List<DocumentEntity>): List<Long>
 
     /**
      * Обновить документ.
@@ -148,29 +171,65 @@ interface DocumentDao {
     suspend fun updateCategory(documentId: Long, categoryId: Long, timestamp: Long = System.currentTimeMillis()): Int
 
     /**
+     * Обновить статус документа
+     */
+    @Query("UPDATE documents SET status = :status, date_modified = :timestamp WHERE id = :documentId")
+    suspend fun updateStatus(documentId: Long, status: String, timestamp: Long = System.currentTimeMillis()): Int
+
+    /**
+     * Обновить статус валидации документа
+     */
+    @Query("UPDATE documents SET validation_status = :validationStatus, date_modified = :timestamp WHERE id = :documentId")
+    suspend fun updateValidationStatus(documentId: Long, validationStatus: Int, timestamp: Long = System.currentTimeMillis()): Int
+
+    /**
+     * Обновить статус синхронизации документа
+     */
+    @Query("UPDATE documents SET sync_status = :syncStatus, date_modified = :timestamp WHERE id = :documentId")
+    suspend fun updateSyncStatus(documentId: Long, syncStatus: Int, timestamp: Long = System.currentTimeMillis()): Int
+
+    /**
      * Получить общее количество документов.
      */
     @Query("SELECT COUNT(*) FROM documents WHERE is_archived = 0")
     fun getDocumentCount(): Flow<Int>
 
     /**
-     * Получить размер всех файлов документов в байтах.
-     */
-    @Query("SELECT SUM(file_size) FROM documents WHERE is_archived = 0")
-    suspend fun getTotalStorageUsed(): Long?
-
-    /**
-     * Очистить базу данных от удаленных файлов.
-     * Удаляет записи о документах, файлы которых больше не существуют по указанному пути.
-     * @return количество удаленных записей
-     */
-    @Query("DELETE FROM documents WHERE NOT EXISTS (SELECT 1 FROM documents d WHERE d.image_path = documents.image_path LIMIT 1)")
-    suspend fun cleanupDeletedFiles(): Int
-
-    /**
-     * Подсчитать количество документов по категориям.
-     * @return Map с ID категории и количеством документов
+     * Получить количество документов по категориям.
      */
     @Query("SELECT category_id, COUNT(*) as count FROM documents WHERE is_archived = 0 GROUP BY category_id")
     suspend fun getDocumentCountByCategory(): Map<Long, Int>
+
+    /**
+     * Получить суммарную стоимость по документам за указанный период.
+     */
+    @Query("SELECT SUM(amount) FROM documents WHERE category_id IN (2, 5) AND document_date BETWEEN :startDate AND :endDate")
+    suspend fun getTotalAmountForPeriod(startDate: Date, endDate: Date): Double?
+
+    /**
+     * Получить количество документов по месяцам.
+     */
+    @Query(
+        """
+        SELECT strftime('%Y-%m', date_created / 1000, 'unixepoch') as month, COUNT(*) as count 
+        FROM documents 
+        WHERE date_created BETWEEN :startDate AND :endDate
+        GROUP BY month 
+        ORDER BY month
+        """
+    )
+    suspend fun getDocumentCountByMonth(startDate: Long, endDate: Long): Map<String, Int>
+
+    /**
+     * Поиск дубликатов документов
+     */
+    @Query(
+        """
+        SELECT d1.* FROM documents d1
+        JOIN documents d2 ON d1.document_number = d2.document_number AND d1.id != d2.id
+        WHERE d1.category_id = :categoryId AND d2.category_id = :categoryId
+        ORDER BY d1.date_modified DESC
+        """
+    )
+    suspend fun findDuplicateDocuments(categoryId: Long): List<DocumentEntity>
 }

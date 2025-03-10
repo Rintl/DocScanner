@@ -23,7 +23,6 @@ android {
             useSupportLibrary = true
         }
 
-        
         ndk {
             abiFilters.add("armeabi-v7a")
             abiFilters.add("arm64-v8a")
@@ -31,7 +30,6 @@ android {
             abiFilters.add("x86_64")
         }
 
-        
         ksp {
             arg("room.schemaLocation", "$projectDir/schemas")
             arg("room.incremental", "true")
@@ -141,15 +139,8 @@ dependencies {
 
     // ML Kit для OCR и обработки документов
     implementation(libs.mlkit.text.recognition)
-    implementation(libs.mlkit.document.scanner)
-    implementation(libs.mlkit.barcode.scanning)
     implementation(libs.mlkit.language.id)
-
-    // TensorFlow Lite для расширенных возможностей ИИ
-    implementation(libs.tensorflow.lite)
-    implementation(libs.tensorflow.lite.support)
-    implementation(libs.tensorflow.lite.metadata)
-    implementation(libs.tensorflow.lite.task.text)
+    implementation(libs.mlkit.barcode.scanning)
 
     // Работа с изображениями
     implementation(libs.coil)

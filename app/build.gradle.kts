@@ -23,7 +23,7 @@ android {
             useSupportLibrary = true
         }
 
-        // Добавляем поддержку всех ABI архитектур
+        
         ndk {
             abiFilters.add("armeabi-v7a")
             abiFilters.add("arm64-v8a")
@@ -31,7 +31,7 @@ android {
             abiFilters.add("x86_64")
         }
 
-        // Настройки для Room
+        
         ksp {
             arg("room.schemaLocation", "$projectDir/schemas")
             arg("room.incremental", "true")

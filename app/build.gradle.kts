@@ -167,7 +167,7 @@ dependencies {
     implementation(libs.pdfbox.android)
 
     // ColorPicker UI компонент
-    implementation(libs.colorpicker)
+    implementation("com.github.duanhong169:colorpicker:1.1.6")
 
     // Тестирование
     testImplementation(libs.junit)

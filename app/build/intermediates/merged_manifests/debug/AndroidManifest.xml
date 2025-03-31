@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.docscanner"
-    android:versionCode="1"
-    android:versionName="1.0" >
+    package="com.example.docscanner.debug"
+    android:versionCode="2"
+    android:versionName="1.1.0-debug" >
 
     <uses-sdk
         android:minSdkVersion="26"
         android:targetSdkVersion="34" />
 
-    <!-- Your existing permissions -->
+    <!-- Разрешения -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission
@@ -19,6 +19,7 @@
         android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.FLASHLIGHT" />
 
+    <!-- Функции устройства -->
     <uses-feature
         android:name="android.hardware.camera"
         android:required="true" />
@@ -29,11 +30,23 @@
         android:name="android.hardware.camera.flash"
         android:required="false" />
 
+    <queries>
+        <intent>
+            <action android:name="androidx.camera.extensions.action.VENDOR_ACTION" />
+        </intent>
+
+        <package android:name="androidx.test.orchestrator" />
+        <package android:name="androidx.test.services" />
+        <package android:name="com.google.android.apps.common.testing.services" />
+    </queries>
+
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+
     <permission
-        android:name="com.example.docscanner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:name="com.example.docscanner.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
 
-    <uses-permission android:name="com.example.docscanner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
+    <uses-permission android:name="com.example.docscanner.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
     <!-- <uses-sdk android:minSdkVersion="14"/> -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -42,17 +55,18 @@
         android:name="com.example.docscanner.DocScannerApplication"
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:debuggable="true"
         android:enableOnBackInvokedCallback="true"
         android:extractNativeLibs="true"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:testOnly="true"
         android:theme="@style/Theme.DocScanner" >
 
-        <!-- Add SplashActivity as the launcher -->
+        <!-- SplashActivity как основной экран запуска -->
         <activity
             android:name="com.example.docscanner.ui.SplashActivity"
             android:exported="true"
@@ -64,27 +78,32 @@
             </intent-filter>
         </activity>
 
-        <!-- Other activities without the MAIN/LAUNCHER intent filter -->
+        <!-- Основная активность -->
+        <activity
+            android:name="com.example.docscanner.MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Активности для работы с камерой и документами -->
+        <activity
+            android:name="com.example.docscanner.ui.camera.CameraActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.docscanner.ui.preview.ImagePreviewActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.docscanner.ui.editor.DocumentEditActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.example.docscanner.ui.settings.SettingsActivity"
             android:exported="false" />
-        <activity
-            android:name="com.example.docscanner.camera.CameraActivity"
-            android:exported="false" />
-        <activity
-            android:name="com.example.docscanner.preview.ImagePreviewActivity"
-            android:exported="false" />
-        <activity
-            android:name="com.example.docscanner.edit.DocumentEditActivity"
-            android:exported="false" />
-        <activity
-            android:name="com.example.docscanner.MainActivity"
-            android:exported="false" />
 
-        <!-- Provider stays the same -->
+        <!-- FileProvider для безопасного доступа к файлам -->
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.example.docscanner.provider"
+            android:authorities="com.example.docscanner.debug.provider"
             android:exported="false"
             android:grantUriPermissions="true" >
             <meta-data
@@ -92,9 +111,9 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <activity
-            android:name="androidx.compose.ui.tooling.PreviewActivity"
-            android:exported="true" />
+        <uses-library
+            android:name="androidx.camera.extensions.impl"
+            android:required="false" />
 
         <service
             android:name="androidx.camera.core.impl.MetadataHolderService"
@@ -112,6 +131,15 @@
                 android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
                 android:value="com.google.firebase.components.ComponentRegistrar" />
             <meta-data
+                android:name="com.google.firebase.components:com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data
+                android:name="com.google.firebase.components:com.google.mlkit.nl.languageid.internal.LanguageIdRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data
+                android:name="com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data
                 android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
                 android:value="com.google.firebase.components.ComponentRegistrar" />
             <meta-data
@@ -121,7 +149,7 @@
 
         <provider
             android:name="com.google.mlkit.common.internal.MlKitInitProvider"
-            android:authorities="com.example.docscanner.mlkitinitprovider"
+            android:authorities="com.example.docscanner.debug.mlkitinitprovider"
             android:exported="false"
             android:initOrder="99" />
 
@@ -129,10 +157,13 @@
             android:name="com.google.android.gms.common.api.GoogleApiActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity
+            android:name="androidx.compose.ui.tooling.PreviewActivity"
+            android:exported="true" />
 
         <provider
             android:name="androidx.startup.InitializationProvider"
-            android:authorities="com.example.docscanner.androidx-startup"
+            android:authorities="com.example.docscanner.debug.androidx-startup"
             android:exported="false" >
             <meta-data
                 android:name="androidx.emoji2.text.EmojiCompatInitializer"
@@ -145,9 +176,39 @@
                 android:value="androidx.startup" />
         </provider>
 
+        <activity
+            android:name="androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity"
+            android:exported="true"
+            android:theme="@style/WhiteBackgroundTheme" >
+            <intent-filter android:priority="-100" >
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity"
+            android:exported="true"
+            android:theme="@style/WhiteBackgroundTheme" >
+            <intent-filter android:priority="-100" >
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity"
+            android:exported="true"
+            android:theme="@style/WhiteBackgroundDialogTheme" >
+            <intent-filter android:priority="-100" >
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <meta-data
             android:name="com.google.android.gms.version"
             android:value="@integer/google_play_services_version" />
+
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:directBootAware="true"
+            android:exported="false" />
 
         <receiver
             android:name="androidx.profileinstaller.ProfileInstallReceiver"

@@ -42,7 +42,7 @@
 
         <!-- Основная активность -->
         <activity
-            android:name=".MainActivity"
+            android:name="ui.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
@@ -62,7 +62,7 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".ui.settings.SettingsActivity"
+            android:name="ui.settings.SettingsActivity"
             android:exported="false" />
 
         <!-- FileProvider для безопасного доступа к файлам -->

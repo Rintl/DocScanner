@@ -1,4 +1,4 @@
-package com.example.docscanner.data.converters
+package com.example.docscanner.data.converter
 
 import androidx.room.TypeConverter
 import java.text.SimpleDateFormat

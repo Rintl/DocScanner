@@ -1,11 +1,10 @@
-package com.example.docscanner.data.room.entity
+package com.example.docscanner.data.entity
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import data.entity.CategoryEntity
 import java.util.Date
 
 /**

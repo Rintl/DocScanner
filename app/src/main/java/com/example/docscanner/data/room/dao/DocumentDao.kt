@@ -1,6 +1,5 @@
 package com.example.docscanner.data.room.dao
 
-import androidx.lifecycle.LiveData
 import androidx.room.*
 import androidx.sqlite.db.SupportSQLiteQuery
 import com.example.docscanner.data.room.entity.DocumentEntity
@@ -149,44 +148,44 @@ interface DocumentDao {
     /**
      * Установить флаг избранного для документа.
      */
-    @Query("UPDATE documents SET is_favorite = :isFavorite, date_modified = :timestamp WHERE id = :documentId")
-    suspend fun setFavorite(documentId: Long, isFavorite: Boolean, timestamp: Long = System.currentTimeMillis()): Int
+    @Query("UPDATE documents SET is_favorite = :isFavorite, date_modified = :dateModified WHERE id = :documentId")
+    suspend fun setFavorite(documentId: Long, isFavorite: Boolean, dateModified: Date = Date()): Int
 
     /**
      * Архивировать/разархивировать документ.
      */
-    @Query("UPDATE documents SET is_archived = :isArchived, date_modified = :timestamp WHERE id = :documentId")
-    suspend fun setArchived(documentId: Long, isArchived: Boolean, timestamp: Long = System.currentTimeMillis()): Int
+    @Query("UPDATE documents SET is_archived = :isArchived, date_modified = :dateModified WHERE id = :documentId")
+    suspend fun setArchived(documentId: Long, isArchived: Boolean, dateModified: Date = Date()): Int
 
     /**
      * Обновить название документа.
      */
-    @Query("UPDATE documents SET title = :newTitle, date_modified = :timestamp WHERE id = :documentId")
-    suspend fun updateTitle(documentId: Long, newTitle: String, timestamp: Long = System.currentTimeMillis()): Int
+    @Query("UPDATE documents SET title = :newTitle, date_modified = :dateModified WHERE id = :documentId")
+    suspend fun updateTitle(documentId: Long, newTitle: String, dateModified: Date = Date()): Int
 
     /**
      * Обновить категорию документа.
      */
-    @Query("UPDATE documents SET category_id = :categoryId, date_modified = :timestamp WHERE id = :documentId")
-    suspend fun updateCategory(documentId: Long, categoryId: Long, timestamp: Long = System.currentTimeMillis()): Int
+    @Query("UPDATE documents SET category_id = :newCategoryId, date_modified = :dateModified WHERE category_id = :oldCategoryId")
+    suspend fun updateCategory(oldCategoryId: Long, newCategoryId: Long, dateModified: Date = Date()): Int
 
     /**
      * Обновить статус документа
      */
-    @Query("UPDATE documents SET status = :status, date_modified = :timestamp WHERE id = :documentId")
-    suspend fun updateStatus(documentId: Long, status: String, timestamp: Long = System.currentTimeMillis()): Int
+    @Query("UPDATE documents SET status = :status, date_modified = :dateModified WHERE id = :documentId")
+    suspend fun updateStatus(documentId: Long, status: String, dateModified: Date = Date()): Int
 
     /**
      * Обновить статус валидации документа
      */
-    @Query("UPDATE documents SET validation_status = :validationStatus, date_modified = :timestamp WHERE id = :documentId")
-    suspend fun updateValidationStatus(documentId: Long, validationStatus: Int, timestamp: Long = System.currentTimeMillis()): Int
+    @Query("UPDATE documents SET validation_status = :validationStatus, date_modified = :dateModified WHERE id = :documentId")
+    suspend fun updateValidationStatus(documentId: Long, validationStatus: Int, dateModified: Date = Date()): Int
 
     /**
      * Обновить статус синхронизации документа
      */
-    @Query("UPDATE documents SET sync_status = :syncStatus, date_modified = :timestamp WHERE id = :documentId")
-    suspend fun updateSyncStatus(documentId: Long, syncStatus: Int, timestamp: Long = System.currentTimeMillis()): Int
+    @Query("UPDATE documents SET sync_status = :syncStatus, date_modified = :dateModified WHERE id = :documentId")
+    suspend fun updateSyncStatus(documentId: Long, syncStatus: Int, dateModified: Date = Date()): Int
 
     /**
      * Получить общее количество документов.
@@ -207,29 +206,14 @@ interface DocumentDao {
     suspend fun getTotalAmountForPeriod(startDate: Date, endDate: Date): Double?
 
     /**
-     * Получить количество документов по месяцам.
+     * Очистка базы данных от удаленных файлов
      */
-    @Query(
-        """
-        SELECT strftime('%Y-%m', date_created / 1000, 'unixepoch') as month, COUNT(*) as count 
-        FROM documents 
-        WHERE date_created BETWEEN :startDate AND :endDate
-        GROUP BY month 
-        ORDER BY month
-        """
-    )
-    suspend fun getDocumentCountByMonth(startDate: Long, endDate: Long): Map<String, Int>
+    @Query("DELETE FROM documents WHERE NOT EXISTS (SELECT 1 FROM documents WHERE image_path = documents.image_path)")
+    suspend fun cleanupDeletedFiles(): Int
 
     /**
-     * Поиск дубликатов документов
+     * Получить общий размер всех файлов
      */
-    @Query(
-        """
-        SELECT d1.* FROM documents d1
-        JOIN documents d2 ON d1.document_number = d2.document_number AND d1.id != d2.id
-        WHERE d1.category_id = :categoryId AND d2.category_id = :categoryId
-        ORDER BY d1.date_modified DESC
-        """
-    )
-    suspend fun findDuplicateDocuments(categoryId: Long): List<DocumentEntity>
+    @Query("SELECT SUM(file_size) FROM documents")
+    suspend fun getTotalStorageUsed(): Long?
 }

@@ -1,187 +1,140 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.kapt)
-    alias(libs.plugins.kotlin.parcelize)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.hilt)
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-kapt'
+    id 'kotlin-parcelize'
+    id 'dagger.hilt.android.plugin'
 }
 
 android {
-    namespace = "com.example.docscanner"
-    compileSdk = 34
+    namespace 'com.example.docscanner'
+    compileSdk 34
 
     defaultConfig {
-        applicationId = "com.example.docscanner"
-        minSdk = 26
-        targetSdk = 34
-        versionCode = 2
-        versionName = "1.1.0"
+        applicationId "com.example.docscanner"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
-            useSupportLibrary = true
+            useSupportLibrary true
         }
 
-        ndk {
-            abiFilters.add("armeabi-v7a")
-            abiFilters.add("arm64-v8a")
-            abiFilters.add("x86")
-            abiFilters.add("x86_64")
-        }
-
-        ksp {
-            arg("room.schemaLocation", "$projectDir/schemas")
-            arg("room.incremental", "true")
-            arg("room.expandProjection", "true")
+        // Room Schema Location
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
         }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
-            isMinifyEnabled = false
-            applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug"
+            minifyEnabled false
+            applicationIdSuffix ".debug"
+            debuggable true
         }
     }
-
-    buildFeatures {
-        compose = true
-        viewBinding = true
-        buildConfig = true
-    }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion = libs.versions.composeCompiler.get()
-    }
-
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility JavaVersion.VERSION_17
+                targetCompatibility JavaVersion.VERSION_17
     }
-
     kotlinOptions {
-        jvmTarget = "17"
+        jvmTarget = '17'
     }
-
-    packaging {
+    buildFeatures {
+        compose true
+        viewBinding true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.4.3'
+    }
+    packagingOptions {
         resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
-            excludes += "META-INF/DEPENDENCIES"
-            excludes += "META-INF/LICENSE"
-            excludes += "META-INF/LICENSE.txt"
-            excludes += "META-INF/license.txt"
-            excludes += "META-INF/NOTICE"
-            excludes += "META-INF/NOTICE.txt"
-            excludes += "META-INF/notice.txt"
-            excludes += "META-INF/INDEX.LIST"
-        }
-        jniLibs {
-            useLegacyPackaging = true
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
         }
     }
 }
 
 dependencies {
-    // Основные библиотеки Android
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.material)
-    implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.lifecycle.viewmodel)
-    implementation(libs.androidx.lifecycle.runtime)
-    implementation(libs.androidx.lifecycle.livedata)
+    // Core Android
+    implementation 'androidx.core:core-ktx:1.10.1'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.activity:activity-compose:1.7.2'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.1'
 
-    // Hilt для внедрения зависимостей
-    implementation(libs.hilt.android)
-    kapt(libs.hilt.android.compiler)
-    implementation(libs.hilt.navigation.compose)
+    // Material Design
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.compose.material3:material3:1.1.1'
 
-    // Room для базы данных
-    implementation(libs.room.runtime)
-    implementation(libs.room.ktx)
-    ksp(libs.room.compiler)
+    // Compose
+    implementation platform('androidx.compose:compose-bom:2023.03.00')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.runtime:runtime-livedata'
+    implementation 'androidx.navigation:navigation-compose:2.7.0'
+    implementation 'androidx.hilt:hilt-navigation-compose:1.0.0'
 
-    // Coroutines для асинхронных операций
-    implementation(libs.coroutines.core)
-    implementation(libs.coroutines.android)
-    implementation(libs.coroutines.play.services)
+    // Room Database
+    def room_version = "2.5.2"
+    implementation "androidx.room:room-runtime:$room_version"
+    implementation "androidx.room:room-ktx:$room_version"
+    kapt "androidx.room:room-compiler:$room_version"
 
-    // Compose UI
-    implementation(libs.androidx.activity.compose)
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.ui.graphics)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.icons)
-    implementation(libs.androidx.compose.navigation)
-    implementation(libs.androidx.compose.lifecycle)
-    implementation(libs.androidx.compose.runtime.livedata)
+    // Hilt for dependency injection
+    def hilt_version = "2.45"
+    implementation "com.google.dagger:hilt-android:$hilt_version"
+    kapt "com.google.dagger:hilt-android-compiler:$hilt_version"
 
-    // Accompanist для дополнительных возможностей Compose
-    implementation(libs.accompanist.systemuicontroller)
-    implementation(libs.accompanist.permissions)
+    // Coroutines
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.1'
 
-    // CameraX для работы с камерой
-    implementation(libs.androidx.camera.core)
-    implementation(libs.androidx.camera.camera2)
-    implementation(libs.androidx.camera.lifecycle)
-    implementation(libs.androidx.camera.view)
-    implementation(libs.androidx.camera.extensions)
+    // DataStore Preferences
+    implementation "androidx.datastore:datastore-preferences:1.0.0"
 
-    // ML Kit для OCR и обработки документов
-    implementation(libs.mlkit.text.recognition)
-    implementation(libs.mlkit.language.id)
-    implementation(libs.mlkit.barcode.scanning)
+    // Timber for logging
+    implementation 'com.jakewharton.timber:timber:5.0.1'
 
-    // Работа с изображениями
-    implementation(libs.coil)
-    implementation(libs.coil.compose)
-    implementation(libs.coil.gif)
-    implementation(libs.androidx.exifinterface)
+    // CameraX
+    def camerax_version = "1.2.3"
+    implementation "androidx.camera:camera-camera2:$camerax_version"
+    implementation "androidx.camera:camera-lifecycle:$camerax_version"
+    implementation "androidx.camera:camera-view:$camerax_version"
 
-    // Сеть для возможной интеграции с внешними серверами
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.moshi)
-    implementation(libs.okhttp)
-    implementation(libs.okhttp.logging)
-    implementation(libs.moshi)
-    implementation(libs.moshi.kotlin)
+    // Color Picker
+    implementation 'top.defaults:colorpicker:1.0.0'
 
-    // Логирование и отладка
-    implementation(libs.timber)
+    // ViewModel
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.1"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1"
 
-    // Анимации
-    implementation(libs.lottie)
-    implementation(libs.lottie.compose)
+    // MLKit for OCR and document recognition
+    implementation 'com.google.mlkit:text-recognition:16.0.0'
+    implementation 'com.google.mlkit:document-scanner:16.0.0-beta1'
+    implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.0'
 
-    // PDF обработка
-    implementation(libs.pdfbox.android)
+    // SQLCipher for database encryption
+    implementation "net.zetetic:android-database-sqlcipher:4.5.3"
 
-    // ColorPicker UI компонент
-    implementation("com.github.duanhong169:colorpicker:1.1.6")
+    // WorkManager for background tasks
+    implementation "androidx.work:work-runtime-ktx:2.8.1"
 
-    // Тестирование
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso)
-    androidTestImplementation(libs.androidx.ui.test)
-    debugImplementation(libs.androidx.ui.test)
-    debugImplementation(libs.androidx.compose.ui.tooling)
-}
+    // ExifInterface for image processing
+    implementation "androidx.exifinterface:exifinterface:1.3.6"
 
-// Скрипт, который не позволяет IDE сбрасывать версии библиотек
-configurations.configureEach {
-    resolutionStrategy {
-        force(libs.androidx.core.ktx)
-        force(libs.androidx.activity.compose)
-    }
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation platform('androidx.compose:compose-bom:2023.03.00')
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
 }

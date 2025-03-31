@@ -1,4 +1,4 @@
-package com.example.docscanner.data.room.entity
+package com.example.docscanner.data.entity
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
@@ -32,40 +32,4 @@ data class TagEntity(
 
     @ColumnInfo(name = "created_at")
     val createdAt: Long = System.currentTimeMillis() // Время создания тега
-)
-
-/**
- * Entity класс для связи многие-ко-многим между документами и тегами.
- */
-@Entity(
-    tableName = "document_tag_cross_ref",
-    primaryKeys = ["document_id", "tag_id"],
-    foreignKeys = [
-        androidx.room.ForeignKey(
-            entity = DocumentEntity::class,
-            parentColumns = ["id"],
-            childColumns = ["document_id"],
-            onDelete = androidx.room.ForeignKey.CASCADE // Удаление документа удаляет все его связи с тегами
-        ),
-        androidx.room.ForeignKey(
-            entity = TagEntity::class,
-            parentColumns = ["id"],
-            childColumns = ["tag_id"],
-            onDelete = androidx.room.ForeignKey.CASCADE // Удаление тега удаляет все его связи с документами
-        )
-    ],
-    indices = [
-        Index("document_id"),
-        Index("tag_id")
-    ]
-)
-data class DocumentTagCrossRef(
-    @ColumnInfo(name = "document_id")
-    val documentId: Long,
-
-    @ColumnInfo(name = "tag_id")
-    val tagId: Long,
-
-    @ColumnInfo(name = "added_at")
-    val addedAt: Long = System.currentTimeMillis() // Время добавления тега к документу
 )

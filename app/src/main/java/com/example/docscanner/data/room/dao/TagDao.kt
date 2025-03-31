@@ -1,7 +1,8 @@
 package com.example.docscanner.data.room.dao
 
 import androidx.room.*
-import data.entity.DocumentTagCrossRef
+import com.example.docscanner.data.entity.DocumentTagCrossRef
+import com.example.docscanner.data.room.entity.DocumentEntity
 import com.example.docscanner.data.room.entity.TagEntity
 import com.example.docscanner.data.room.relation.TagWithDocuments
 import kotlinx.coroutines.flow.Flow
@@ -103,7 +104,7 @@ interface TagDao {
         ORDER BY d.date_modified DESC
         """
     )
-    fun getDocumentsWithTag(tagId: Long): Flow<List<com.example.docscanner.data.room.entity.DocumentEntity>>
+    fun getDocumentsWithTag(tagId: Long): Flow<List<DocumentEntity>>
 
     /**
      * Увеличить счетчик использования тега.

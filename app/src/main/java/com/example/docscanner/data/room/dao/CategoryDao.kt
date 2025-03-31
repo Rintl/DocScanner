@@ -1,7 +1,7 @@
 package com.example.docscanner.data.room.dao
 
 import androidx.room.*
-import data.entity.CategoryEntity
+import com.example.docscanner.data.entity.CategoryEntity
 import com.example.docscanner.data.room.relation.CategoryWithDocuments
 import kotlinx.coroutines.flow.Flow
 
@@ -64,7 +64,7 @@ interface CategoryDao {
      * Добавить несколько категорий.
      */
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertCategories(vararg categories: CategoryEntity): List<Long>
+    suspend fun insertAll(categories: List<CategoryEntity>)
 
     /**
      * Обновить категорию.
@@ -110,7 +110,7 @@ interface CategoryDao {
     /**
      * Проверить существование категории по имени.
      */
-    @Query("SELECT COUNT(*) FROM categories WHERE name = :name")
+    @Query("SELECT COUNT(*) > 0 FROM categories WHERE name = :name")
     suspend fun categoryExists(name: String): Boolean
 
     /**

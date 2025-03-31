@@ -6,23 +6,26 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.example.docscanner.data.entity.CategoryEntity
+import com.example.docscanner.data.entity.DocumentEntity
+import com.example.docscanner.data.entity.DocumentTagCrossRef
+import com.example.docscanner.data.entity.TagEntity
 import com.example.docscanner.data.room.converter.Converters
 import com.example.docscanner.data.room.dao.CategoryDao
 import com.example.docscanner.data.room.dao.DocumentDao
 import com.example.docscanner.data.room.dao.TagDao
-import data.entity.CategoryEntity
-import com.example.docscanner.data.room.entity.DocumentEntity
-import data.entity.DocumentTagCrossRef
-import com.example.docscanner.data.room.entity.TagEntity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import net.sqlcipher.database.SQLiteDatabase
 import net.sqlcipher.database.SupportFactory
 import timber.log.Timber
+import javax.inject.Inject
+import javax.inject.Provider
+import javax.inject.Singleton
 
 /**
- * Основной класс базы данных приложения
+ * Основной класс базы данных приложения с использованием Room
  */
 @Database(
     entities = [
@@ -49,32 +52,34 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun getInstance(context: Context, passphrase: String? = null): AppDatabase {
             return INSTANCE ?: synchronized(this) {
-                val builder = Room.databaseBuilder(
-                    context.applicationContext,
-                    AppDatabase::class.java,
-                    DATABASE_NAME
-                )
-                    .addCallback(object : RoomDatabase.Callback() {
-                        override fun onCreate(db: SupportSQLiteDatabase) {
-                            super.onCreate(db)
-                            // Заполняем базу данных начальными данными
-                            CoroutineScope(Dispatchers.IO).launch {
-                                prepopulateDatabase(getInstance(context, passphrase))
-                            }
-                        }
-                    })
-                    .fallbackToDestructiveMigration() // В продакшене заменить на правильные миграции
-
-                // Добавляем шифрование, если передан пароль
-                if (!passphrase.isNullOrEmpty()) {
-                    val factory = SupportFactory(SQLiteDatabase.getBytes(passphrase.toCharArray()))
-                    builder.openHelperFactory(factory)
-                }
-
-                val instance = builder.build()
-                INSTANCE = instance
-                instance
+                buildDatabase(context, passphrase).also { INSTANCE = it }
             }
+        }
+
+        private fun buildDatabase(context: Context, passphrase: String?): AppDatabase {
+            val builder = Room.databaseBuilder(
+                context.applicationContext,
+                AppDatabase::class.java,
+                DATABASE_NAME
+            )
+                .addCallback(object : RoomDatabase.Callback() {
+                    override fun onCreate(db: SupportSQLiteDatabase) {
+                        super.onCreate(db)
+                        // При первом создании БД заполняем её начальными данными
+                        CoroutineScope(Dispatchers.IO).launch {
+                            prepopulateDatabase(getInstance(context, passphrase))
+                        }
+                    }
+                })
+                .fallbackToDestructiveMigration() // В продакшене заменить на правильные миграции
+
+            // Добавляем шифрование, если передан пароль
+            if (!passphrase.isNullOrEmpty()) {
+                val factory = SupportFactory(SQLiteDatabase.getBytes(passphrase.toCharArray()))
+                builder.openHelperFactory(factory)
+            }
+
+            return builder.build()
         }
 
         /**
@@ -143,5 +148,18 @@ abstract class AppDatabase : RoomDatabase() {
                 Timber.e(e, "Ошибка при добавлении предустановленных категорий")
             }
         }
+    }
+}
+
+/**
+ * Провайдер для AppDatabase с поддержкой Dagger Hilt
+ */
+@Singleton
+class AppDatabaseProvider @Inject constructor(
+    private val context: Context,
+    private val encryptionKeyProvider: Provider<String?>
+) {
+    val database: AppDatabase by lazy {
+        AppDatabase.getInstance(context, encryptionKeyProvider.get())
     }
 }

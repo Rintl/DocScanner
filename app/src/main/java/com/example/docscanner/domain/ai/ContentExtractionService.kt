@@ -1,14 +1,9 @@
 package com.example.docscanner.domain.ai
 
 import android.content.Context
-import com.example.docscanner.BuildConfig
-import data.model.ExtractedField
-import com.example.docscanner.delete.converter.EnterpriseAuthManager
-import com.example.docscanner.network.ApiService
-import com.example.docscanner.network.models.FieldExtractionRequest
+import com.example.docscanner.data.model.ExtractedField
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import retrofit2.HttpException
 import timber.log.Timber
 import java.util.regex.Pattern
 import javax.inject.Inject
@@ -20,12 +15,10 @@ import javax.inject.Singleton
 @Singleton
 class ContentExtractionService @Inject constructor(
     private val context: Context,
-    private val apiService: ApiService,
-    private val authManager: EnterpriseAuthManager,
     private val localAIModelManager: LocalAIModelManager
 ) {
     companion object {
-        private const val MAX_TEXT_LENGTH = 10000 // Максимальная длина текста для API
+        private const val MAX_TEXT_LENGTH = 10000 // Максимальная длина текста для обработки
 
         // Типы документов и их поля
         private val DOCUMENT_FIELD_TYPES = mapOf(
@@ -48,57 +41,16 @@ class ContentExtractionService @Inject constructor(
         val type = normalizeDocumentType(documentType)
 
         try {
-            // Сначала пытаемся использовать API
-            if (BuildConfig.USE_EXTRACTION_API) {
-                try {
-                    val apiFields = extractFieldsApi(truncatedText, type)
-                    if (apiFields.isNotEmpty()) {
-                        return@withContext apiFields
-                    }
-                } catch (e: Exception) {
-                    Timber.e(e, "Ошибка извлечения полей через API")
-                }
-            }
+            // Пытаемся использовать локальные модели для извлечения полей
+            val localFields = extractFieldsLocal(truncatedText, type)
 
-            // В случае ошибки API или если API не используется, применяем локальные методы
-            extractFieldsLocal(truncatedText, type)
+            // Если у нас есть подключение к внешнему API, можно было бы использовать его
+            // для более точного извлечения полей и дополнения локальных результатов
+
+            return@withContext localFields
         } catch (e: Exception) {
             Timber.e(e, "Ошибка при извлечении полей документа")
             emptyList<ExtractedField>()
-        }
-    }
-
-    /**
-     * Извлечение полей через API
-     */
-    private suspend fun extractFieldsApi(text: String, documentType: String): List<ExtractedField> {
-        val fieldTypes = DOCUMENT_FIELD_TYPES[documentType] ?: DOCUMENT_FIELD_TYPES["document"] ?: emptyList()
-
-        val request = FieldExtractionRequest(
-            text = text,
-            language = "ru",
-            documentType = documentType,
-            fieldTypes = fieldTypes
-        )
-
-        val token = authManager.getAuthToken()
-        val response = if (token != null) {
-            apiService.extractFields("Bearer $token", request)
-        } else {
-            apiService.extractFields(request)
-        }
-
-        if (!response.isSuccessful || response.body() == null) {
-            throw HttpException(response)
-        }
-
-        return response.body()!!.fields.map { field ->
-            ExtractedField(
-                name = field.name,
-                value = field.value,
-                confidence = field.confidence,
-                metadata = field.metadata
-            )
         }
     }
 

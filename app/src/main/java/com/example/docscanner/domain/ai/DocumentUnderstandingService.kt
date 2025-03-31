@@ -1,40 +1,29 @@
 package com.example.docscanner.domain.ai
 
 import android.content.Context
-import com.example.docscanner.BuildConfig
-import com.example.docscanner.delete.converter.EnterpriseAuthManager
-import com.example.docscanner.network.ApiService
-import com.example.docscanner.network.models.DocumentAnalysisRequest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import retrofit2.HttpException
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Сервис для понимания документов с использованием внешнего API или локальных моделей
+ * Сервис для анализа и понимания документов с использованием AI
  */
 @Singleton
 class DocumentUnderstandingService @Inject constructor(
     private val context: Context,
-    private val apiService: ApiService,
-    private val authManager: EnterpriseAuthManager,
     private val localAIModelManager: LocalAIModelManager
 ) {
     companion object {
-        private const val MAX_TEXT_LENGTH = 5000 // Максимальная длина текста для API
-        private const val API_TIMEOUT_MS = 30000L // Таймаут API запроса
+        private const val MAX_TEXT_LENGTH = 5000 // Максимальная длина текста для обработки
 
         // Режимы работы сервиса
-        private const val MODE_API_ONLY = "api_only"         // Только API
         private const val MODE_LOCAL_ONLY = "local_only"     // Только локальные модели
-        private const val MODE_HYBRID = "hybrid"             // Гибридный режим
-        private const val MODE_API_FALLBACK = "api_fallback" // API с локальным запасным вариантом
     }
 
-    // Текущий режим работы сервиса
-    private val serviceMode = BuildConfig.AI_SERVICE_MODE ?: MODE_API_FALLBACK
+    // Текущий режим работы сервиса - только локальные модели
+    private val serviceMode = MODE_LOCAL_ONLY
 
     /**
      * Классификация типа документа
@@ -43,58 +32,11 @@ class DocumentUnderstandingService @Inject constructor(
         val truncatedText = text.take(MAX_TEXT_LENGTH)
 
         try {
-            when (serviceMode) {
-                MODE_API_ONLY -> classifyDocumentApi(truncatedText)
-                MODE_LOCAL_ONLY -> classifyDocumentLocal(truncatedText)
-                MODE_HYBRID -> {
-                    // В гибридном режиме используем и API, и локальные модели и объединяем результаты
-                    val apiResult = try {
-                        classifyDocumentApi(truncatedText)
-                    } catch (e: Exception) {
-                        null
-                    }
-
-                    val localResult = classifyDocumentLocal(truncatedText)
-
-                    // Если API вернул результат, используем его, иначе локальный
-                    apiResult ?: localResult
-                }
-                else -> { // MODE_API_FALLBACK
-                    try {
-                        classifyDocumentApi(truncatedText)
-                    } catch (e: Exception) {
-                        Timber.e(e, "Ошибка классификации через API, используем локальную модель")
-                        classifyDocumentLocal(truncatedText)
-                    }
-                }
-            }
+            // В данной реализации используем только локальные модели
+            classifyDocumentLocal(truncatedText)
         } catch (e: Exception) {
             Timber.e(e, "Ошибка при классификации документа")
             "document" // Тип по умолчанию
-        }
-    }
-
-    /**
-     * Классификация документа через API
-     */
-    private suspend fun classifyDocumentApi(text: String): String {
-        val request = DocumentAnalysisRequest(
-            text = text,
-            language = "ru",
-            operation = "classify"
-        )
-
-        val token = authManager.getAuthToken()
-        val response = if (token != null) {
-            apiService.analyzeDocument("Bearer $token", request)
-        } else {
-            apiService.analyzeDocument(request)
-        }
-
-        return if (response.isSuccessful && response.body() != null) {
-            response.body()!!.documentType
-        } else {
-            throw HttpException(response)
         }
     }
 
@@ -112,66 +54,11 @@ class DocumentUnderstandingService @Inject constructor(
         val truncatedText = text.take(MAX_TEXT_LENGTH)
 
         try {
-            when (serviceMode) {
-                MODE_API_ONLY -> extractKeywordsApi(truncatedText, documentType)
-                MODE_LOCAL_ONLY -> extractKeywordsLocal(truncatedText)
-                MODE_HYBRID -> {
-                    val apiResult = try {
-                        extractKeywordsApi(truncatedText, documentType)
-                    } catch (e: Exception) {
-                        null
-                    }
-
-                    val localResult = extractKeywordsLocal(truncatedText)
-
-                    // Объединяем результаты, если оба доступны
-                    if (apiResult != null) {
-                        val combined = (apiResult.split(", ") + localResult.split(", "))
-                            .distinct()
-                            .take(15)
-                            .joinToString(", ")
-                        combined
-                    } else {
-                        localResult
-                    }
-                }
-                else -> { // MODE_API_FALLBACK
-                    try {
-                        extractKeywordsApi(truncatedText, documentType)
-                    } catch (e: Exception) {
-                        Timber.e(e, "Ошибка извлечения ключевых слов через API, используем локальную модель")
-                        extractKeywordsLocal(truncatedText)
-                    }
-                }
-            }
+            extractKeywordsLocal(truncatedText)
         } catch (e: Exception) {
             Timber.e(e, "Ошибка при извлечении ключевых слов")
-            extractKeywordsLocal(truncatedText) // Запасной вариант
-        }
-    }
-
-    /**
-     * Извлечение ключевых слов через API
-     */
-    private suspend fun extractKeywordsApi(text: String, documentType: String): String {
-        val request = DocumentAnalysisRequest(
-            text = text,
-            language = "ru",
-            operation = "extract_keywords",
-            documentType = documentType
-        )
-
-        val token = authManager.getAuthToken()
-        val response = if (token != null) {
-            apiService.analyzeDocument("Bearer $token", request)
-        } else {
-            apiService.analyzeDocument(request)
-        }
-
-        return if (response.isSuccessful && response.body() != null) {
-            response.body()!!.keywords
-        } else {
-            throw HttpException(response)
+            // В случае ошибки возвращаем пустую строку
+            ""
         }
     }
 
@@ -186,61 +73,11 @@ class DocumentUnderstandingService @Inject constructor(
      * Предложить теги для документа
      */
     suspend fun suggestTags(text: String, documentType: String): List<String> = withContext(Dispatchers.IO) {
-        val truncatedText = text.take(MAX_TEXT_LENGTH)
-
         try {
-            when (serviceMode) {
-                MODE_API_ONLY -> suggestTagsApi(truncatedText, documentType)
-                MODE_LOCAL_ONLY -> suggestTagsLocal(truncatedText, documentType)
-                MODE_HYBRID -> {
-                    val apiResult = try {
-                        suggestTagsApi(truncatedText, documentType)
-                    } catch (e: Exception) {
-                        null
-                    }
-
-                    val localResult = suggestTagsLocal(truncatedText, documentType)
-
-                    // Объединяем и ограничиваем количество тегов
-                    (apiResult ?: emptyList()) + localResult
-                }
-                else -> { // MODE_API_FALLBACK
-                    try {
-                        suggestTagsApi(truncatedText, documentType)
-                    } catch (e: Exception) {
-                        Timber.e(e, "Ошибка предложения тегов через API, используем локальную модель")
-                        suggestTagsLocal(truncatedText, documentType)
-                    }
-                }
-            }
+            suggestTagsLocal(text, documentType)
         } catch (e: Exception) {
             Timber.e(e, "Ошибка при генерации тегов")
             listOf(documentType) // Базовый тег как запасной вариант
-        }
-    }
-
-    /**
-     * Предложение тегов через API
-     */
-    private suspend fun suggestTagsApi(text: String, documentType: String): List<String> {
-        val request = DocumentAnalysisRequest(
-            text = text,
-            language = "ru",
-            operation = "suggest_tags",
-            documentType = documentType
-        )
-
-        val token = authManager.getAuthToken()
-        val response = if (token != null) {
-            apiService.analyzeDocument("Bearer $token", request)
-        } else {
-            apiService.analyzeDocument(request)
-        }
-
-        return if (response.isSuccessful && response.body() != null) {
-            response.body()!!.tags
-        } else {
-            throw HttpException(response)
         }
     }
 
@@ -255,50 +92,15 @@ class DocumentUnderstandingService @Inject constructor(
      * Генерация краткого содержания документа
      */
     suspend fun generateSummary(text: String, documentType: String): String = withContext(Dispatchers.IO) {
-        val truncatedText = text.take(MAX_TEXT_LENGTH)
-
         try {
-            when (serviceMode) {
-                MODE_API_ONLY -> generateSummaryApi(truncatedText, documentType)
-                MODE_LOCAL_ONLY -> generateSummaryLocal(truncatedText)
-                MODE_HYBRID, MODE_API_FALLBACK -> {
-                    try {
-                        generateSummaryApi(truncatedText, documentType)
-                    } catch (e: Exception) {
-                        Timber.e(e, "Ошибка генерации краткого содержания через API, используем локальную модель")
-                        generateSummaryLocal(truncatedText)
-                    }
-                }
-            }
+            // Если текст слишком короткий, возвращаем его как есть
+            if (text.length < 200) return@withContext text
+
+            generateSummaryLocal(text)
         } catch (e: Exception) {
             Timber.e(e, "Ошибка при генерации краткого содержания")
             // Возвращаем первый абзац как запасной вариант
-            text.split("\n\n").firstOrNull() ?: text.take(200)
-        }
-    }
-
-    /**
-     * Генерация краткого содержания через API
-     */
-    private suspend fun generateSummaryApi(text: String, documentType: String): String {
-        val request = DocumentAnalysisRequest(
-            text = text,
-            language = "ru",
-            operation = "summarize",
-            documentType = documentType
-        )
-
-        val token = authManager.getAuthToken()
-        val response = if (token != null) {
-            apiService.analyzeDocument("Bearer $token", request)
-        } else {
-            apiService.analyzeDocument(request)
-        }
-
-        return if (response.isSuccessful && response.body() != null) {
-            response.body()!!.summary
-        } else {
-            throw HttpException(response)
+            text.split("\n\n").firstOrNull()?.take(200) ?: text.take(200)
         }
     }
 
@@ -308,4 +110,148 @@ class DocumentUnderstandingService @Inject constructor(
     private suspend fun generateSummaryLocal(text: String): String {
         return localAIModelManager.generateSummary(text)
     }
+
+    /**
+     * Анализ тональности документа (положительная, отрицательная, нейтральная)
+     */
+    suspend fun analyzeSentiment(text: String): SentimentResult = withContext(Dispatchers.IO) {
+        try {
+            val truncatedText = text.take(MAX_TEXT_LENGTH)
+            val sentiment = extractSentimentLocal(truncatedText)
+            SentimentResult(sentiment, 0.7f) // Фиксированная уверенность, т.к. это простая реализация
+        } catch (e: Exception) {
+            Timber.e(e, "Ошибка при анализе тональности")
+            SentimentResult(Sentiment.NEUTRAL, 0.5f)
+        }
+    }
+
+    /**
+     * Локальный анализ тональности
+     */
+    private fun extractSentimentLocal(text: String): Sentiment {
+        // Очень упрощенный анализ тональности на основе ключевых слов
+        val lowerText = text.lowercase()
+
+        // Список позитивных слов
+        val positiveWords = listOf(
+            "успешно", "положительно", "согласен", "одобрено", "благодарим",
+            "принято", "подтверждаем", "удовлетворительно", "завершено", "выполнено"
+        )
+
+        // Список негативных слов
+        val negativeWords = listOf(
+            "отказ", "отклонено", "ошибка", "задолженность", "просрочено",
+            "отрицательно", "претензия", "нарушение", "неудовлетворительно", "штраф"
+        )
+
+        // Подсчет позитивных и негативных слов
+        var positiveCount = 0
+        var negativeCount = 0
+
+        for (word in positiveWords) {
+            positiveCount += countWordOccurrences(lowerText, word)
+        }
+
+        for (word in negativeWords) {
+            negativeCount += countWordOccurrences(lowerText, word)
+        }
+
+        // Определение тональности
+        return when {
+            positiveCount > negativeCount * 2 -> Sentiment.POSITIVE
+            negativeCount > positiveCount * 2 -> Sentiment.NEGATIVE
+            else -> Sentiment.NEUTRAL
+        }
+    }
+
+    /**
+     * Подсчет вхождений слова в текст
+     */
+    private fun countWordOccurrences(text: String, word: String): Int {
+        val regex = Regex("\\b$word\\b")
+        return regex.findAll(text).count()
+    }
+
+    /**
+     * Анализ защищенных данных в документе (PII)
+     */
+    suspend fun detectSensitiveData(text: String): List<SensitiveDataResult> = withContext(Dispatchers.IO) {
+        try {
+            detectSensitiveDataLocal(text)
+        } catch (e: Exception) {
+            Timber.e(e, "Ошибка при обнаружении чувствительной информации")
+            emptyList()
+        }
+    }
+
+    /**
+     * Локальное обнаружение чувствительной информации
+     */
+    private fun detectSensitiveDataLocal(text: String): List<SensitiveDataResult> {
+        val results = mutableListOf<SensitiveDataResult>()
+
+        // Паттерны для различных типов чувствительной информации
+        val patterns = mapOf(
+            SensitiveDataType.INN to Regex("\\b\\d{10}\\b|\\b\\d{12}\\b"), // ИНН физлиц и организаций
+            SensitiveDataType.PASSPORT to Regex("\\b\\d{4}\\s*\\d{6}\\b"), // Паспорт РФ: серия и номер
+            SensitiveDataType.PHONE to Regex("\\b(?:\\+7|8)[\\s-]?\\(?\\d{3}\\)?[\\s-]?\\d{3}[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"), // Телефон
+            SensitiveDataType.EMAIL to Regex("\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b"), // Email
+            SensitiveDataType.CREDIT_CARD to Regex("\\b(?:\\d{4}[\\s-]?){4}\\b") // Номер кредитной карты
+        )
+
+        // Поиск совпадений
+        for ((type, regex) in patterns) {
+            val matches = regex.findAll(text)
+            matches.forEach { match ->
+                results.add(
+                    SensitiveDataResult(
+                        type = type,
+                        value = match.value,
+                        start = match.range.first,
+                        end = match.range.last + 1
+                    )
+                )
+            }
+        }
+
+        return results
+    }
 }
+
+/**
+ * Типы тональностей документа
+ */
+enum class Sentiment {
+    POSITIVE,
+    NEGATIVE,
+    NEUTRAL
+}
+
+/**
+ * Результат анализа тональности
+ */
+data class SentimentResult(
+    val sentiment: Sentiment,
+    val confidence: Float
+)
+
+/**
+ * Типы чувствительной информации
+ */
+enum class SensitiveDataType {
+    INN,
+    PASSPORT,
+    PHONE,
+    EMAIL,
+    CREDIT_CARD
+}
+
+/**
+ * Результат обнаружения чувствительной информации
+ */
+data class SensitiveDataResult(
+    val type: SensitiveDataType,
+    val value: String,
+    val start: Int,
+    val end: Int
+)

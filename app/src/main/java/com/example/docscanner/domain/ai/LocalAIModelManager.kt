@@ -31,25 +31,25 @@ class LocalAIModelManager @Inject constructor(
     suspend fun classifyDocumentType(text: String): String = withContext(Dispatchers.Default) {
         try {
             // Используем встроенную классификацию из DocumentClassifier
-            return@withContext DocumentClassifier.classifyDocument(text)
+            DocumentClassifier.classifyDocument(text)
         } catch (e: Exception) {
             Timber.e(e, "Ошибка при классификации документа локально")
 
             // Простой запасной алгоритм
             val lowerText = text.lowercase(Locale.getDefault())
-            return@withContext when {
+            when {
                 lowerText.contains("счет") || lowerText.contains("invoice") ||
-                        lowerText.contains("оплат") || lowerText.contains("плат") -> "Счет"
+                        lowerText.contains("оплат") || lowerText.contains("плат") -> "invoice"
                 lowerText.contains("договор") || lowerText.contains("контракт") ||
-                        lowerText.contains("соглашение") -> "Договор"
-                lowerText.contains("акт") || lowerText.contains("выполненных работ") -> "Акт"
+                        lowerText.contains("соглашение") -> "contract"
+                lowerText.contains("акт") || lowerText.contains("выполненных работ") -> "act"
                 lowerText.contains("чек") || lowerText.contains("receipt") ||
-                        lowerText.contains("кассовый") -> "Чек"
+                        lowerText.contains("кассовый") -> "receipt"
                 lowerText.contains("накладная") || lowerText.contains("waybill") ||
-                        lowerText.contains("поставка") -> "Накладная"
+                        lowerText.contains("поставка") -> "waybill"
                 lowerText.contains("письмо") || lowerText.contains("обращение") ||
-                        lowerText.contains("уведомление") -> "Письмо"
-                else -> "Документ"
+                        lowerText.contains("уведомление") -> "letter"
+                else -> "document"
             }
         }
     }
@@ -60,7 +60,7 @@ class LocalAIModelManager @Inject constructor(
     suspend fun extractKeywords(text: String, maxKeywords: Int = 10): String = withContext(Dispatchers.Default) {
         try {
             // Используем встроенное извлечение ключевых слов
-            return@withContext DocumentClassifier.extractKeywords(text)
+            DocumentClassifier.extractKeywords(text)
         } catch (e: Exception) {
             Timber.e(e, "Ошибка при извлечении ключевых слов локально")
 
@@ -80,7 +80,7 @@ class LocalAIModelManager @Inject constructor(
                 .take(maxKeywords)
                 .map { it.key }
 
-            return@withContext topKeywords.joinToString(", ")
+            topKeywords.joinToString(", ")
         }
     }
 
@@ -120,12 +120,12 @@ class LocalAIModelManager @Inject constructor(
             suggestedTags.addAll(additionalTags)
 
             // Возвращаем только уникальные теги
-            return@withContext suggestedTags.distinct().take(maxTags)
+            suggestedTags.distinct().take(maxTags)
         } catch (e: Exception) {
             Timber.e(e, "Ошибка при формировании тегов локально")
 
             // В случае ошибки, возвращаем только тип документа
-            return@withContext listOf(documentType)
+            listOf(documentType)
         }
     }
 
@@ -157,14 +157,69 @@ class LocalAIModelManager @Inject constructor(
                 currentLength += sentenceWithPunctuation.length
             }
 
-            return@withContext summary.toString().trim()
+            summary.toString().trim()
         } catch (e: Exception) {
             Timber.e(e, "Ошибка при генерации краткого содержания")
 
             // В случае ошибки, возвращаем начало текста
-            return@withContext text.take(maxLength).let {
+            text.take(maxLength).let {
                 if (it.length < text.length) "$it..." else it
             }
+        }
+    }
+
+    /**
+     * Проверяет, есть ли в тексте чувствительная информация (ИНН, паспорт и т.д.)
+     */
+    suspend fun containsSensitiveInfo(text: String): Boolean = withContext(Dispatchers.Default) {
+        try {
+            val innPattern = Regex("\\b\\d{10}\\b|\\b\\d{12}\\b") // ИНН физлиц и организаций
+            val passportPattern = Regex("\\b\\d{4}\\s*\\d{6}\\b") // Паспорт РФ: серия и номер
+            val phonePattern = Regex("\\b(?:\\+7|8)[\\s-]?\\(?\\d{3}\\)?[\\s-]?\\d{3}[\\s-]?\\d{2}[\\s-]?\\d{2}\\b") // Телефон
+
+            innPattern.containsMatchIn(text) ||
+                    passportPattern.containsMatchIn(text) ||
+                    phonePattern.containsMatchIn(text)
+        } catch (e: Exception) {
+            Timber.e(e, "Ошибка при проверке чувствительной информации")
+            false
+        }
+    }
+
+    /**
+     * Маскирует чувствительную информацию в тексте
+     */
+    suspend fun maskSensitiveInfo(text: String): String = withContext(Dispatchers.Default) {
+        try {
+            var maskedText = text
+
+            // Маскируем ИНН
+            val innPattern = Regex("\\b(\\d{10})\\b|\\b(\\d{12})\\b")
+            maskedText = innPattern.replace(maskedText) { matchResult ->
+                val inn = matchResult.value
+                val firstDigits = inn.take(4)
+                val lastDigits = inn.takeLast(1)
+                "$firstDigits${"*".repeat(inn.length - 5)}$lastDigits"
+            }
+
+            // Маскируем паспорт
+            val passportPattern = Regex("\\b(\\d{4})\\s*(\\d{6})\\b")
+            maskedText = passportPattern.replace(maskedText) { matchResult ->
+                val (series, number) = matchResult.destructured
+                "$series ******"
+            }
+
+            // Маскируем телефон
+            val phonePattern = Regex("\\b((?:\\+7|8)[\\s-]?\\(?\\d{3}\\)?[\\s-]?)(\\d{3})[\\s-]?(\\d{2})[\\s-]?(\\d{2})\\b")
+            maskedText = phonePattern.replace(maskedText) { matchResult ->
+                val (prefix, middle, lastFour1, lastFour2) = matchResult.destructured
+                "$prefix***-**$lastFour2"
+            }
+
+            maskedText
+        } catch (e: Exception) {
+            Timber.e(e, "Ошибка при маскировании чувствительной информации")
+            text
         }
     }
 }

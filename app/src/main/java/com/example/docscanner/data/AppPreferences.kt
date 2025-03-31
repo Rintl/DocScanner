@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStoreFile
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -22,23 +23,32 @@ class AppPreferences @Inject constructor(
     private val dataStore: DataStore<Preferences>
 ) {
     companion object {
+        const val PREFERENCES_NAME = "app_preferences"
+
         // Ключи настроек
-        private val DARK_MODE = booleanPreferencesKey("dark_mode")
-        private val AUTO_DETECT_DOCUMENT = booleanPreferencesKey("auto_detect_document")
-        private val USE_FLASH = booleanPreferencesKey("use_flash")
-        private val HIGH_QUALITY_SCAN = booleanPreferencesKey("high_quality_scan")
-        private val USE_GRID = booleanPreferencesKey("use_grid")
-        private val AUTO_ENHANCE = booleanPreferencesKey("auto_enhance")
-        private val DEFAULT_CATEGORY = stringPreferencesKey("default_category")
-        private val AUTO_SAVE = booleanPreferencesKey("auto_save")
-        private val ASK_DOCUMENT_NAME = booleanPreferencesKey("ask_document_name")
-        private val ENABLE_OCR = booleanPreferencesKey("enable_ocr")
-        private val OCR_LANGUAGE = stringPreferencesKey("ocr_language")
-        private val APP_LOCK = booleanPreferencesKey("app_lock")
-        private val APP_LOCK_PIN = stringPreferencesKey("app_lock_pin")
-        private val AUTO_BACKUP = booleanPreferencesKey("auto_backup")
-        private val BACKUP_FREQUENCY = intPreferencesKey("backup_frequency")
-        private val BACKUP_LOCATION = stringPreferencesKey("backup_location")
+        val DARK_MODE = booleanPreferencesKey("dark_mode")
+        val AUTO_DETECT_DOCUMENT = booleanPreferencesKey("auto_detect_document")
+        val USE_FLASH = booleanPreferencesKey("use_flash")
+        val HIGH_QUALITY_SCAN = booleanPreferencesKey("high_quality_scan")
+        val USE_GRID = booleanPreferencesKey("use_grid")
+        val AUTO_ENHANCE = booleanPreferencesKey("auto_enhance")
+        val DEFAULT_CATEGORY = stringPreferencesKey("default_category")
+        val AUTO_SAVE = booleanPreferencesKey("auto_save")
+        val ASK_DOCUMENT_NAME = booleanPreferencesKey("ask_document_name")
+        val ENABLE_OCR = booleanPreferencesKey("enable_ocr")
+        val OCR_LANGUAGE = stringPreferencesKey("ocr_language")
+        val APP_LOCK = booleanPreferencesKey("app_lock")
+        val APP_LOCK_PIN = stringPreferencesKey("app_lock_pin")
+        val AUTO_BACKUP = booleanPreferencesKey("auto_backup")
+        val BACKUP_FREQUENCY = intPreferencesKey("backup_frequency")
+        val BACKUP_LOCATION = stringPreferencesKey("backup_location")
+
+        // Singleton провайдер для удобного создания экземпляра DataStore
+        fun create(context: Context): DataStore<Preferences> {
+            return androidx.datastore.preferences.core.PreferenceDataStoreFactory.create {
+                context.preferencesDataStoreFile(PREFERENCES_NAME)
+            }
+        }
     }
 
     // Flow настроек для активного наблюдения

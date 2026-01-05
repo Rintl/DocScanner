@@ -1,313 +1,256 @@
 package com.example.docscanner.ui
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.animation.*
-import androidx.compose.animation.core.tween
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.*
-import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.docscanner.R
-import com.example.docscanner.camera.CameraActivity
-import com.example.docscanner.ui.documents.DocumentListScreen
+import com.example.docscanner.ui.camera.CameraActivity
+import com.example.docscanner.ui.documents.DocumentsScreen
 import com.example.docscanner.ui.favorites.FavoritesScreen
-import com.example.docscanner.ui.recent.RecentDocumentsScreen
+import com.example.docscanner.ui.home.HomeScreen
+import com.example.docscanner.ui.navigation.Screen
 import com.example.docscanner.ui.search.SearchScreen
-import ui.settings.SettingsActivity
-import ui.theme.DocScannerTheme
-import ui.MainViewModel
+import com.example.docscanner.ui.settings.SettingsActivity
+import com.example.docscanner.ui.theme.DocScannerTheme
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.rememberPermissionState
+import dagger.hilt.android.AndroidEntryPoint
+import timber.log.Timber
 
+/**
+ * Главная Activity приложения
+ * Использует Jetpack Compose для UI и Navigation Component для навигации
+ */
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    private val viewModel: MainViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        Timber.d("MainActivity создана")
+
         setContent {
-            val viewModel: MainViewModel = viewModel()
-            DocScannerTheme(darkTheme = viewModel.darkMode.value) {
+            DocScannerTheme {
                 MainScreen(
-                    onScanClick = { startActivity(Intent(this, CameraActivity::class.java)) },
-                    onSettingsClick = { startActivity(Intent(this, SettingsActivity::class.java)) },
-                    onExitClick = { finish() }
+                    onNavigateToCamera = { openCamera() },
+                    onNavigateToSettings = { openSettings() }
                 )
             }
         }
     }
-}
 
-sealed class Screen(val route: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val resourceId: Int) {
-    object Home : Screen("home", Icons.Filled.Home, R.string.home)
-    object Documents : Screen("documents", Icons.Filled.Description, R.string.documents)
-    object Recent : Screen("recent", Icons.Filled.History, R.string.recent)
-    object Favorites : Screen("favorites", Icons.Filled.Favorite, R.string.favorites)
-    object Search : Screen("search", Icons.Filled.Search, R.string.search)
-}
-
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalAnimationApi::class)
-@Composable
-fun MainScreen(
-    onScanClick: () -> Unit,
-    onSettingsClick: () -> Unit,
-    onExitClick: () -> Unit
-) {
-    val navController = rememberNavController()
-    val items = listOf(
-        Screen.Home,
-        Screen.Documents,
-        Screen.Recent,
-        Screen.Favorites,
-        Screen.Search
-    )
-
-    // Track current route for UI state
-    val currentRoute = remember { mutableStateOf(Screen.Home.route) }
-
-    // Update current route when navigation changes
-    LaunchedEffect(navController) {
-        navController.addOnDestinationChangedListener { _, destination, _ ->
-            currentRoute.value = destination.route ?: Screen.Home.route
+    /**
+     * Открыть камеру для сканирования документа
+     */
+    private fun openCamera() {
+        // Проверяем разрешение на камеру
+        when {
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED -> {
+                // Разрешение уже есть, открываем камеру
+                val intent = Intent(this, CameraActivity::class.java)
+                startActivity(intent)
+            }
+            shouldShowRequestPermissionRationale(Manifest.permission.CAMERA) -> {
+                // Показываем объяснение пользователю
+                Timber.d("Показываем объяснение для разрешения камеры")
+            }
+            else -> {
+                // Запрашиваем разрешение
+                cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+            }
         }
     }
+
+    /**
+     * Launcher для запроса разрешения на камеру
+     */
+    private val cameraPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            Timber.d("Разрешение на камеру получено")
+            openCamera()
+        } else {
+            Timber.w("Разрешение на камеру отклонено")
+            // Можно показать диалог с объяснением
+        }
+    }
+
+    /**
+     * Открыть настройки
+     */
+    private fun openSettings() {
+        val intent = Intent(this, SettingsActivity::class.java)
+        startActivity(intent)
+    }
+}
+
+/**
+ * Главный экран приложения с навигацией
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MainScreen(
+    onNavigateToCamera: () -> Unit,
+    onNavigateToSettings: () -> Unit
+) {
+    val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = stringResource(id = R.string.app_name)) },
-                actions = {
-                    IconButton(onClick = onSettingsClick) {
-                        Icon(Icons.Filled.Settings, contentDescription = "Settings")
-                    }
+                title = {
+                    Text(
+                        text = Screen.fromRoute(currentRoute)?.title ?: "Doc Scanner"
+                    )
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                )
+                actions = {
+                    IconButton(onClick = onNavigateToSettings) {
+                        Icon(
+                            imageVector = Icons.Default.Settings,
+                            contentDescription = "Настройки"
+                        )
+                    }
+                }
             )
         },
         bottomBar = {
             NavigationBar {
-                val navBackStackEntry by navController.currentBackStackEntryAsState()
-                val currentDestination = navBackStackEntry?.destination
-
-                items.forEach { screen ->
+                Screen.mainScreens.forEach { screen ->
                     NavigationBarItem(
-                        icon = { Icon(screen.icon, contentDescription = null) },
-                        label = { Text(stringResource(screen.resourceId)) },
-                        selected = currentDestination?.hierarchy?.any { it.route == screen.route } == true,
-                        onClick = {
-                            // Only navigate if we're not already on this screen
-                            if (currentDestination?.route != screen.route) {
-                                navController.navigate(screen.route) {
-                                    // Pop up to the start destination of the graph to
-                                    // avoid building up a large stack of destinations
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
-                                    // Avoid multiple copies of the same destination when
-                                    // reselecting the same item
-                                    launchSingleTop = true
-                                    // Restore state when reselecting a previously selected item
-                                    restoreState = true
-                                }
+                        icon = {
+                            screen.icon?.let {
+                                Icon(
+                                    imageVector = it,
+                                    contentDescription = screen.title
+                                )
                             }
-                            currentRoute.value = screen.route
+                        },
+                        label = { Text(screen.title) },
+                        selected = currentRoute == screen.route,
+                        onClick = {
+                            navController.navigate(screen.route) {
+                                // Pop up to the start destination of the graph to
+                                // avoid building up a large stack of destinations
+                                popUpTo(navController.graph.startDestinationId) {
+                                    saveState = true
+                                }
+                                // Avoid multiple copies of the same destination when
+                                // reselecting the same item
+                                launchSingleTop = true
+                                // Restore state when reselecting a previously selected item
+                                restoreState = true
+                            }
                         }
                     )
                 }
             }
         },
         floatingActionButton = {
-            AnimatedVisibility(
-                visible = currentRoute.value == Screen.Home.route,
-                enter = fadeIn(animationSpec = tween(300)) +
-                        scaleIn(animationSpec = tween(300)),
-                exit = fadeOut(animationSpec = tween(300)) +
-                        scaleOut(animationSpec = tween(300))
+            // Показываем FAB только на определенных экранах
+            if (currentRoute in listOf(
+                    Screen.Home.route,
+                    Screen.Documents.route
+                )
             ) {
                 FloatingActionButton(
-                    onClick = onScanClick,
-                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                    onClick = onNavigateToCamera,
+                    containerColor = MaterialTheme.colorScheme.primary
                 ) {
-                    Icon(Icons.Filled.CameraAlt, "Scan Document")
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = "Сканировать документ"
+                    )
                 }
             }
         }
-    ) { innerPadding ->
-        NavHost(
+    ) { paddingValues ->
+        NavigationHost(
             navController = navController,
-            startDestination = Screen.Home.route,
-            modifier = Modifier.padding(innerPadding)
-        ) {
-            composable(
-                route = Screen.Home.route,
-                enterTransition = { fadeIn(animationSpec = tween(300)) },
-                exitTransition = { fadeOut(animationSpec = tween(300)) }
-            ) {
-                HomeScreen(
-                    onScanClick = onScanClick,
-                    onDocumentsClick = {
-                        navController.navigate(Screen.Documents.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    onSearchClick = {
-                        navController.navigate(Screen.Search.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    onRecentClick = {
-                        navController.navigate(Screen.Recent.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    onFavoritesClick = {
-                        navController.navigate(Screen.Favorites.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    onExitClick = onExitClick
-                )
-            }
-            composable(
-                route = Screen.Documents.route,
-                enterTransition = { fadeIn(animationSpec = tween(300)) },
-                exitTransition = { fadeOut(animationSpec = tween(300)) }
-            ) {
-                DocumentListScreen()
-            }
-            composable(
-                route = Screen.Recent.route,
-                enterTransition = { fadeIn(animationSpec = tween(300)) },
-                exitTransition = { fadeOut(animationSpec = tween(300)) }
-            ) {
-                RecentDocumentsScreen()
-            }
-            composable(
-                route = Screen.Favorites.route,
-                enterTransition = { fadeIn(animationSpec = tween(300)) },
-                exitTransition = { fadeOut(animationSpec = tween(300)) }
-            ) {
-                FavoritesScreen()
-            }
-            composable(
-                route = Screen.Search.route,
-                enterTransition = { fadeIn(animationSpec = tween(300)) },
-                exitTransition = { fadeOut(animationSpec = tween(300)) }
-            ) {
-                SearchScreen()
-            }
-        }
-    }
-}
-
-@Composable
-fun HomeScreen(
-    onScanClick: () -> Unit,
-    onDocumentsClick: () -> Unit,
-    onSearchClick: () -> Unit,
-    onRecentClick: () -> Unit,
-    onFavoritesClick: () -> Unit,
-    onExitClick: () -> Unit
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        HomeButton(
-            text = stringResource(R.string.scan_document),
-            icon = Icons.Filled.CameraAlt,
-            onClick = onScanClick
-        )
-
-        HomeButton(
-            text = stringResource(R.string.document_list),
-            icon = Icons.Filled.Description,
-            onClick = onDocumentsClick
-        )
-
-        HomeButton(
-            text = stringResource(R.string.recent_documents),
-            icon = Icons.Filled.History,
-            onClick = onRecentClick
-        )
-
-        HomeButton(
-            text = stringResource(R.string.favorites),
-            icon = Icons.Filled.Favorite,
-            onClick = onFavoritesClick
-        )
-
-        HomeButton(
-            text = stringResource(R.string.search),
-            icon = Icons.Filled.Search,
-            onClick = onSearchClick
-        )
-
-        HomeButton(
-            text = stringResource(R.string.exit),
-            icon = Icons.Filled.ExitToApp,
-            onClick = onExitClick
+            modifier = Modifier.padding(paddingValues)
         )
     }
 }
 
+/**
+ * NavHost для управления навигацией между экранами
+ */
 @Composable
-fun HomeButton(
-    text: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    onClick: () -> Unit
+fun NavigationHost(
+    navController: NavHostController,
+    modifier: Modifier = Modifier
 ) {
-    Button(
-        onClick = onClick,
-        modifier = Modifier
-            .fillMaxWidth(0.8f)
-            .padding(vertical = 8.dp),
-        contentPadding = PaddingValues(16.dp)
+    NavHost(
+        navController = navController,
+        startDestination = Screen.Home.route,
+        modifier = modifier
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Start,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.padding(end = 16.dp)
+        // Главная
+        composable(Screen.Home.route) {
+            HomeScreen(
+                onNavigateToDocuments = {
+                    navController.navigate(Screen.Documents.route)
+                },
+                onNavigateToDocument = { documentId ->
+                    navController.navigate(Screen.DocumentDetail.createRoute(documentId))
+                }
             )
-            Text(text = text)
         }
+
+        // Документы
+        composable(Screen.Documents.route) {
+            DocumentsScreen(
+                onNavigateToDocument = { documentId ->
+                    navController.navigate(Screen.DocumentDetail.createRoute(documentId))
+                }
+            )
+        }
+
+        // Избранное
+        composable(Screen.Favorites.route) {
+            FavoritesScreen(
+                onNavigateToDocument = { documentId ->
+                    navController.navigate(Screen.DocumentDetail.createRoute(documentId))
+                }
+            )
+        }
+
+        // Поиск
+        composable(Screen.Search.route) {
+            SearchScreen(
+                onNavigateToDocument = { documentId ->
+                    navController.navigate(Screen.DocumentDetail.createRoute(documentId))
+                }
+            )
+        }
+
+        // TODO: Добавить остальные экраны по мере их создания
+        // composable(Screen.DocumentDetail.route) { ... }
+        // composable(Screen.Preview.route) { ... }
+        // и т.д.
     }
 }

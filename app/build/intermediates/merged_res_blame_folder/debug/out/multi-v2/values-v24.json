@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.docscanner.app-mergeDebugResources-85:/values-v24/values-v24.xml",
+            "outputFile": "com.example.docscanner.app-mergeDebugResources-2:/values-v24/values-v24.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\rinat\\.gradle\\caches\\transforms-3\\1def1f0d629bbe48dae660713b520c3d\\transformed\\appcompat-1.6.1\\res\\values-v24\\values-v24.xml",
+                    "source": "C:\\Users\\Rinat\\.gradle\\caches\\transforms-3\\e0b7d4c69e555a5af77ba07b27df4f9f\\transformed\\appcompat-1.6.1\\res\\values-v24\\values-v24.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",
@@ -14,7 +14,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\rinat\\.gradle\\caches\\transforms-3\\6c0204e1b910afbd123a168056101cd8\\transformed\\material-1.11.0\\res\\values-v24\\values-v24.xml",
+                    "source": "C:\\Users\\Rinat\\.gradle\\caches\\transforms-3\\7f4620dd9e269ff730cc57cb3905d570\\transformed\\material-1.11.0\\res\\values-v24\\values-v24.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,9,12,15",
                         "startColumns": "4,4,4,4,4,4,4,4",

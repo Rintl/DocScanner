@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.docscanner.app-mergeDebugResources-85:/values-watch-v21/values-watch-v21.xml",
+            "outputFile": "com.example.docscanner.app-mergeDebugResources-2:/values-watch-v21/values-watch-v21.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\rinat\\.gradle\\caches\\transforms-3\\1def1f0d629bbe48dae660713b520c3d\\transformed\\appcompat-1.6.1\\res\\values-watch-v21\\values-watch-v21.xml",
+                    "source": "C:\\Users\\Rinat\\.gradle\\caches\\transforms-3\\e0b7d4c69e555a5af77ba07b27df4f9f\\transformed\\appcompat-1.6.1\\res\\values-watch-v21\\values-watch-v21.xml",
                     "from": {
                         "startLines": "2,6,10",
                         "startColumns": "4,4,4",

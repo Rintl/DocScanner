@@ -1,286 +1,286 @@
 [
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_filter_list.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_filter_list.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_favorite_border.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_favorite_border.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/mipmap-xxxhdpi_ic_launcher.webp.flat",
-        "source": "com.example.docscanner.app-main-89:/mipmap-xxxhdpi/ic_launcher.webp"
+        "merged": "com.example.docscanner.app-merged_res-4:/layout_dialog_add_edit_category.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/layout/dialog_add_edit_category.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/layout_fragment_categories_dialog.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/layout/fragment_categories_dialog.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/layout_activity_splash.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/layout/activity_splash.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/xml_data_extraction_rules.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/xml/data_extraction_rules.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_app_logo.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/app_logo.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/mipmap-anydpi-v26/ic_launcher_round.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_star_border.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_star_border.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_app_logo_vector.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/app_logo_vector.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "com.example.docscanner.app-main-6:/mipmap-xxhdpi/ic_launcher.webp"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_launcher_foreground.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_date_range.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_date_range.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_gallery.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_gallery.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_description.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_description.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/mipmap-hdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.docscanner.app-main-89:/mipmap-hdpi/ic_launcher_round.webp"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_arrow_downward.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_arrow_downward.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/layout_activity_splash.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/layout/activity_splash.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_launcher_background.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_rounded_rectangle_background.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/rounded_rectangle_background.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_more_vert.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_more_vert.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_history.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_history.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/animator_document_appear_animator.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/animator/document_appear_animator.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/animator_document_appear_animator.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/animator/document_appear_animator.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_close.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_close.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_search.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_search.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_delete.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_delete.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_camera_alt.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_camera_alt.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_star.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_star.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/mipmap-xhdpi_ic_launcher.webp.flat",
-        "source": "com.example.docscanner.app-main-89:/mipmap-xhdpi/ic_launcher.webp"
+        "merged": "com.example.docscanner.app-merged_res-4:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.docscanner.app-main-6:/mipmap-xhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_more_vert.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_more_vert.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/xml_file_paths.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/xml/file_paths.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_home.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_home.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_settings.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_settings.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_save.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_save.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.docscanner.app-main-6:/mipmap-xxhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_close.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_close.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_exit_to_app.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_exit_to_app.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/layout_activity_image_preview.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/layout/activity_image_preview.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/layout_fragment_categories_dialog.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/layout/fragment_categories_dialog.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_date_range.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_date_range.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/mipmap-anydpi-v26/ic_launcher_round.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_description.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_description.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "com.example.docscanner.app-main-6:/mipmap-hdpi/ic_launcher.webp"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_star.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_star.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.docscanner.app-main-6:/mipmap-mdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/menu_menu_document_edit.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/menu/menu_document_edit.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_arrow_back.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_arrow_back.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/xml_file_paths.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/xml/file_paths.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_flip_camera.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_flip_camera.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_search_off.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_search_off.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/layout_activity_image_preview.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/layout/activity_image_preview.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_flash_on.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_flash_on.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.docscanner.app-main-6:/mipmap-hdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/animator_scan_beam_animator.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/animator/scan_beam_animator.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_share.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_share.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_flash_auto.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_flash_auto.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_animated_logo.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/animated_logo.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_app_logo.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/app_logo.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_flash_on.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_flash_on.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_favorite.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_favorite.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_arrow_upward.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_arrow_upward.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/mipmap-mdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.docscanner.app-main-89:/mipmap-mdpi/ic_launcher_round.webp"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_favorite.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_favorite.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/animator_text_lines_animator.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/animator/text_lines_animator.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_flash_auto.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_flash_auto.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_flip_camera.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_flip_camera.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_save.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_save.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_photo_camera.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_photo_camera.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_search.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_search.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/layout_activity_settings.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/layout/activity_settings.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/layout_activity_document_edit.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/layout/activity_document_edit.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_settings.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_settings.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/animator_corner_pulse_animator.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/animator/corner_pulse_animator.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/mipmap-hdpi_ic_launcher.webp.flat",
-        "source": "com.example.docscanner.app-main-89:/mipmap-hdpi/ic_launcher.webp"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_edit.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_edit.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/layout_dialog_add_edit_category.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/layout/dialog_add_edit_category.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_home.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_home.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_delete.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_delete.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_filter_list.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_filter_list.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/mipmap-xxhdpi_ic_launcher.webp.flat",
-        "source": "com.example.docscanner.app-main-89:/mipmap-xxhdpi/ic_launcher.webp"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_check.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_check.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/layout_item_category.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/layout/item_category.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/menu_menu_document_edit.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/menu/menu_document_edit.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_arrow_back.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_arrow_back.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/layout_item_category.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/layout/item_category.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/anim_fade_in.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/anim/fade_in.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_app_logo_vector.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/app_logo_vector.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_splash_background_night.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/splash_background_night.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/layout_activity_camera.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/layout/activity_camera.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_check.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_check.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/xml_backup_rules.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/xml/backup_rules.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/layout_activity_camera.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/layout/activity_camera.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_photo_camera.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_photo_camera.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_star_border.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_star_border.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/layout_activity_settings.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/layout/activity_settings.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_share.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_share.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_splash_background.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/splash_background.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_arrow_downward.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_arrow_downward.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_chevron_right.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_chevron_right.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_animated_logo.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/animated_logo.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_history.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_history.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_chevron_right.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_chevron_right.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/anim_fade_out.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/anim/fade_out.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/anim_fade_out.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/anim/fade_out.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "com.example.docscanner.app-main-6:/mipmap-mdpi/ic_launcher.webp"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_sort.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_sort.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.docscanner.app-main-89:/mipmap-xxxhdpi/ic_launcher_round.webp"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_circle_background.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/circle_background.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/mipmap-xhdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.docscanner.app-main-89:/mipmap-xhdpi/ic_launcher_round.webp"
+        "merged": "com.example.docscanner.app-merged_res-4:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "com.example.docscanner.app-main-6:/mipmap-xhdpi/ic_launcher.webp"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_launcher_background.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_launcher_background.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_flash_off.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_flash_off.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_splash_background.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/splash_background.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_gallery.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_gallery.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_rounded_rectangle_background.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/rounded_rectangle_background.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/xml_backup_rules.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/xml/backup_rules.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_camera_alt.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_camera_alt.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_favorite_border.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_favorite_border.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/mipmap-mdpi_ic_launcher.webp.flat",
-        "source": "com.example.docscanner.app-main-89:/mipmap-mdpi/ic_launcher.webp"
+        "merged": "com.example.docscanner.app-merged_res-4:/animator_text_lines_animator.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/animator/text_lines_animator.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_edit.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_edit.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_search_off.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_search_off.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/animator_corner_pulse_animator.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/animator/corner_pulse_animator.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_ic_sort.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/ic_sort.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_flash_off.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_flash_off.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/drawable_splash_background_night.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/drawable/splash_background_night.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/layout_activity_document_edit.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/layout/activity_document_edit.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/xml_data_extraction_rules.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/xml/data_extraction_rules.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_exit_to_app.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_exit_to_app.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.docscanner.app-main-6:/mipmap-xxxhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_ic_arrow_upward.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/ic_arrow_upward.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/animator_scan_beam_animator.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/animator/scan_beam_animator.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/drawable_circle_background.xml.flat",
-        "source": "com.example.docscanner.app-main-89:/drawable/circle_background.xml"
+        "merged": "com.example.docscanner.app-merged_res-4:/anim_fade_in.xml.flat",
+        "source": "com.example.docscanner.app-main-6:/anim/fade_in.xml"
     },
     {
-        "merged": "com.example.docscanner.app-merged_res-87:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.docscanner.app-main-89:/mipmap-xxhdpi/ic_launcher_round.webp"
+        "merged": "com.example.docscanner.app-merged_res-4:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "com.example.docscanner.app-main-6:/mipmap-xxxhdpi/ic_launcher.webp"
     }
 ]

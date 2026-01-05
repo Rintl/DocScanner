@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.docscanner.app-mergeDebugResources-85:/values-v22/values-v22.xml",
+            "outputFile": "com.example.docscanner.app-mergeDebugResources-2:/values-v22/values-v22.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\rinat\\.gradle\\caches\\transforms-3\\1def1f0d629bbe48dae660713b520c3d\\transformed\\appcompat-1.6.1\\res\\values-v22\\values-v22.xml",
+                    "source": "C:\\Users\\Rinat\\.gradle\\caches\\transforms-3\\e0b7d4c69e555a5af77ba07b27df4f9f\\transformed\\appcompat-1.6.1\\res\\values-v22\\values-v22.xml",
                     "from": {
                         "startLines": "2,3,4,9",
                         "startColumns": "4,4,4,4",

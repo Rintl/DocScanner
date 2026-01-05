@@ -1,45 +1,42 @@
 package com.example.docscanner
 
 import android.app.Application
-import androidx.appcompat.app.AppCompatDelegate
-import data.AppPreferences
 import dagger.hilt.android.HiltAndroidApp
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
-import javax.inject.Inject
+import timber.log.Timber
 
+/**
+ * Главный класс приложения DocScanner
+ * Инициализирует Hilt для dependency injection и настраивает логирование
+ */
 @HiltAndroidApp
 class DocScannerApplication : Application() {
-
-    @Inject
-    lateinit var appPreferences: AppPreferences
-
-    private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
     override fun onCreate() {
         super.onCreate()
 
-        // Инициализация зависимостей и настроек приложения
-        initializeApp()
-    }
-
-    private fun initializeApp() {
-        // Устанавливаем тему в зависимости от сохранённых настроек
-        setAppTheme()
-
-        // Предварительная инициализация базы данных
-        applicationScope.launch(Dispatchers.IO) {
-            // Будет выполнена автоматически через Hilt
-        }
-    }
-
-    private fun setAppTheme() {
-        if (appPreferences.getDarkMode()) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+        // Инициализация Timber для логирования
+        if (BuildConfig.DEBUG) {
+            Timber.plant(Timber.DebugTree())
+            Timber.d("DocScanner Application создан (DEBUG режим)")
         } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            // В release версии можем использовать crashlytics или другие решения
+            Timber.plant(ReleaseTree())
+            Timber.d("DocScanner Application создан (RELEASE режим)")
+        }
+
+        Timber.i("Инициализация приложения завершена успешно")
+    }
+
+    /**
+     * Дерево логирования для release версии
+     * Логирует только ошибки и важные события
+     */
+    private class ReleaseTree : Timber.Tree() {
+        override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {
+            if (priority == android.util.Log.ERROR || priority == android.util.Log.WARN) {
+                // Здесь можно добавить отправку в crashlytics или другую систему аналитики
+                // Например: FirebaseCrashlytics.getInstance().log(message)
+            }
         }
     }
 }

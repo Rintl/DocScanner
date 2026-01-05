@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.docscanner.app-mergeDebugResources-85:/values-w600dp-land-v13/values-w600dp-land-v13.xml",
+            "outputFile": "com.example.docscanner.app-mergeDebugResources-2:/values-w600dp-land-v13/values-w600dp-land-v13.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\rinat\\.gradle\\caches\\transforms-3\\6c0204e1b910afbd123a168056101cd8\\transformed\\material-1.11.0\\res\\values-w600dp-land-v13\\values-w600dp-land-v13.xml",
+                    "source": "C:\\Users\\Rinat\\.gradle\\caches\\transforms-3\\7f4620dd9e269ff730cc57cb3905d570\\transformed\\material-1.11.0\\res\\values-w600dp-land-v13\\values-w600dp-land-v13.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

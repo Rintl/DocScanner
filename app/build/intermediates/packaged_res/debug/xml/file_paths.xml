@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<paths>
-    <external-files-path name="documents" path="Documents" />
-    <files-path name="internal_documents" path="." />
-    <cache-path name="cache" path="." />
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Путь к внешнему хранилищу приложения -->
+    <external-path
+        name="external_files"
+        path="." />
+
+    <!-- Путь к внутреннему хранилищу приложения -->
+    <files-path
+        name="internal_files"
+        path="." />
+
+    <!-- Путь к кэшу приложения -->
+    <cache-path
+        name="cache_files"
+        path="." />
+
+    <!-- Путь к изображениям -->
+    <external-files-path
+        name="images"
+        path="Pictures/" />
+
+    <!-- Путь к документам -->
+    <external-files-path
+        name="documents"
+        path="Documents/" />
 </paths>

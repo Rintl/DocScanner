@@ -1,458 +1,665 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.example.docscanner.debug"
-4    android:versionCode="2"
-5    android:versionName="1.1.0-debug" >
+4    android:versionCode="1"
+5    android:versionName="1.0" >
 6
 7    <uses-sdk
-8        android:minSdkVersion="26"
+8        android:minSdkVersion="24"
 9        android:targetSdkVersion="34" />
 10
 11    <!-- Разрешения -->
 12    <uses-permission android:name="android.permission.CAMERA" />
-12-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:6:5-65
-12-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:6:22-62
+12-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:6:5-65
+12-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:6:22-62
 13    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-13-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:7:5-76
-13-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:7:22-73
+13-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:7:5-76
+13-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:7:22-73
 14    <uses-permission
-14-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:8:5-9:38
+14-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:8:5-10:40
 15        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-15-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:8:22-78
+15-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:8:22-78
 16        android:maxSdkVersion="32" />
-16-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:9:9-35
+16-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:9:9-35
 17    <uses-permission
-17-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:10:5-11:38
+17-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:11:5-12:38
 18        android:name="android.permission.READ_EXTERNAL_STORAGE"
-18-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:10:22-77
+18-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:11:22-77
 19        android:maxSdkVersion="32" />
-19-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:11:9-35
-20    <uses-permission android:name="android.permission.FLASHLIGHT" />
-20-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:12:5-69
-20-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:12:22-66
-21
-22    <!-- Функции устройства -->
-23    <uses-feature
-23-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:15:5-84
-24        android:name="android.hardware.camera"
-24-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:15:19-57
-25        android:required="true" />
-25-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:15:58-81
-26    <uses-feature
-26-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:16:5-95
-27        android:name="android.hardware.camera.autofocus"
-27-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:16:19-67
-28        android:required="false" />
-28-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:16:68-92
-29    <uses-feature
-29-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:17:5-91
-30        android:name="android.hardware.camera.flash"
-30-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:17:19-63
-31        android:required="false" />
-31-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:17:64-88
-32
-33    <queries>
-33-->[androidx.camera:camera-extensions:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\b556f9a9fa48d445a44a0af68d219d29\transformed\camera-extensions-1.3.1\AndroidManifest.xml:22:5-26:15
-34        <intent>
-34-->[androidx.camera:camera-extensions:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\b556f9a9fa48d445a44a0af68d219d29\transformed\camera-extensions-1.3.1\AndroidManifest.xml:23:9-25:18
-35            <action android:name="androidx.camera.extensions.action.VENDOR_ACTION" />
-35-->[androidx.camera:camera-extensions:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\b556f9a9fa48d445a44a0af68d219d29\transformed\camera-extensions-1.3.1\AndroidManifest.xml:24:13-86
-35-->[androidx.camera:camera-extensions:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\b556f9a9fa48d445a44a0af68d219d29\transformed\camera-extensions-1.3.1\AndroidManifest.xml:24:21-83
-36        </intent>
-37
-38        <package android:name="androidx.test.orchestrator" />
-38-->[androidx.test:runner:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\fd1324230eb5940abd7d81e93d476634\transformed\runner-1.5.0\AndroidManifest.xml:25:9-62
-38-->[androidx.test:runner:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\fd1324230eb5940abd7d81e93d476634\transformed\runner-1.5.0\AndroidManifest.xml:25:18-59
-39        <package android:name="androidx.test.services" />
-39-->[androidx.test:runner:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\fd1324230eb5940abd7d81e93d476634\transformed\runner-1.5.0\AndroidManifest.xml:26:9-58
-39-->[androidx.test:runner:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\fd1324230eb5940abd7d81e93d476634\transformed\runner-1.5.0\AndroidManifest.xml:26:18-55
-40        <package android:name="com.google.android.apps.common.testing.services" />
-40-->[androidx.test:runner:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\fd1324230eb5940abd7d81e93d476634\transformed\runner-1.5.0\AndroidManifest.xml:27:9-83
-40-->[androidx.test:runner:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\fd1324230eb5940abd7d81e93d476634\transformed\runner-1.5.0\AndroidManifest.xml:27:18-80
-41    </queries>
-42
+19-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:12:9-35
+20
+21    <!-- Функции устройства -->
+22    <uses-feature
+22-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:15:5-17:35
+23        android:name="android.hardware.camera"
+23-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:16:9-47
+24        android:required="true" />
+24-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:17:9-32
+25    <uses-feature
+25-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:18:5-20:36
+26        android:name="android.hardware.camera.autofocus"
+26-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:19:9-57
+27        android:required="false" />
+27-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:20:9-33
+28
+29    <queries>
+29-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\de20046a1105724eaac84eda3e105099\transformed\camera-extensions-1.3.1\AndroidManifest.xml:22:5-26:15
+30        <intent>
+30-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\de20046a1105724eaac84eda3e105099\transformed\camera-extensions-1.3.1\AndroidManifest.xml:23:9-25:18
+31            <action android:name="androidx.camera.extensions.action.VENDOR_ACTION" />
+31-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\de20046a1105724eaac84eda3e105099\transformed\camera-extensions-1.3.1\AndroidManifest.xml:24:13-86
+31-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\de20046a1105724eaac84eda3e105099\transformed\camera-extensions-1.3.1\AndroidManifest.xml:24:21-83
+32        </intent>
+33
+34        <package android:name="androidx.test.orchestrator" />
+34-->[androidx.test:runner:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\ca9842c0a5c40b62a4129b4a48c1026b\transformed\runner-1.5.0\AndroidManifest.xml:25:9-62
+34-->[androidx.test:runner:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\ca9842c0a5c40b62a4129b4a48c1026b\transformed\runner-1.5.0\AndroidManifest.xml:25:18-59
+35        <package android:name="androidx.test.services" />
+35-->[androidx.test:runner:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\ca9842c0a5c40b62a4129b4a48c1026b\transformed\runner-1.5.0\AndroidManifest.xml:26:9-58
+35-->[androidx.test:runner:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\ca9842c0a5c40b62a4129b4a48c1026b\transformed\runner-1.5.0\AndroidManifest.xml:26:18-55
+36        <package android:name="com.google.android.apps.common.testing.services" />
+36-->[androidx.test:runner:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\ca9842c0a5c40b62a4129b4a48c1026b\transformed\runner-1.5.0\AndroidManifest.xml:27:9-83
+36-->[androidx.test:runner:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\ca9842c0a5c40b62a4129b4a48c1026b\transformed\runner-1.5.0\AndroidManifest.xml:27:18-80
+37    </queries>
+38
+39    <uses-permission android:name="android.permission.WAKE_LOCK" />
+39-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:23:5-68
+39-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:23:22-65
+40    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+40-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:24:5-79
+40-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:24:22-76
+41    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+41-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:25:5-81
+41-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:25:22-78
+42    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+42-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:26:5-77
+42-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:26:22-74
 43    <uses-permission android:name="android.permission.REORDER_TASKS" />
-43-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:24:5-72
-43-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:24:22-69
+43-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:24:5-72
+43-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:24:22-69
 44
 45    <permission
-45-->[androidx.core:core:1.12.0] C:\Users\rinat\.gradle\caches\transforms-3\7fe6ae35debed0e8a033c4b24ae59cd0\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+45-->[androidx.core:core:1.12.0] C:\Users\Rinat\.gradle\caches\transforms-3\d3ecb1eba0fc5ab5fffae281da115ffb\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
 46        android:name="com.example.docscanner.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-46-->[androidx.core:core:1.12.0] C:\Users\rinat\.gradle\caches\transforms-3\7fe6ae35debed0e8a033c4b24ae59cd0\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+46-->[androidx.core:core:1.12.0] C:\Users\Rinat\.gradle\caches\transforms-3\d3ecb1eba0fc5ab5fffae281da115ffb\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
 47        android:protectionLevel="signature" />
-47-->[androidx.core:core:1.12.0] C:\Users\rinat\.gradle\caches\transforms-3\7fe6ae35debed0e8a033c4b24ae59cd0\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
+47-->[androidx.core:core:1.12.0] C:\Users\Rinat\.gradle\caches\transforms-3\d3ecb1eba0fc5ab5fffae281da115ffb\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
 48
-49    <uses-permission android:name="com.example.docscanner.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
-49-->[androidx.core:core:1.12.0] C:\Users\rinat\.gradle\caches\transforms-3\7fe6ae35debed0e8a033c4b24ae59cd0\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
-49-->[androidx.core:core:1.12.0] C:\Users\rinat\.gradle\caches\transforms-3\7fe6ae35debed0e8a033c4b24ae59cd0\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
-50    <!-- <uses-sdk android:minSdkVersion="14"/> -->
-51    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-51-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\rinat\.gradle\caches\transforms-3\4659da17387de4219a8a6be54f18d75d\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:25:5-79
-51-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\rinat\.gradle\caches\transforms-3\4659da17387de4219a8a6be54f18d75d\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:25:22-76
-52    <uses-permission android:name="android.permission.INTERNET" />
-52-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\rinat\.gradle\caches\transforms-3\4659da17387de4219a8a6be54f18d75d\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:26:5-67
-52-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\rinat\.gradle\caches\transforms-3\4659da17387de4219a8a6be54f18d75d\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:26:22-64
-53
-54    <application
-54-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:19:5-78:19
-55        android:name="com.example.docscanner.DocScannerApplication"
-55-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:20:9-46
-56        android:allowBackup="true"
-56-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:21:9-35
-57        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-57-->[androidx.core:core:1.12.0] C:\Users\rinat\.gradle\caches\transforms-3\7fe6ae35debed0e8a033c4b24ae59cd0\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
-58        android:dataExtractionRules="@xml/data_extraction_rules"
-58-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:22:9-65
-59        android:debuggable="true"
-60        android:enableOnBackInvokedCallback="true"
-60-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:28:9-51
-61        android:extractNativeLibs="true"
-62        android:fullBackupContent="@xml/backup_rules"
-62-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:23:9-54
-63        android:icon="@mipmap/ic_launcher"
-63-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:24:9-43
-64        android:label="@string/app_name"
-64-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:25:9-41
-65        android:roundIcon="@mipmap/ic_launcher_round"
-65-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:26:9-54
-66        android:supportsRtl="true"
-66-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:27:9-35
-67        android:theme="@style/Theme.DocScanner" >
-67-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:29:9-48
-68
-69        <!-- SplashActivity как основной экран запуска -->
-70        <activity
-70-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:33:9-41:20
-71            android:name="com.example.docscanner.ui.SplashActivity"
-71-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:34:13-46
-72            android:exported="true"
-72-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:35:13-36
-73            android:theme="@style/Theme.DocScanner.Splash" >
-73-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:36:13-59
-74            <intent-filter>
-74-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:37:13-40:29
-75                <action android:name="android.intent.action.MAIN" />
-75-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:38:17-69
-75-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:38:25-66
-76
-77                <category android:name="android.intent.category.LAUNCHER" />
-77-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:39:17-77
-77-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:39:27-74
-78            </intent-filter>
-79        </activity>
-80
-81        <!-- Основная активность -->
-82        <activity
-82-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:44:9-47:58
-83            android:name="com.example.docscanner.MainActivity"
-83-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:45:13-41
-84            android:exported="false"
-84-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:46:13-37
+49    <uses-permission android:name="com.example.docscanner.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+49-->[androidx.core:core:1.12.0] C:\Users\Rinat\.gradle\caches\transforms-3\d3ecb1eba0fc5ab5fffae281da115ffb\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+49-->[androidx.core:core:1.12.0] C:\Users\Rinat\.gradle\caches\transforms-3\d3ecb1eba0fc5ab5fffae281da115ffb\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+50    <uses-permission android:name="android.permission.INTERNET" />
+50-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Rinat\.gradle\caches\transforms-3\364a1cd60b3cc457fe34d13230676ace\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:26:5-67
+50-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Rinat\.gradle\caches\transforms-3\364a1cd60b3cc457fe34d13230676ace\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:26:22-64
+51
+52    <application
+52-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:22:5-93:19
+53        android:name="com.example.docscanner.DocScannerApplication"
+53-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:23:9-46
+54        android:allowBackup="true"
+54-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:24:9-35
+55        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+55-->[androidx.core:core:1.12.0] C:\Users\Rinat\.gradle\caches\transforms-3\d3ecb1eba0fc5ab5fffae281da115ffb\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
+56        android:dataExtractionRules="@xml/data_extraction_rules"
+56-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:25:9-65
+57        android:debuggable="true"
+58        android:enableOnBackInvokedCallback="true"
+58-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:31:9-51
+59        android:extractNativeLibs="false"
+60        android:fullBackupContent="@xml/backup_rules"
+60-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:26:9-54
+61        android:icon="@mipmap/ic_launcher"
+61-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:27:9-43
+62        android:label="@string/app_name"
+62-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:28:9-41
+63        android:roundIcon="@mipmap/ic_launcher_round"
+63-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:29:9-54
+64        android:supportsRtl="true"
+64-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:30:9-35
+65        android:testOnly="true"
+66        android:theme="@style/Theme.DocScanner" >
+66-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:32:9-48
+67
+68        <!-- SplashActivity как основной экран запуска -->
+69        <activity
+69-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:36:9-44:20
+70            android:name="com.example.docscanner.ui.SplashActivity"
+70-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:37:13-46
+71            android:exported="true"
+71-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:38:13-36
+72            android:theme="@style/Theme.DocScanner.Splash" >
+72-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:39:13-59
+73            <intent-filter>
+73-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:40:13-43:29
+74                <action android:name="android.intent.action.MAIN" />
+74-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:41:17-69
+74-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:41:25-66
+75
+76                <category android:name="android.intent.category.LAUNCHER" />
+76-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:42:17-77
+76-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:42:27-74
+77            </intent-filter>
+78        </activity>
+79
+80        <!-- Основная активность -->
+81        <activity
+81-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:47:9-51:55
+82            android:name="com.example.docscanner.ui.MainActivity"
+82-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:48:13-44
+83            android:exported="false"
+83-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:49:13-37
+84            android:theme="@style/Theme.DocScanner"
+84-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:51:13-52
 85            android:windowSoftInputMode="adjustResize" />
-85-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:47:13-55
+85-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:50:13-55
 86
-87        <!-- Активности для работы с камерой и документами -->
+87        <!-- Активность камеры -->
 88        <activity
-88-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:50:9-53:52
+88-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:54:9-59:56
 89            android:name="com.example.docscanner.ui.camera.CameraActivity"
-89-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:51:13-53
+89-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:55:13-53
 90            android:exported="false"
-90-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:52:13-37
-91            android:screenOrientation="portrait" />
-91-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:53:13-49
-92        <activity
-92-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:55:9-57:40
-93            android:name="com.example.docscanner.ui.preview.ImagePreviewActivity"
-93-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:56:13-60
-94            android:exported="false" />
-94-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:57:13-37
+90-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:56:13-37
+91            android:screenOrientation="portrait"
+91-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:57:13-49
+92            android:theme="@style/Theme.DocScanner.Camera" />
+92-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:58:13-59
+93
+94        <!-- Активность предпросмотра изображения -->
 95        <activity
-95-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:59:9-62:58
-96            android:name="com.example.docscanner.ui.editor.DocumentEditActivity"
-96-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:60:13-59
+95-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:62:9-66:55
+96            android:name="com.example.docscanner.ui.preview.ImagePreviewActivity"
+96-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:63:13-60
 97            android:exported="false"
-97-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:61:13-37
-98            android:windowSoftInputMode="adjustResize" />
-98-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:62:13-55
-99        <activity
-99-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:64:9-66:40
-100            android:name="com.example.docscanner.ui.settings.SettingsActivity"
-100-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:65:13-57
-101            android:exported="false" />
-101-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:66:13-37
-102
-103        <!-- FileProvider для безопасного доступа к файлам -->
-104        <provider
-105            android:name="androidx.core.content.FileProvider"
-105-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:70:13-62
-106            android:authorities="com.example.docscanner.debug.provider"
-106-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:71:13-60
-107            android:exported="false"
-107-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:72:13-37
-108            android:grantUriPermissions="true" >
-108-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:73:13-47
-109            <meta-data
-109-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:74:13-76:54
-110                android:name="android.support.FILE_PROVIDER_PATHS"
-110-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:75:17-67
-111                android:resource="@xml/file_paths" />
-111-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:76:17-51
-112        </provider>
-113
-114        <uses-library
-114-->[androidx.camera:camera-extensions:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\b556f9a9fa48d445a44a0af68d219d29\transformed\camera-extensions-1.3.1\AndroidManifest.xml:29:9-31:40
-115            android:name="androidx.camera.extensions.impl"
-115-->[androidx.camera:camera-extensions:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\b556f9a9fa48d445a44a0af68d219d29\transformed\camera-extensions-1.3.1\AndroidManifest.xml:30:13-59
-116            android:required="false" />
-116-->[androidx.camera:camera-extensions:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\b556f9a9fa48d445a44a0af68d219d29\transformed\camera-extensions-1.3.1\AndroidManifest.xml:31:13-37
-117
-118        <service
-118-->[androidx.camera:camera-camera2:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\0b92265b25681ba0271d6c0729fece6b\transformed\camera-camera2-1.3.1\AndroidManifest.xml:24:9-33:19
-119            android:name="androidx.camera.core.impl.MetadataHolderService"
-119-->[androidx.camera:camera-camera2:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\0b92265b25681ba0271d6c0729fece6b\transformed\camera-camera2-1.3.1\AndroidManifest.xml:25:13-75
-120            android:enabled="false"
-120-->[androidx.camera:camera-camera2:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\0b92265b25681ba0271d6c0729fece6b\transformed\camera-camera2-1.3.1\AndroidManifest.xml:26:13-36
-121            android:exported="false" >
-121-->[androidx.camera:camera-camera2:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\0b92265b25681ba0271d6c0729fece6b\transformed\camera-camera2-1.3.1\AndroidManifest.xml:27:13-37
-122            <meta-data
-122-->[androidx.camera:camera-camera2:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\0b92265b25681ba0271d6c0729fece6b\transformed\camera-camera2-1.3.1\AndroidManifest.xml:30:13-32:89
-123                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
-123-->[androidx.camera:camera-camera2:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\0b92265b25681ba0271d6c0729fece6b\transformed\camera-camera2-1.3.1\AndroidManifest.xml:31:17-103
-124                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
-124-->[androidx.camera:camera-camera2:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\0b92265b25681ba0271d6c0729fece6b\transformed\camera-camera2-1.3.1\AndroidManifest.xml:32:17-86
-125        </service>
-126        <service
-126-->[com.google.android.gms:play-services-mlkit-text-recognition:16.0.0] C:\Users\rinat\.gradle\caches\transforms-3\1022e628950eef1ca2c6ca32b11bfd4d\transformed\play-services-mlkit-text-recognition-16.0.0\AndroidManifest.xml:9:9-15:19
-127            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
-127-->[com.google.android.gms:play-services-mlkit-text-recognition:16.0.0] C:\Users\rinat\.gradle\caches\transforms-3\1022e628950eef1ca2c6ca32b11bfd4d\transformed\play-services-mlkit-text-recognition-16.0.0\AndroidManifest.xml:10:13-91
-128            android:directBootAware="true"
-128-->[com.google.mlkit:common:18.10.0] C:\Users\rinat\.gradle\caches\transforms-3\763f6c0929851c46bf2fc715c1faa11c\transformed\common-18.10.0\AndroidManifest.xml:17:13-43
-129            android:exported="false" >
-129-->[com.google.android.gms:play-services-mlkit-text-recognition:16.0.0] C:\Users\rinat\.gradle\caches\transforms-3\1022e628950eef1ca2c6ca32b11bfd4d\transformed\play-services-mlkit-text-recognition-16.0.0\AndroidManifest.xml:11:13-37
-130            <meta-data
-130-->[com.google.android.gms:play-services-mlkit-text-recognition:16.0.0] C:\Users\rinat\.gradle\caches\transforms-3\1022e628950eef1ca2c6ca32b11bfd4d\transformed\play-services-mlkit-text-recognition-16.0.0\AndroidManifest.xml:12:13-14:85
-131                android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
-131-->[com.google.android.gms:play-services-mlkit-text-recognition:16.0.0] C:\Users\rinat\.gradle\caches\transforms-3\1022e628950eef1ca2c6ca32b11bfd4d\transformed\play-services-mlkit-text-recognition-16.0.0\AndroidManifest.xml:13:17-114
-132                android:value="com.google.firebase.components.ComponentRegistrar" />
-132-->[com.google.android.gms:play-services-mlkit-text-recognition:16.0.0] C:\Users\rinat\.gradle\caches\transforms-3\1022e628950eef1ca2c6ca32b11bfd4d\transformed\play-services-mlkit-text-recognition-16.0.0\AndroidManifest.xml:14:17-82
-133            <meta-data
-133-->[com.google.mlkit:language-id:17.0.5] C:\Users\rinat\.gradle\caches\transforms-3\b3c905b5d87fe0295fb6f916a6a63afc\transformed\language-id-17.0.5\AndroidManifest.xml:11:13-13:85
-134                android:name="com.google.firebase.components:com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdRegistrar"
-134-->[com.google.mlkit:language-id:17.0.5] C:\Users\rinat\.gradle\caches\transforms-3\b3c905b5d87fe0295fb6f916a6a63afc\transformed\language-id-17.0.5\AndroidManifest.xml:12:17-135
-135                android:value="com.google.firebase.components.ComponentRegistrar" />
-135-->[com.google.mlkit:language-id:17.0.5] C:\Users\rinat\.gradle\caches\transforms-3\b3c905b5d87fe0295fb6f916a6a63afc\transformed\language-id-17.0.5\AndroidManifest.xml:13:17-82
-136            <meta-data
-136-->[com.google.mlkit:language-id-common:16.1.0] C:\Users\rinat\.gradle\caches\transforms-3\f735ec601f878b88a40713fc7e8005b7\transformed\language-id-common-16.1.0\AndroidManifest.xml:26:13-28:85
-137                android:name="com.google.firebase.components:com.google.mlkit.nl.languageid.internal.LanguageIdRegistrar"
-137-->[com.google.mlkit:language-id-common:16.1.0] C:\Users\rinat\.gradle\caches\transforms-3\f735ec601f878b88a40713fc7e8005b7\transformed\language-id-common-16.1.0\AndroidManifest.xml:27:17-122
-138                android:value="com.google.firebase.components.ComponentRegistrar" />
-138-->[com.google.mlkit:language-id-common:16.1.0] C:\Users\rinat\.gradle\caches\transforms-3\f735ec601f878b88a40713fc7e8005b7\transformed\language-id-common-16.1.0\AndroidManifest.xml:28:17-82
-139            <meta-data
-139-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] C:\Users\rinat\.gradle\caches\transforms-3\5967058d418d3f606a4c312cb688ff10\transformed\play-services-mlkit-barcode-scanning-18.3.0\AndroidManifest.xml:12:13-14:85
-140                android:name="com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar"
-140-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] C:\Users\rinat\.gradle\caches\transforms-3\5967058d418d3f606a4c312cb688ff10\transformed\play-services-mlkit-barcode-scanning-18.3.0\AndroidManifest.xml:13:17-120
-141                android:value="com.google.firebase.components.ComponentRegistrar" />
-141-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] C:\Users\rinat\.gradle\caches\transforms-3\5967058d418d3f606a4c312cb688ff10\transformed\play-services-mlkit-barcode-scanning-18.3.0\AndroidManifest.xml:14:17-82
+97-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:64:13-37
+98            android:theme="@style/Theme.DocScanner"
+98-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:66:13-52
+99            android:windowSoftInputMode="adjustResize" />
+99-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:65:13-55
+100
+101        <!-- Активность редактирования документа -->
+102        <activity
+102-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:69:9-73:55
+103            android:name="com.example.docscanner.ui.editor.DocumentEditActivity"
+103-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:70:13-59
+104            android:exported="false"
+104-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:71:13-37
+105            android:theme="@style/Theme.DocScanner"
+105-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:73:13-52
+106            android:windowSoftInputMode="adjustResize" />
+106-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:72:13-55
+107
+108        <!-- Активность настроек -->
+109        <activity
+109-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:76:9-80:55
+110            android:name="com.example.docscanner.ui.settings.SettingsActivity"
+110-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:77:13-57
+111            android:exported="false"
+111-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:78:13-37
+112            android:label="@string/settings"
+112-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:79:13-45
+113            android:theme="@style/Theme.DocScanner" />
+113-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:80:13-52
+114
+115        <!-- FileProvider для обмена файлами -->
+116        <provider
+117            android:name="androidx.core.content.FileProvider"
+117-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:84:13-62
+118            android:authorities="com.example.docscanner.debug.fileprovider"
+118-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:85:13-64
+119            android:exported="false"
+119-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:86:13-37
+120            android:grantUriPermissions="true" >
+120-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:87:13-47
+121            <meta-data
+121-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:88:13-90:54
+122                android:name="android.support.FILE_PROVIDER_PATHS"
+122-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:89:17-67
+123                android:resource="@xml/file_paths" />
+123-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:90:17-51
+124        </provider>
+125
+126        <uses-library
+126-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\de20046a1105724eaac84eda3e105099\transformed\camera-extensions-1.3.1\AndroidManifest.xml:29:9-31:40
+127            android:name="androidx.camera.extensions.impl"
+127-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\de20046a1105724eaac84eda3e105099\transformed\camera-extensions-1.3.1\AndroidManifest.xml:30:13-59
+128            android:required="false" />
+128-->[androidx.camera:camera-extensions:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\de20046a1105724eaac84eda3e105099\transformed\camera-extensions-1.3.1\AndroidManifest.xml:31:13-37
+129
+130        <service
+130-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\1b1020ca3bc6f988f0fccaff3a31068a\transformed\camera-camera2-1.3.1\AndroidManifest.xml:24:9-33:19
+131            android:name="androidx.camera.core.impl.MetadataHolderService"
+131-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\1b1020ca3bc6f988f0fccaff3a31068a\transformed\camera-camera2-1.3.1\AndroidManifest.xml:25:13-75
+132            android:enabled="false"
+132-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\1b1020ca3bc6f988f0fccaff3a31068a\transformed\camera-camera2-1.3.1\AndroidManifest.xml:26:13-36
+133            android:exported="false" >
+133-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\1b1020ca3bc6f988f0fccaff3a31068a\transformed\camera-camera2-1.3.1\AndroidManifest.xml:27:13-37
+134            <meta-data
+134-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\1b1020ca3bc6f988f0fccaff3a31068a\transformed\camera-camera2-1.3.1\AndroidManifest.xml:30:13-32:89
+135                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+135-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\1b1020ca3bc6f988f0fccaff3a31068a\transformed\camera-camera2-1.3.1\AndroidManifest.xml:31:17-103
+136                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+136-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\1b1020ca3bc6f988f0fccaff3a31068a\transformed\camera-camera2-1.3.1\AndroidManifest.xml:32:17-86
+137        </service>
+138        <service
+138-->[com.google.android.gms:play-services-mlkit-text-recognition:16.0.0] C:\Users\Rinat\.gradle\caches\transforms-3\ffb77321983c4d205c4991e8d2e1bc46\transformed\play-services-mlkit-text-recognition-16.0.0\AndroidManifest.xml:9:9-15:19
+139            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+139-->[com.google.android.gms:play-services-mlkit-text-recognition:16.0.0] C:\Users\Rinat\.gradle\caches\transforms-3\ffb77321983c4d205c4991e8d2e1bc46\transformed\play-services-mlkit-text-recognition-16.0.0\AndroidManifest.xml:10:13-91
+140            android:directBootAware="true"
+140-->[com.google.mlkit:common:18.10.0] C:\Users\Rinat\.gradle\caches\transforms-3\0c46836d808b33a7910111aeaeb49931\transformed\common-18.10.0\AndroidManifest.xml:17:13-43
+141            android:exported="false" >
+141-->[com.google.android.gms:play-services-mlkit-text-recognition:16.0.0] C:\Users\Rinat\.gradle\caches\transforms-3\ffb77321983c4d205c4991e8d2e1bc46\transformed\play-services-mlkit-text-recognition-16.0.0\AndroidManifest.xml:11:13-37
 142            <meta-data
-142-->[com.google.mlkit:vision-common:17.3.0] C:\Users\rinat\.gradle\caches\transforms-3\55e32a9c945da2ede32124bdcc5a7058\transformed\vision-common-17.3.0\AndroidManifest.xml:12:13-14:85
-143                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
-143-->[com.google.mlkit:vision-common:17.3.0] C:\Users\rinat\.gradle\caches\transforms-3\55e32a9c945da2ede32124bdcc5a7058\transformed\vision-common-17.3.0\AndroidManifest.xml:13:17-124
+142-->[com.google.android.gms:play-services-mlkit-text-recognition:16.0.0] C:\Users\Rinat\.gradle\caches\transforms-3\ffb77321983c4d205c4991e8d2e1bc46\transformed\play-services-mlkit-text-recognition-16.0.0\AndroidManifest.xml:12:13-14:85
+143                android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
+143-->[com.google.android.gms:play-services-mlkit-text-recognition:16.0.0] C:\Users\Rinat\.gradle\caches\transforms-3\ffb77321983c4d205c4991e8d2e1bc46\transformed\play-services-mlkit-text-recognition-16.0.0\AndroidManifest.xml:13:17-114
 144                android:value="com.google.firebase.components.ComponentRegistrar" />
-144-->[com.google.mlkit:vision-common:17.3.0] C:\Users\rinat\.gradle\caches\transforms-3\55e32a9c945da2ede32124bdcc5a7058\transformed\vision-common-17.3.0\AndroidManifest.xml:14:17-82
+144-->[com.google.android.gms:play-services-mlkit-text-recognition:16.0.0] C:\Users\Rinat\.gradle\caches\transforms-3\ffb77321983c4d205c4991e8d2e1bc46\transformed\play-services-mlkit-text-recognition-16.0.0\AndroidManifest.xml:14:17-82
 145            <meta-data
-145-->[com.google.mlkit:common:18.10.0] C:\Users\rinat\.gradle\caches\transforms-3\763f6c0929851c46bf2fc715c1faa11c\transformed\common-18.10.0\AndroidManifest.xml:20:13-22:85
-146                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
-146-->[com.google.mlkit:common:18.10.0] C:\Users\rinat\.gradle\caches\transforms-3\763f6c0929851c46bf2fc715c1faa11c\transformed\common-18.10.0\AndroidManifest.xml:21:17-120
+145-->[com.google.mlkit:language-id:17.0.5] C:\Users\Rinat\.gradle\caches\transforms-3\eac2d954037aa7f86b2584647c5025e8\transformed\language-id-17.0.5\AndroidManifest.xml:11:13-13:85
+146                android:name="com.google.firebase.components:com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdRegistrar"
+146-->[com.google.mlkit:language-id:17.0.5] C:\Users\Rinat\.gradle\caches\transforms-3\eac2d954037aa7f86b2584647c5025e8\transformed\language-id-17.0.5\AndroidManifest.xml:12:17-135
 147                android:value="com.google.firebase.components.ComponentRegistrar" />
-147-->[com.google.mlkit:common:18.10.0] C:\Users\rinat\.gradle\caches\transforms-3\763f6c0929851c46bf2fc715c1faa11c\transformed\common-18.10.0\AndroidManifest.xml:22:17-82
-148        </service>
-149
-150        <provider
-150-->[com.google.mlkit:common:18.10.0] C:\Users\rinat\.gradle\caches\transforms-3\763f6c0929851c46bf2fc715c1faa11c\transformed\common-18.10.0\AndroidManifest.xml:9:9-13:38
-151            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
-151-->[com.google.mlkit:common:18.10.0] C:\Users\rinat\.gradle\caches\transforms-3\763f6c0929851c46bf2fc715c1faa11c\transformed\common-18.10.0\AndroidManifest.xml:10:13-78
-152            android:authorities="com.example.docscanner.debug.mlkitinitprovider"
-152-->[com.google.mlkit:common:18.10.0] C:\Users\rinat\.gradle\caches\transforms-3\763f6c0929851c46bf2fc715c1faa11c\transformed\common-18.10.0\AndroidManifest.xml:11:13-69
-153            android:exported="false"
-153-->[com.google.mlkit:common:18.10.0] C:\Users\rinat\.gradle\caches\transforms-3\763f6c0929851c46bf2fc715c1faa11c\transformed\common-18.10.0\AndroidManifest.xml:12:13-37
-154            android:initOrder="99" />
-154-->[com.google.mlkit:common:18.10.0] C:\Users\rinat\.gradle\caches\transforms-3\763f6c0929851c46bf2fc715c1faa11c\transformed\common-18.10.0\AndroidManifest.xml:13:13-35
-155
-156        <activity
-156-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\rinat\.gradle\caches\transforms-3\49cb9a098cf603467383c4196b6d102e\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:9-22:45
-157            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-157-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\rinat\.gradle\caches\transforms-3\49cb9a098cf603467383c4196b6d102e\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:19-85
-158            android:exported="false"
-158-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\rinat\.gradle\caches\transforms-3\49cb9a098cf603467383c4196b6d102e\transformed\play-services-base-18.1.0\AndroidManifest.xml:22:19-43
-159            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-159-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\rinat\.gradle\caches\transforms-3\49cb9a098cf603467383c4196b6d102e\transformed\play-services-base-18.1.0\AndroidManifest.xml:21:19-78
-160        <activity
-160-->[androidx.compose.ui:ui-tooling-android:1.6.1] C:\Users\rinat\.gradle\caches\transforms-3\6dc79310c470de113b08254e9ba8ba51\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
-161            android:name="androidx.compose.ui.tooling.PreviewActivity"
-161-->[androidx.compose.ui:ui-tooling-android:1.6.1] C:\Users\rinat\.gradle\caches\transforms-3\6dc79310c470de113b08254e9ba8ba51\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
-162            android:exported="true" />
-162-->[androidx.compose.ui:ui-tooling-android:1.6.1] C:\Users\rinat\.gradle\caches\transforms-3\6dc79310c470de113b08254e9ba8ba51\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
-163
-164        <provider
-164-->[androidx.emoji2:emoji2:1.3.0] C:\Users\rinat\.gradle\caches\transforms-3\973daa38fa4856a04cdc1aebb03d1eb6\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
-165            android:name="androidx.startup.InitializationProvider"
-165-->[androidx.emoji2:emoji2:1.3.0] C:\Users\rinat\.gradle\caches\transforms-3\973daa38fa4856a04cdc1aebb03d1eb6\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
-166            android:authorities="com.example.docscanner.debug.androidx-startup"
-166-->[androidx.emoji2:emoji2:1.3.0] C:\Users\rinat\.gradle\caches\transforms-3\973daa38fa4856a04cdc1aebb03d1eb6\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
-167            android:exported="false" >
-167-->[androidx.emoji2:emoji2:1.3.0] C:\Users\rinat\.gradle\caches\transforms-3\973daa38fa4856a04cdc1aebb03d1eb6\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
-168            <meta-data
-168-->[androidx.emoji2:emoji2:1.3.0] C:\Users\rinat\.gradle\caches\transforms-3\973daa38fa4856a04cdc1aebb03d1eb6\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-169                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-169-->[androidx.emoji2:emoji2:1.3.0] C:\Users\rinat\.gradle\caches\transforms-3\973daa38fa4856a04cdc1aebb03d1eb6\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
-170                android:value="androidx.startup" />
-170-->[androidx.emoji2:emoji2:1.3.0] C:\Users\rinat\.gradle\caches\transforms-3\973daa38fa4856a04cdc1aebb03d1eb6\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
-171            <meta-data
-171-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\rinat\.gradle\caches\transforms-3\f0011f7e5cab80f84d7303653dceba58\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
-172                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-172-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\rinat\.gradle\caches\transforms-3\f0011f7e5cab80f84d7303653dceba58\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
-173                android:value="androidx.startup" />
-173-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\rinat\.gradle\caches\transforms-3\f0011f7e5cab80f84d7303653dceba58\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
-174            <meta-data
-174-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
-175                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-175-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
-176                android:value="androidx.startup" />
-176-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
-177        </provider>
-178
-179        <activity
-179-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:27:9-34:20
-180            android:name="androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity"
-180-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:28:13-99
-181            android:exported="true"
-181-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:29:13-36
-182            android:theme="@style/WhiteBackgroundTheme" >
-182-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:30:13-56
-183            <intent-filter android:priority="-100" >
-183-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:31:13-33:29
-183-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:31:28-51
-184                <category android:name="android.intent.category.LAUNCHER" />
-184-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:39:17-77
-184-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:39:27-74
-185            </intent-filter>
-186        </activity>
-187        <activity
-187-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:35:9-42:20
-188            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity"
-188-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:36:13-95
-189            android:exported="true"
-189-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:37:13-36
-190            android:theme="@style/WhiteBackgroundTheme" >
-190-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:38:13-56
-191            <intent-filter android:priority="-100" >
-191-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:31:13-33:29
-191-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:31:28-51
-192                <category android:name="android.intent.category.LAUNCHER" />
-192-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:39:17-77
-192-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:39:27-74
-193            </intent-filter>
-194        </activity>
-195        <activity
-195-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:43:9-50:20
-196            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity"
-196-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:44:13-103
-197            android:exported="true"
-197-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:45:13-36
-198            android:theme="@style/WhiteBackgroundDialogTheme" >
-198-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:46:13-62
-199            <intent-filter android:priority="-100" >
-199-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:31:13-33:29
-199-->[androidx.test:core:1.5.0] C:\Users\rinat\.gradle\caches\transforms-3\a54ab69578b28e18f149ccac87a00684\transformed\core-1.5.0\AndroidManifest.xml:31:28-51
-200                <category android:name="android.intent.category.LAUNCHER" />
-200-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:39:17-77
-200-->C:\Users\rinat\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:39:27-74
-201            </intent-filter>
-202        </activity>
-203
-204        <meta-data
-204-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\rinat\.gradle\caches\transforms-3\21c5dc75be10c20049046cc920150923\transformed\play-services-basement-18.1.0\AndroidManifest.xml:21:9-23:69
-205            android:name="com.google.android.gms.version"
-205-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\rinat\.gradle\caches\transforms-3\21c5dc75be10c20049046cc920150923\transformed\play-services-basement-18.1.0\AndroidManifest.xml:22:13-58
-206            android:value="@integer/google_play_services_version" />
-206-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\rinat\.gradle\caches\transforms-3\21c5dc75be10c20049046cc920150923\transformed\play-services-basement-18.1.0\AndroidManifest.xml:23:13-66
-207
-208        <service
-208-->[androidx.room:room-runtime:2.6.1] C:\Users\rinat\.gradle\caches\transforms-3\8695bd8a25faf8340b93dd27c7da2ff9\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
-209            android:name="androidx.room.MultiInstanceInvalidationService"
-209-->[androidx.room:room-runtime:2.6.1] C:\Users\rinat\.gradle\caches\transforms-3\8695bd8a25faf8340b93dd27c7da2ff9\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
-210            android:directBootAware="true"
-210-->[androidx.room:room-runtime:2.6.1] C:\Users\rinat\.gradle\caches\transforms-3\8695bd8a25faf8340b93dd27c7da2ff9\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+147-->[com.google.mlkit:language-id:17.0.5] C:\Users\Rinat\.gradle\caches\transforms-3\eac2d954037aa7f86b2584647c5025e8\transformed\language-id-17.0.5\AndroidManifest.xml:13:17-82
+148            <meta-data
+148-->[com.google.mlkit:language-id-common:16.1.0] C:\Users\Rinat\.gradle\caches\transforms-3\db356dc922ea49517603f0ad1fef425d\transformed\language-id-common-16.1.0\AndroidManifest.xml:26:13-28:85
+149                android:name="com.google.firebase.components:com.google.mlkit.nl.languageid.internal.LanguageIdRegistrar"
+149-->[com.google.mlkit:language-id-common:16.1.0] C:\Users\Rinat\.gradle\caches\transforms-3\db356dc922ea49517603f0ad1fef425d\transformed\language-id-common-16.1.0\AndroidManifest.xml:27:17-122
+150                android:value="com.google.firebase.components.ComponentRegistrar" />
+150-->[com.google.mlkit:language-id-common:16.1.0] C:\Users\Rinat\.gradle\caches\transforms-3\db356dc922ea49517603f0ad1fef425d\transformed\language-id-common-16.1.0\AndroidManifest.xml:28:17-82
+151            <meta-data
+151-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] C:\Users\Rinat\.gradle\caches\transforms-3\3308c36ec15c01cb7d55c2d53bcc2d32\transformed\play-services-mlkit-barcode-scanning-18.3.0\AndroidManifest.xml:12:13-14:85
+152                android:name="com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar"
+152-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] C:\Users\Rinat\.gradle\caches\transforms-3\3308c36ec15c01cb7d55c2d53bcc2d32\transformed\play-services-mlkit-barcode-scanning-18.3.0\AndroidManifest.xml:13:17-120
+153                android:value="com.google.firebase.components.ComponentRegistrar" />
+153-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] C:\Users\Rinat\.gradle\caches\transforms-3\3308c36ec15c01cb7d55c2d53bcc2d32\transformed\play-services-mlkit-barcode-scanning-18.3.0\AndroidManifest.xml:14:17-82
+154            <meta-data
+154-->[com.google.mlkit:vision-common:17.3.0] C:\Users\Rinat\.gradle\caches\transforms-3\7fdf29b81348ab59d644e2a2f7cd3f45\transformed\vision-common-17.3.0\AndroidManifest.xml:12:13-14:85
+155                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+155-->[com.google.mlkit:vision-common:17.3.0] C:\Users\Rinat\.gradle\caches\transforms-3\7fdf29b81348ab59d644e2a2f7cd3f45\transformed\vision-common-17.3.0\AndroidManifest.xml:13:17-124
+156                android:value="com.google.firebase.components.ComponentRegistrar" />
+156-->[com.google.mlkit:vision-common:17.3.0] C:\Users\Rinat\.gradle\caches\transforms-3\7fdf29b81348ab59d644e2a2f7cd3f45\transformed\vision-common-17.3.0\AndroidManifest.xml:14:17-82
+157            <meta-data
+157-->[com.google.mlkit:common:18.10.0] C:\Users\Rinat\.gradle\caches\transforms-3\0c46836d808b33a7910111aeaeb49931\transformed\common-18.10.0\AndroidManifest.xml:20:13-22:85
+158                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+158-->[com.google.mlkit:common:18.10.0] C:\Users\Rinat\.gradle\caches\transforms-3\0c46836d808b33a7910111aeaeb49931\transformed\common-18.10.0\AndroidManifest.xml:21:17-120
+159                android:value="com.google.firebase.components.ComponentRegistrar" />
+159-->[com.google.mlkit:common:18.10.0] C:\Users\Rinat\.gradle\caches\transforms-3\0c46836d808b33a7910111aeaeb49931\transformed\common-18.10.0\AndroidManifest.xml:22:17-82
+160        </service>
+161
+162        <provider
+162-->[com.google.mlkit:common:18.10.0] C:\Users\Rinat\.gradle\caches\transforms-3\0c46836d808b33a7910111aeaeb49931\transformed\common-18.10.0\AndroidManifest.xml:9:9-13:38
+163            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+163-->[com.google.mlkit:common:18.10.0] C:\Users\Rinat\.gradle\caches\transforms-3\0c46836d808b33a7910111aeaeb49931\transformed\common-18.10.0\AndroidManifest.xml:10:13-78
+164            android:authorities="com.example.docscanner.debug.mlkitinitprovider"
+164-->[com.google.mlkit:common:18.10.0] C:\Users\Rinat\.gradle\caches\transforms-3\0c46836d808b33a7910111aeaeb49931\transformed\common-18.10.0\AndroidManifest.xml:11:13-69
+165            android:exported="false"
+165-->[com.google.mlkit:common:18.10.0] C:\Users\Rinat\.gradle\caches\transforms-3\0c46836d808b33a7910111aeaeb49931\transformed\common-18.10.0\AndroidManifest.xml:12:13-37
+166            android:initOrder="99" />
+166-->[com.google.mlkit:common:18.10.0] C:\Users\Rinat\.gradle\caches\transforms-3\0c46836d808b33a7910111aeaeb49931\transformed\common-18.10.0\AndroidManifest.xml:13:13-35
+167
+168        <activity
+168-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Rinat\.gradle\caches\transforms-3\afa3df9414ceea2c680dc20cd5b89190\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:9-22:45
+169            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+169-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Rinat\.gradle\caches\transforms-3\afa3df9414ceea2c680dc20cd5b89190\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:19-85
+170            android:exported="false"
+170-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Rinat\.gradle\caches\transforms-3\afa3df9414ceea2c680dc20cd5b89190\transformed\play-services-base-18.1.0\AndroidManifest.xml:22:19-43
+171            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+171-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Rinat\.gradle\caches\transforms-3\afa3df9414ceea2c680dc20cd5b89190\transformed\play-services-base-18.1.0\AndroidManifest.xml:21:19-78
+172
+173        <service
+173-->[androidx.room:room-runtime:2.6.1] C:\Users\Rinat\.gradle\caches\transforms-3\612eba792d1033793a00ebdb24cd54a7\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+174            android:name="androidx.room.MultiInstanceInvalidationService"
+174-->[androidx.room:room-runtime:2.6.1] C:\Users\Rinat\.gradle\caches\transforms-3\612eba792d1033793a00ebdb24cd54a7\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+175            android:directBootAware="true"
+175-->[androidx.room:room-runtime:2.6.1] C:\Users\Rinat\.gradle\caches\transforms-3\612eba792d1033793a00ebdb24cd54a7\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+176            android:exported="false" />
+176-->[androidx.room:room-runtime:2.6.1] C:\Users\Rinat\.gradle\caches\transforms-3\612eba792d1033793a00ebdb24cd54a7\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+177
+178        <provider
+178-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:29:9-37:20
+179            android:name="androidx.startup.InitializationProvider"
+179-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:30:13-67
+180            android:authorities="com.example.docscanner.debug.androidx-startup"
+180-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:31:13-68
+181            android:exported="false" >
+181-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:32:13-37
+182            <meta-data
+182-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:34:13-36:52
+183                android:name="androidx.work.WorkManagerInitializer"
+183-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:35:17-68
+184                android:value="androidx.startup" />
+184-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:36:17-49
+185            <meta-data
+185-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Rinat\.gradle\caches\transforms-3\d777d96b11d10c09dbefbf61405547aa\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+186                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+186-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Rinat\.gradle\caches\transforms-3\d777d96b11d10c09dbefbf61405547aa\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+187                android:value="androidx.startup" />
+187-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Rinat\.gradle\caches\transforms-3\d777d96b11d10c09dbefbf61405547aa\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+188            <meta-data
+188-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Rinat\.gradle\caches\transforms-3\f633b374d2ade37bc623f3dbeb8de0c0\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
+189                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+189-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Rinat\.gradle\caches\transforms-3\f633b374d2ade37bc623f3dbeb8de0c0\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
+190                android:value="androidx.startup" />
+190-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Rinat\.gradle\caches\transforms-3\f633b374d2ade37bc623f3dbeb8de0c0\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
+191            <meta-data
+191-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+192                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+192-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+193                android:value="androidx.startup" />
+193-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+194        </provider>
+195
+196        <service
+196-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:39:9-45:35
+197            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+197-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:40:13-88
+198            android:directBootAware="false"
+198-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:41:13-44
+199            android:enabled="@bool/enable_system_alarm_service_default"
+199-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:42:13-72
+200            android:exported="false" />
+200-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:43:13-37
+201        <service
+201-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:46:9-52:35
+202            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+202-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:47:13-84
+203            android:directBootAware="false"
+203-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:48:13-44
+204            android:enabled="@bool/enable_system_job_service_default"
+204-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:49:13-70
+205            android:exported="true"
+205-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:50:13-36
+206            android:permission="android.permission.BIND_JOB_SERVICE" />
+206-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:51:13-69
+207        <service
+207-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:53:9-59:35
+208            android:name="androidx.work.impl.foreground.SystemForegroundService"
+208-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:54:13-81
+209            android:directBootAware="false"
+209-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:55:13-44
+210            android:enabled="@bool/enable_system_foreground_service_default"
+210-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:56:13-77
 211            android:exported="false" />
-211-->[androidx.room:room-runtime:2.6.1] C:\Users\rinat\.gradle\caches\transforms-3\8695bd8a25faf8340b93dd27c7da2ff9\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+211-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:57:13-37
 212
 213        <receiver
-213-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
-214            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-214-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+213-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:61:9-66:35
+214            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+214-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:62:13-88
 215            android:directBootAware="false"
-215-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+215-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:63:13-44
 216            android:enabled="true"
-216-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
-217            android:exported="true"
-217-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
-218            android:permission="android.permission.DUMP" >
-218-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
-219            <intent-filter>
-219-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
-220                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-220-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
-220-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
-221            </intent-filter>
-222            <intent-filter>
-222-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
-223                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-223-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
-223-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
-224            </intent-filter>
-225            <intent-filter>
-225-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
-226                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-226-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
-226-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
-227            </intent-filter>
-228            <intent-filter>
-228-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
-229                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-229-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
-229-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\rinat\.gradle\caches\transforms-3\09ed7bea9a1c8a0ce625bf097757d813\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
-230            </intent-filter>
-231        </receiver>
-232
-233        <service
-233-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\rinat\.gradle\caches\transforms-3\4659da17387de4219a8a6be54f18d75d\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:29:9-35:19
-234            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
-234-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\rinat\.gradle\caches\transforms-3\4659da17387de4219a8a6be54f18d75d\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:30:13-103
-235            android:exported="false" >
-235-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\rinat\.gradle\caches\transforms-3\4659da17387de4219a8a6be54f18d75d\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:31:13-37
-236            <meta-data
-236-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\rinat\.gradle\caches\transforms-3\4659da17387de4219a8a6be54f18d75d\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:32:13-34:39
-237                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
-237-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\rinat\.gradle\caches\transforms-3\4659da17387de4219a8a6be54f18d75d\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:33:17-94
-238                android:value="cct" />
-238-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\rinat\.gradle\caches\transforms-3\4659da17387de4219a8a6be54f18d75d\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:34:17-36
-239        </service>
-240        <service
-240-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\rinat\.gradle\caches\transforms-3\b2017a24315915dfc8e77c7b8493c8a3\transformed\transport-runtime-2.2.6\AndroidManifest.xml:26:9-30:19
-241            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
-241-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\rinat\.gradle\caches\transforms-3\b2017a24315915dfc8e77c7b8493c8a3\transformed\transport-runtime-2.2.6\AndroidManifest.xml:27:13-117
-242            android:exported="false"
-242-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\rinat\.gradle\caches\transforms-3\b2017a24315915dfc8e77c7b8493c8a3\transformed\transport-runtime-2.2.6\AndroidManifest.xml:28:13-37
-243            android:permission="android.permission.BIND_JOB_SERVICE" >
-243-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\rinat\.gradle\caches\transforms-3\b2017a24315915dfc8e77c7b8493c8a3\transformed\transport-runtime-2.2.6\AndroidManifest.xml:29:13-69
-244        </service>
-245
-246        <receiver
-246-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\rinat\.gradle\caches\transforms-3\b2017a24315915dfc8e77c7b8493c8a3\transformed\transport-runtime-2.2.6\AndroidManifest.xml:32:9-34:40
-247            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
-247-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\rinat\.gradle\caches\transforms-3\b2017a24315915dfc8e77c7b8493c8a3\transformed\transport-runtime-2.2.6\AndroidManifest.xml:33:13-132
-248            android:exported="false" />
-248-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\rinat\.gradle\caches\transforms-3\b2017a24315915dfc8e77c7b8493c8a3\transformed\transport-runtime-2.2.6\AndroidManifest.xml:34:13-37
-249    </application>
-250
-251</manifest>
+216-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:64:13-35
+217            android:exported="false" />
+217-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:65:13-37
+218        <receiver
+218-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:67:9-77:20
+219            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+219-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:68:13-106
+220            android:directBootAware="false"
+220-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:69:13-44
+221            android:enabled="false"
+221-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:70:13-36
+222            android:exported="false" >
+222-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:71:13-37
+223            <intent-filter>
+223-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:73:13-76:29
+224                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+224-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:74:17-87
+224-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:74:25-84
+225                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+225-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:75:17-90
+225-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:75:25-87
+226            </intent-filter>
+227        </receiver>
+228        <receiver
+228-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:78:9-88:20
+229            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+229-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:79:13-104
+230            android:directBootAware="false"
+230-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:80:13-44
+231            android:enabled="false"
+231-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:81:13-36
+232            android:exported="false" >
+232-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:82:13-37
+233            <intent-filter>
+233-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:84:13-87:29
+234                <action android:name="android.intent.action.BATTERY_OKAY" />
+234-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:85:17-77
+234-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:85:25-74
+235                <action android:name="android.intent.action.BATTERY_LOW" />
+235-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:86:17-76
+235-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:86:25-73
+236            </intent-filter>
+237        </receiver>
+238        <receiver
+238-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:89:9-99:20
+239            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+239-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:90:13-104
+240            android:directBootAware="false"
+240-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:91:13-44
+241            android:enabled="false"
+241-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:92:13-36
+242            android:exported="false" >
+242-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:93:13-37
+243            <intent-filter>
+243-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:95:13-98:29
+244                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+244-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:96:17-83
+244-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:96:25-80
+245                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+245-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:97:17-82
+245-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:97:25-79
+246            </intent-filter>
+247        </receiver>
+248        <receiver
+248-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:100:9-109:20
+249            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+249-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:101:13-103
+250            android:directBootAware="false"
+250-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:102:13-44
+251            android:enabled="false"
+251-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:103:13-36
+252            android:exported="false" >
+252-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:104:13-37
+253            <intent-filter>
+253-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:106:13-108:29
+254                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+254-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:107:17-79
+254-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:107:25-76
+255            </intent-filter>
+256        </receiver>
+257        <receiver
+257-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:110:9-121:20
+258            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+258-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:111:13-88
+259            android:directBootAware="false"
+259-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:112:13-44
+260            android:enabled="false"
+260-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:113:13-36
+261            android:exported="false" >
+261-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:114:13-37
+262            <intent-filter>
+262-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:116:13-120:29
+263                <action android:name="android.intent.action.BOOT_COMPLETED" />
+263-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:117:17-79
+263-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:117:25-76
+264                <action android:name="android.intent.action.TIME_SET" />
+264-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:118:17-73
+264-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:118:25-70
+265                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+265-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:119:17-81
+265-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:119:25-78
+266            </intent-filter>
+267        </receiver>
+268        <receiver
+268-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:122:9-131:20
+269            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+269-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:123:13-99
+270            android:directBootAware="false"
+270-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:124:13-44
+271            android:enabled="@bool/enable_system_alarm_service_default"
+271-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:125:13-72
+272            android:exported="false" >
+272-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:126:13-37
+273            <intent-filter>
+273-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:128:13-130:29
+274                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+274-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:129:17-98
+274-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:129:25-95
+275            </intent-filter>
+276        </receiver>
+277        <receiver
+277-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:132:9-142:20
+278            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+278-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:133:13-78
+279            android:directBootAware="false"
+279-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:134:13-44
+280            android:enabled="true"
+280-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:135:13-35
+281            android:exported="true"
+281-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:136:13-36
+282            android:permission="android.permission.DUMP" >
+282-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:137:13-57
+283            <intent-filter>
+283-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:139:13-141:29
+284                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+284-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:140:17-88
+284-->[androidx.work:work-runtime:2.9.0] C:\Users\Rinat\.gradle\caches\transforms-3\834925178cc9b1433661a9c96ccf71d0\transformed\work-runtime-2.9.0\AndroidManifest.xml:140:25-85
+285            </intent-filter>
+286        </receiver>
+287
+288        <activity
+288-->[androidx.compose.ui:ui-tooling-android:1.5.4] C:\Users\Rinat\.gradle\caches\transforms-3\d828be12f4056e2946adf650bea8f355\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
+289            android:name="androidx.compose.ui.tooling.PreviewActivity"
+289-->[androidx.compose.ui:ui-tooling-android:1.5.4] C:\Users\Rinat\.gradle\caches\transforms-3\d828be12f4056e2946adf650bea8f355\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
+290            android:exported="true" />
+290-->[androidx.compose.ui:ui-tooling-android:1.5.4] C:\Users\Rinat\.gradle\caches\transforms-3\d828be12f4056e2946adf650bea8f355\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
+291
+292        <meta-data
+292-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Rinat\.gradle\caches\transforms-3\d2fa59920ddf3858828c723f1fc28fca\transformed\play-services-basement-18.1.0\AndroidManifest.xml:21:9-23:69
+293            android:name="com.google.android.gms.version"
+293-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Rinat\.gradle\caches\transforms-3\d2fa59920ddf3858828c723f1fc28fca\transformed\play-services-basement-18.1.0\AndroidManifest.xml:22:13-58
+294            android:value="@integer/google_play_services_version" />
+294-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Rinat\.gradle\caches\transforms-3\d2fa59920ddf3858828c723f1fc28fca\transformed\play-services-basement-18.1.0\AndroidManifest.xml:23:13-66
+295
+296        <activity
+296-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:27:9-34:20
+297            android:name="androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity"
+297-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:28:13-99
+298            android:exported="true"
+298-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:29:13-36
+299            android:theme="@style/WhiteBackgroundTheme" >
+299-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:30:13-56
+300            <intent-filter android:priority="-100" >
+300-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:31:13-33:29
+300-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:31:28-51
+301                <category android:name="android.intent.category.LAUNCHER" />
+301-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:42:17-77
+301-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:42:27-74
+302            </intent-filter>
+303        </activity>
+304        <activity
+304-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:35:9-42:20
+305            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity"
+305-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:36:13-95
+306            android:exported="true"
+306-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:37:13-36
+307            android:theme="@style/WhiteBackgroundTheme" >
+307-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:38:13-56
+308            <intent-filter android:priority="-100" >
+308-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:31:13-33:29
+308-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:31:28-51
+309                <category android:name="android.intent.category.LAUNCHER" />
+309-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:42:17-77
+309-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:42:27-74
+310            </intent-filter>
+311        </activity>
+312        <activity
+312-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:43:9-50:20
+313            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity"
+313-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:44:13-103
+314            android:exported="true"
+314-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:45:13-36
+315            android:theme="@style/WhiteBackgroundDialogTheme" >
+315-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:46:13-62
+316            <intent-filter android:priority="-100" >
+316-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:31:13-33:29
+316-->[androidx.test:core:1.5.0] C:\Users\Rinat\.gradle\caches\transforms-3\a7f1294ab5655952d4547432770d354f\transformed\core-1.5.0\AndroidManifest.xml:31:28-51
+317                <category android:name="android.intent.category.LAUNCHER" />
+317-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:42:17-77
+317-->C:\AndroidStudioProjects\docscanner\app\src\main\AndroidManifest.xml:42:27-74
+318            </intent-filter>
+319        </activity>
+320
+321        <receiver
+321-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+322            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+322-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+323            android:directBootAware="false"
+323-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+324            android:enabled="true"
+324-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+325            android:exported="true"
+325-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+326            android:permission="android.permission.DUMP" >
+326-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+327            <intent-filter>
+327-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+328                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+328-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+328-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+329            </intent-filter>
+330            <intent-filter>
+330-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+331                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+331-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+331-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+332            </intent-filter>
+333            <intent-filter>
+333-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+334                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+334-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+334-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+335            </intent-filter>
+336            <intent-filter>
+336-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+337                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+337-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+337-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Rinat\.gradle\caches\transforms-3\5faa952b4bb37aea8cde3994290209ee\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+338            </intent-filter>
+339        </receiver>
+340
+341        <service
+341-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Rinat\.gradle\caches\transforms-3\364a1cd60b3cc457fe34d13230676ace\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:29:9-35:19
+342            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+342-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Rinat\.gradle\caches\transforms-3\364a1cd60b3cc457fe34d13230676ace\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:30:13-103
+343            android:exported="false" >
+343-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Rinat\.gradle\caches\transforms-3\364a1cd60b3cc457fe34d13230676ace\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:31:13-37
+344            <meta-data
+344-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Rinat\.gradle\caches\transforms-3\364a1cd60b3cc457fe34d13230676ace\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:32:13-34:39
+345                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+345-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Rinat\.gradle\caches\transforms-3\364a1cd60b3cc457fe34d13230676ace\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:33:17-94
+346                android:value="cct" />
+346-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Rinat\.gradle\caches\transforms-3\364a1cd60b3cc457fe34d13230676ace\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:34:17-36
+347        </service>
+348        <service
+348-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Rinat\.gradle\caches\transforms-3\b08d49fcb0ba72f7b4daec940cf5b68d\transformed\transport-runtime-2.2.6\AndroidManifest.xml:26:9-30:19
+349            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+349-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Rinat\.gradle\caches\transforms-3\b08d49fcb0ba72f7b4daec940cf5b68d\transformed\transport-runtime-2.2.6\AndroidManifest.xml:27:13-117
+350            android:exported="false"
+350-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Rinat\.gradle\caches\transforms-3\b08d49fcb0ba72f7b4daec940cf5b68d\transformed\transport-runtime-2.2.6\AndroidManifest.xml:28:13-37
+351            android:permission="android.permission.BIND_JOB_SERVICE" >
+351-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Rinat\.gradle\caches\transforms-3\b08d49fcb0ba72f7b4daec940cf5b68d\transformed\transport-runtime-2.2.6\AndroidManifest.xml:29:13-69
+352        </service>
+353
+354        <receiver
+354-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Rinat\.gradle\caches\transforms-3\b08d49fcb0ba72f7b4daec940cf5b68d\transformed\transport-runtime-2.2.6\AndroidManifest.xml:32:9-34:40
+355            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+355-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Rinat\.gradle\caches\transforms-3\b08d49fcb0ba72f7b4daec940cf5b68d\transformed\transport-runtime-2.2.6\AndroidManifest.xml:33:13-132
+356            android:exported="false" />
+356-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Rinat\.gradle\caches\transforms-3\b08d49fcb0ba72f7b4daec940cf5b68d\transformed\transport-runtime-2.2.6\AndroidManifest.xml:34:13-37
+357    </application>
+358
+359</manifest>

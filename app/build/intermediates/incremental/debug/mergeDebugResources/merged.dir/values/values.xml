@@ -637,7 +637,11 @@
     </attr>
     <bool name="abc_action_bar_embed_tabs">true</bool>
     <bool name="abc_config_actionMenuItemAllCaps">true</bool>
+    <bool name="enable_system_alarm_service_default">true</bool>
+    <bool name="enable_system_foreground_service_default">true</bool>
+    <bool name="enable_system_job_service_default">false</bool>
     <bool name="mtrl_btn_textappearance_all_caps">true</bool>
+    <bool name="workmanager_test_configuration">false</bool>
     <color name="abc_decor_view_status_guard">#ff000000</color>
     <color name="abc_decor_view_status_guard_light">#ffffffff</color>
     <color name="abc_search_url_text_normal">#7fa87f</color>
@@ -647,12 +651,10 @@
     <color name="accent_material_light">@color/material_deep_teal_500</color>
     <color name="androidx_core_ripple_material_light">#1f000000</color>
     <color name="androidx_core_secondary_text_default_material_light">#8a000000</color>
-    <color name="background_dark">#FF121212</color>
     <color name="background_floating_material_dark">@color/material_grey_800</color>
     <color name="background_floating_material_light">@android:color/white</color>
     <color name="background_material_dark">@color/material_grey_850</color>
     <color name="background_material_light">@color/material_grey_50</color>
-    <color name="black">#FF000000</color>
     <color name="bright_foreground_disabled_material_dark">#80ffffff</color>
     <color name="bright_foreground_disabled_material_light">#80000000</color>
     <color name="bright_foreground_inverse_material_dark">@color/bright_foreground_material_light</color>
@@ -667,12 +669,13 @@
     <color name="cardview_light_background">#FFFFFFFF</color>
     <color name="cardview_shadow_end_color">#03000000</color>
     <color name="cardview_shadow_start_color">#37000000</color>
-    <color name="category_blue">#FF2196F3</color>
-    <color name="category_blue_grey">#FF607D8B</color>
-    <color name="category_green">#FF4CAF50</color>
-    <color name="category_orange">#FFFF9800</color>
-    <color name="category_purple">#FF9C27B0</color>
-    <color name="category_red">#FFF44336</color>
+    <color name="category_blue">#2196F3</color>
+    <color name="category_green">#4CAF50</color>
+    <color name="category_indigo">#3F51B5</color>
+    <color name="category_orange">#FF9800</color>
+    <color name="category_purple">#9C27B0</color>
+    <color name="category_red">#F44336</color>
+    <color name="category_teal">#009688</color>
     <color name="common_google_signin_btn_text_dark_default">@android:color/white</color>
     <color name="common_google_signin_btn_text_dark_disabled">#1F000000</color>
     <color name="common_google_signin_btn_text_dark_focused">@android:color/black</color>
@@ -955,6 +958,54 @@
     <color name="material_personalized_color_text_primary_inverse_disable_only">#FFFFFF</color>
     <color name="material_personalized_color_text_secondary_and_tertiary_inverse">#FFFFFF</color>
     <color name="material_personalized_color_text_secondary_and_tertiary_inverse_disabled">#FFFFFF</color>
+    <color name="md_theme_dark_background">#1A1C1E</color>
+    <color name="md_theme_dark_error">#FFB4AB</color>
+    <color name="md_theme_dark_errorContainer">#93000A</color>
+    <color name="md_theme_dark_onBackground">#E2E2E6</color>
+    <color name="md_theme_dark_onError">#690005</color>
+    <color name="md_theme_dark_onErrorContainer">#FFDAD6</color>
+    <color name="md_theme_dark_onPrimary">#003258</color>
+    <color name="md_theme_dark_onPrimaryContainer">#D1E4FF</color>
+    <color name="md_theme_dark_onSecondary">#253140</color>
+    <color name="md_theme_dark_onSecondaryContainer">#D7E3F8</color>
+    <color name="md_theme_dark_onSurface">#E2E2E6</color>
+    <color name="md_theme_dark_onSurfaceVariant">#C3C6CF</color>
+    <color name="md_theme_dark_onTertiary">#3B2948</color>
+    <color name="md_theme_dark_onTertiaryContainer">#F2DAFF</color>
+    <color name="md_theme_dark_outline">#8D9199</color>
+    <color name="md_theme_dark_outlineVariant">#43474E</color>
+    <color name="md_theme_dark_primary">#9ECAFF</color>
+    <color name="md_theme_dark_primaryContainer">#00497D</color>
+    <color name="md_theme_dark_secondary">#BBC7DB</color>
+    <color name="md_theme_dark_secondaryContainer">#3C4858</color>
+    <color name="md_theme_dark_surface">#1A1C1E</color>
+    <color name="md_theme_dark_surfaceVariant">#43474E</color>
+    <color name="md_theme_dark_tertiary">#D6BEE4</color>
+    <color name="md_theme_dark_tertiaryContainer">#523F5F</color>
+    <color name="md_theme_light_background">#FDFCFF</color>
+    <color name="md_theme_light_error">#BA1A1A</color>
+    <color name="md_theme_light_errorContainer">#FFDAD6</color>
+    <color name="md_theme_light_onBackground">#1A1C1E</color>
+    <color name="md_theme_light_onError">#FFFFFF</color>
+    <color name="md_theme_light_onErrorContainer">#410002</color>
+    <color name="md_theme_light_onPrimary">#FFFFFF</color>
+    <color name="md_theme_light_onPrimaryContainer">#001D36</color>
+    <color name="md_theme_light_onSecondary">#FFFFFF</color>
+    <color name="md_theme_light_onSecondaryContainer">#101C2B</color>
+    <color name="md_theme_light_onSurface">#1A1C1E</color>
+    <color name="md_theme_light_onSurfaceVariant">#43474E</color>
+    <color name="md_theme_light_onTertiary">#FFFFFF</color>
+    <color name="md_theme_light_onTertiaryContainer">#251431</color>
+    <color name="md_theme_light_outline">#73777F</color>
+    <color name="md_theme_light_outlineVariant">#C3C6CF</color>
+    <color name="md_theme_light_primary">#1976D2</color>
+    <color name="md_theme_light_primaryContainer">#D1E4FF</color>
+    <color name="md_theme_light_secondary">#535E71</color>
+    <color name="md_theme_light_secondaryContainer">#D7E3F8</color>
+    <color name="md_theme_light_surface">#FDFCFF</color>
+    <color name="md_theme_light_surfaceVariant">#DFE2EB</color>
+    <color name="md_theme_light_tertiary">#6B5778</color>
+    <color name="md_theme_light_tertiaryContainer">#F2DAFF</color>
     <color name="mtrl_btn_text_color_disabled">#61000000</color>
     <color name="mtrl_btn_transparent_bg_color">#00ffffff</color>
     <color name="mtrl_scrim_color">#52000000</color>
@@ -965,42 +1016,26 @@
     <color name="mtrl_textinput_hovered_box_stroke_color">#DE000000</color>
     <color name="notification_action_color_filter">#ffffffff</color>
     <color name="notification_icon_bg_color">#ff9e9e9e</color>
-    <color name="primary">#FF6750A4</color>
-    <color name="primary_dark">#FF4F378B</color>
     <color name="primary_dark_material_dark">@android:color/black</color>
     <color name="primary_dark_material_light">@color/material_grey_600</color>
-    <color name="primary_light">#FFEADDFF</color>
     <color name="primary_material_dark">@color/material_grey_900</color>
     <color name="primary_material_light">@color/material_grey_100</color>
     <color name="primary_text_default_material_dark">#ffffffff</color>
     <color name="primary_text_default_material_light">#de000000</color>
     <color name="primary_text_disabled_material_dark">#4Dffffff</color>
     <color name="primary_text_disabled_material_light">#39000000</color>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
     <color name="ripple_material_dark">#33ffffff</color>
     <color name="ripple_material_light">#1f000000</color>
-    <color name="secondary">#FF9F67FF</color>
-    <color name="secondary_dark">#FF381E72</color>
-    <color name="secondary_light">#FFB79CFF</color>
     <color name="secondary_text_default_material_dark">#b3ffffff</color>
     <color name="secondary_text_default_material_light">#8a000000</color>
     <color name="secondary_text_disabled_material_dark">#36ffffff</color>
     <color name="secondary_text_disabled_material_light">#24000000</color>
-    <color name="surface_dark">#FF1E1E1E</color>
     <color name="switch_thumb_disabled_material_dark">#ff616161</color>
     <color name="switch_thumb_disabled_material_light">#ffbdbdbd</color>
     <color name="switch_thumb_normal_material_dark">#ffbdbdbd</color>
     <color name="switch_thumb_normal_material_light">#fff1f1f1</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="tertiary">#FF03DAC5</color>
-    <color name="tertiary_dark">#FF018786</color>
-    <color name="tertiary_light">#FF4FD8EB</color>
     <color name="tooltip_background_dark">#e6616161</color>
     <color name="tooltip_background_light">#e6FFFFFF</color>
-    <color name="white">#FFFFFFFF</color>
     <dimen name="abc_action_bar_content_inset_material">16dp</dimen>
     <dimen name="abc_action_bar_content_inset_with_nav">72dp</dimen>
     <dimen name="abc_action_bar_default_height_material">56dp</dimen>
@@ -2043,6 +2078,10 @@
     <string name="auto_save_description">Автоматически сохранять документы после сканирования</string>
     <string name="back">Назад</string>
     <string name="bottom_sheet_behavior" translatable="false">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+    <string name="bottom_sheet_collapse_description">Collapse bottom sheet</string>
+    <string name="bottom_sheet_dismiss_description">Dismiss bottom sheet</string>
+    <string name="bottom_sheet_drag_handle_description">Drag handle</string>
+    <string name="bottom_sheet_expand_description">Expand bottom sheet</string>
     <string description="A description of an accessibility action to collapse the bottom sheet [CHAR LIMIT=NONE]" name="bottomsheet_action_collapse">Collapse the bottom sheet</string>
     <string description="A description of an accessibility action to expand the bottom sheet [CHAR LIMIT=NONE]" name="bottomsheet_action_expand">Expand the bottom sheet</string>
     <string description="A description of an action that a user of an accessibility service can perform to expand a bottomsheet halfway to its full height. [CHAR LIMIT=25]" name="bottomsheet_action_expand_halfway">Expand halfway</string>
@@ -2080,6 +2119,7 @@
     <string name="close">Закрыть</string>
     <string name="close_drawer">"Close navigation menu"</string>
     <string name="close_sheet">"Close sheet"</string>
+    <string name="collapsed">Collapsed</string>
     <string msgid="2523291102206661146" name="common_google_play_services_enable_button">Enable</string>
     <string msgid="227660514972886228" name="common_google_play_services_enable_text"><ns2:g id="app_name">%1$s</ns2:g> won\'t work unless you enable Google Play services.</string>
     <string msgid="5122002158466380389" name="common_google_play_services_enable_title">Enable Google Play services</string>
@@ -2101,6 +2141,41 @@
     <string name="dark_theme">Темная тема</string>
     <string name="dark_theme_description">Использовать темную тему оформления</string>
     <string name="date">Дате</string>
+    <string name="date_input_headline">Entered date</string>
+    <string name="date_input_headline_description">Entered date: %1$s</string>
+    <string name="date_input_invalid_for_pattern">Date does not match expected pattern: %1$s</string>
+    <string name="date_input_invalid_not_allowed">Date not allowed: %1$s</string>
+    <string name="date_input_invalid_year_range">
+        Date out of expected year range %1$s - %2$s
+    </string>
+    <string name="date_input_label">Date</string>
+    <string name="date_input_no_input_description">None</string>
+    <string name="date_input_title">Select date</string>
+    <string name="date_picker_headline">"Selected date"</string>
+    <string name="date_picker_headline_description">Current selection: %1$s</string>
+    <string name="date_picker_navigate_to_year_description">Navigate to year %1$s</string>
+    <string name="date_picker_no_selection_description">None</string>
+    <string name="date_picker_scroll_to_earlier_years">Scroll to show earlier years</string>
+    <string name="date_picker_scroll_to_later_years">Scroll to show later years</string>
+    <string name="date_picker_switch_to_calendar_mode">Switch to calendar input mode</string>
+    <string name="date_picker_switch_to_day_selection">
+        "Swipe to select a year, or tap to switch back to selecting a day"
+    </string>
+    <string name="date_picker_switch_to_input_mode">Switch to text input mode</string>
+    <string name="date_picker_switch_to_next_month">"Change to next month"</string>
+    <string name="date_picker_switch_to_previous_month">"Change to previous month"</string>
+    <string name="date_picker_switch_to_year_selection">"Switch to selecting a year"</string>
+    <string name="date_picker_title">"Select date"</string>
+    <string name="date_picker_today_description">Today</string>
+    <string name="date_picker_year_picker_pane_title">Year picker visible</string>
+    <string name="date_range_input_invalid_range_input">Invalid date range input</string>
+    <string name="date_range_input_title">Enter dates</string>
+    <string name="date_range_picker_day_in_range">In range</string>
+    <string name="date_range_picker_end_headline">End date</string>
+    <string name="date_range_picker_scroll_to_next_month">Scroll to show the next month</string>
+    <string name="date_range_picker_scroll_to_previous_month">Scroll to show the previous month</string>
+    <string name="date_range_picker_start_headline">Start date</string>
+    <string name="date_range_picker_title">Select dates</string>
     <string name="default_category">Категория по умолчанию</string>
     <string name="default_category_description">Категория, которая будет выбрана по умолчанию для новых документов</string>
     <string name="default_error_message">"Invalid input"</string>
@@ -2110,6 +2185,7 @@
     <string name="delete_category_confirmation">Вы уверены, что хотите удалить категорию \"%1$s\"?</string>
     <string name="delete_document">Удалить документ</string>
     <string name="delete_document_confirmation">Вы уверены, что хотите удалить \"%1$s\"?</string>
+    <string name="dialog">"Dialog"</string>
     <string name="document_image">Изображение документа</string>
     <string name="document_list">Список документов</string>
     <string name="document_text">Текст документа</string>
@@ -2131,6 +2207,7 @@
     <string name="error_icon_content_description">Error</string>
     <string name="error_updating_category">Ошибка при обновлении категории</string>
     <string name="exit">Выход</string>
+    <string name="expanded">Expanded</string>
     <string name="exposed_dropdown_menu_content_description">Show dropdown menu</string>
     <string name="extract">Извлечь</string>
     <string name="fab_transformation_scrim_behavior" translatable="false">com.google.android.material.transformation.FabTransformationScrimBehavior</string>
@@ -2153,6 +2230,15 @@
     <string name="indeterminate">Partially checked</string>
     <string name="item_view_role_description">Tab</string>
     <string name="keywords">Ключевые слова</string>
+    <string name="library_android_database_sqlcipher_author">Zetetic, LLC</string>
+    <string name="library_android_database_sqlcipher_authorWebsite">https://www.zetetic.net/sqlcipher/</string>
+    <string name="library_android_database_sqlcipher_isOpenSource">true</string>
+    <string name="library_android_database_sqlcipher_libraryDescription">Android SQLite API based on SQLCipher</string>
+    <string name="library_android_database_sqlcipher_libraryName">SQLCipher for Android</string>
+    <string name="library_android_database_sqlcipher_libraryVersion">${clientVersionNumber}</string>
+    <string name="library_android_database_sqlcipher_libraryWebsite">https://www.zetetic.net/sqlcipher/</string>
+    <string name="library_android_database_sqlcipher_licenseLink">https://www.zetetic.net/sqlcipher/license/</string>
+    <string name="library_android_database_sqlcipher_repositoryLink">https://github.com/sqlcipher/android-database-sqlcipher</string>
     <string name="m3_exceed_max_badge_text_suffix" translatable="false"><ns2:g example="Some te" id="part of a long text">%1$s</ns2:g><ns2:g example="…" id="suffix">%2$s</ns2:g></string>
     <string name="m3_ref_typeface_brand_medium" translatable="false">sans-serif-medium</string>
     <string name="m3_ref_typeface_brand_regular" translatable="false">sans-serif</string>
@@ -2169,66 +2255,7 @@
     <string name="m3_sys_motion_easing_standard" translatable="false">cubic-bezier(0.2, 0, 0, 1)</string>
     <string name="m3_sys_motion_easing_standard_accelerate" translatable="false">cubic-bezier(0.3, 0, 1, 1)</string>
     <string name="m3_sys_motion_easing_standard_decelerate" translatable="false">cubic-bezier(0, 0, 0, 1)</string>
-    <string name="m3c_bottom_sheet_collapse_description">Collapse bottom sheet</string>
-    <string name="m3c_bottom_sheet_dismiss_description">Dismiss bottom sheet</string>
-    <string name="m3c_bottom_sheet_drag_handle_description">Drag handle</string>
-    <string name="m3c_bottom_sheet_expand_description">Expand bottom sheet</string>
     <string name="m3c_bottom_sheet_pane_title">Bottom Sheet</string>
-    <string name="m3c_date_input_headline">Entered date</string>
-    <string name="m3c_date_input_headline_description">Entered date: %1$s</string>
-    <string name="m3c_date_input_invalid_for_pattern">Date does not match expected pattern: %1$s</string>
-    <string name="m3c_date_input_invalid_not_allowed">Date not allowed: %1$s</string>
-    <string name="m3c_date_input_invalid_year_range">
-        Date out of expected year range %1$s - %2$s
-    </string>
-    <string name="m3c_date_input_label">Date</string>
-    <string name="m3c_date_input_no_input_description">None</string>
-    <string name="m3c_date_input_title">Select date</string>
-    <string name="m3c_date_picker_headline">"Selected date"</string>
-    <string name="m3c_date_picker_headline_description">Current selection: %1$s</string>
-    <string name="m3c_date_picker_navigate_to_year_description">Navigate to year %1$s</string>
-    <string name="m3c_date_picker_no_selection_description">None</string>
-    <string name="m3c_date_picker_scroll_to_earlier_years">Scroll to show earlier years</string>
-    <string name="m3c_date_picker_scroll_to_later_years">Scroll to show later years</string>
-    <string name="m3c_date_picker_switch_to_calendar_mode">Switch to calendar input mode</string>
-    <string name="m3c_date_picker_switch_to_day_selection">
-        "Swipe to select a year, or tap to switch back to selecting a day"
-    </string>
-    <string name="m3c_date_picker_switch_to_input_mode">Switch to text input mode</string>
-    <string name="m3c_date_picker_switch_to_next_month">"Change to next month"</string>
-    <string name="m3c_date_picker_switch_to_previous_month">"Change to previous month"</string>
-    <string name="m3c_date_picker_switch_to_year_selection">"Switch to selecting a year"</string>
-    <string name="m3c_date_picker_title">"Select date"</string>
-    <string name="m3c_date_picker_today_description">Today</string>
-    <string name="m3c_date_picker_year_picker_pane_title">Year picker visible</string>
-    <string name="m3c_date_range_input_invalid_range_input">Invalid date range input</string>
-    <string name="m3c_date_range_input_title">Enter dates</string>
-    <string name="m3c_date_range_picker_day_in_range">In range</string>
-    <string name="m3c_date_range_picker_end_headline">End date</string>
-    <string name="m3c_date_range_picker_scroll_to_next_month">Scroll to show the next month</string>
-    <string name="m3c_date_range_picker_scroll_to_previous_month">Scroll to show the previous month</string>
-    <string name="m3c_date_range_picker_start_headline">Start date</string>
-    <string name="m3c_date_range_picker_title">Select dates</string>
-    <string name="m3c_dialog">"Dialog"</string>
-    <string name="m3c_dropdown_menu_collapsed">Collapsed</string>
-    <string name="m3c_dropdown_menu_expanded">Expanded</string>
-    <string name="m3c_search_bar_search">Search</string>
-    <string name="m3c_snackbar_dismiss">Dismiss</string>
-    <string name="m3c_suggestions_available">Suggestions below</string>
-    <string name="m3c_time_picker_am">AM</string>
-    <string name="m3c_time_picker_hour">Hour</string>
-    <string name="m3c_time_picker_hour_24h_suffix">%1$d hours</string>
-    <string name="m3c_time_picker_hour_selection">Select hour</string>
-    <string name="m3c_time_picker_hour_suffix">%1$d o\'clock</string>
-    <string name="m3c_time_picker_hour_text_field">for hour</string>
-    <string name="m3c_time_picker_minute">Minute</string>
-    <string name="m3c_time_picker_minute_selection">Select minutes</string>
-    <string name="m3c_time_picker_minute_suffix">%1$d minutes</string>
-    <string name="m3c_time_picker_minute_text_field">for minutes</string>
-    <string name="m3c_time_picker_period_toggle_description">Select AM or PM</string>
-    <string name="m3c_time_picker_pm">PM</string>
-    <string name="m3c_tooltip_long_press_label">Show tooltip</string>
-    <string name="m3c_tooltip_pane_description">Tooltip</string>
     <string name="manage_categories">Управление категориями</string>
     <string name="manage_categories_description">Добавление, редактирование и удаление категорий документов</string>
     <string name="mark_documents_as_favorite">Отмечайте документы как избранные, чтобы они отображались здесь</string>
@@ -2358,6 +2385,7 @@
     <string name="scan_document_to_get_started">Отсканируйте документ, чтобы начать</string>
     <string name="scanned_document">Отсканированный документ</string>
     <string name="search">Поиск</string>
+    <string name="search_bar_search">Search</string>
     <string name="search_documents">Поиск документов</string>
     <string name="search_hint">Введите запрос для поиска</string>
     <string name="search_menu_title">Search</string>
@@ -2375,6 +2403,7 @@
     <string name="show_grid_description">Отображать вспомогательную сетку при сканировании</string>
     <string description="Title of the side sheet&apos;s accessibility pane that is spoken by TalkBack when the side sheet appears on screen. [CHAR_LIMIT=NONE]" name="side_sheet_accessibility_pane_title">Side Sheet</string>
     <string name="side_sheet_behavior" translatable="false">com.google.android.material.sidesheet.SideSheetBehavior</string>
+    <string name="snackbar_dismiss">Dismiss</string>
     <string name="sort_by">Сортировать по</string>
     <string name="sort_by_category">По категории</string>
     <string name="sort_by_date_asc">По дате (старые)</string>
@@ -2383,15 +2412,28 @@
     <string name="sort_by_name_desc">По имени (Я-А)</string>
     <string name="sort_direction">Направление сортировки</string>
     <string name="status_bar_notification_info_overflow">999+</string>
+    <string name="suggestions_available">Suggestions below</string>
     <string name="switch_camera">Переключить камеру</string>
     <string name="switch_role">Switch</string>
     <string name="tab">Tab</string>
     <string name="take_photo">Сделать фото</string>
     <string name="tap_to_change_color">Нажмите для изменения цвета</string>
     <string name="template_percent"><ns2:g id="percentage">%1$d</ns2:g> percent.</string>
+    <string name="time_picker_am">AM</string>
+    <string name="time_picker_hour">Hour</string>
+    <string name="time_picker_hour_24h_suffix">%1$d hours</string>
+    <string name="time_picker_hour_selection">Select hour</string>
+    <string name="time_picker_hour_suffix">%1$d o\'clock</string>
+    <string name="time_picker_hour_text_field">for hour</string>
+    <string name="time_picker_minute">Minute</string>
+    <string name="time_picker_minute_selection">Select minutes</string>
+    <string name="time_picker_minute_suffix">%1$d minutes</string>
+    <string name="time_picker_minute_text_field">for minutes</string>
+    <string name="time_picker_period_toggle_description">Select AM or PM</string>
+    <string name="time_picker_pm">PM</string>
     <string name="title">Названию</string>
-    <string name="tooltip_description">tooltip</string>
-    <string name="tooltip_label">show tooltip</string>
+    <string name="tooltip_long_press_label">Show tooltip</string>
+    <string name="tooltip_pane_description">Tooltip</string>
     <string name="try_different_search">Попробуйте другой поисковый запрос или фильтры</string>
     <string name="unable_to_open_link">Не удалось открыть ссылку</string>
     <string name="use_flash">Использовать вспышку</string>
@@ -6673,41 +6715,54 @@
     <item name="windowActionBar">false</item>
     <item name="windowNoTitle">true</item>
   </style>
-    <style name="Theme.DocScanner" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.DocScanner" parent="Theme.Material3.DayNight.NoActionBar">
         
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryVariant">@color/primary_dark</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimary">@color/md_theme_light_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_light_onPrimaryContainer</item>
+
+        <item name="colorSecondary">@color/md_theme_light_secondary</item>
+        <item name="colorOnSecondary">@color/md_theme_light_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/md_theme_light_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_light_onSecondaryContainer</item>
+
+        <item name="colorTertiary">@color/md_theme_light_tertiary</item>
+        <item name="colorOnTertiary">@color/md_theme_light_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/md_theme_light_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/md_theme_light_onTertiaryContainer</item>
+
+        <item name="colorError">@color/md_theme_light_error</item>
+        <item name="colorErrorContainer">@color/md_theme_light_errorContainer</item>
+        <item name="colorOnError">@color/md_theme_light_onError</item>
+        <item name="colorOnErrorContainer">@color/md_theme_light_onErrorContainer</item>
+
+        <item name="android:colorBackground">@color/md_theme_light_background</item>
+        <item name="colorOnBackground">@color/md_theme_light_onBackground</item>
+        <item name="colorSurface">@color/md_theme_light_surface</item>
+        <item name="colorOnSurface">@color/md_theme_light_onSurface</item>
+
+        <item name="colorSurfaceVariant">@color/md_theme_light_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_light_onSurfaceVariant</item>
+        <item name="colorOutline">@color/md_theme_light_outline</item>
+        <item name="colorOutlineVariant">@color/md_theme_light_outlineVariant</item>
 
         
-        <item name="colorSecondary">@color/secondary</item>
-        <item name="colorSecondaryVariant">@color/secondary_dark</item>
-        <item name="colorOnSecondary">@color/white</item>
-
-        
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
-
-        
-        <item name="android:colorBackground">@color/white</item>
-        <item name="colorSurface">@color/white</item>
-
-        
-        <item name="colorOnBackground">@color/black</item>
-        <item name="colorOnSurface">@color/black</item>
-
-        
-        <item name="toolbarStyle">@style/Widget.MaterialComponents.Toolbar</item>
-        <item name="materialButtonStyle">@style/Widget.MaterialComponents.Button</item>
-        <item name="appBarLayoutStyle">@style/Widget.MaterialComponents.AppBarLayout.Primary</item>
-
-        
-        <item name="android:windowContentTransitions">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.DocScanner.Camera" parent="Theme.DocScanner">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowBackground">@android:color/black</item>
     </style>
     <style name="Theme.DocScanner.Splash" parent="Theme.DocScanner">
-        <item name="android:windowBackground">@drawable/splash_background</item>
-        <item name="android:statusBarColor">@color/primary</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowFullscreen">true</item>
+        
+        <item name="android:windowBackground">@color/md_theme_light_primary</item>
+        
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
     </style>
     <style name="Theme.Material3.Dark" parent="Base.Theme.Material3.Dark"/>
     <style name="Theme.Material3.Dark.BottomSheetDialog" parent="Base.Theme.Material3.Dark.BottomSheetDialog"/>
@@ -12123,6 +12178,7 @@
         <attr format="boolean" name="lottie_ignoreDisabledSystemAnimations"/>
         <attr format="boolean" name="lottie_useCompositionFrameRate"/>
         <attr format="boolean" name="lottie_clipToCompositionBounds"/>
+        <attr format="boolean" name="lottie_clipTextToBoundingBox"/>
         
         <attr format="string" name="lottie_defaultFontFileExtension"/>
         

@@ -6,15 +6,18 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32" />
+        android:maxSdkVersion="32"
+        tools:ignore="ScopedStorage" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.FLASHLIGHT" />
 
     <!-- Функции устройства -->
-    <uses-feature android:name="android.hardware.camera" android:required="true" />
-    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
-    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
 
     <application
         android:name=".DocScannerApplication"
@@ -42,39 +45,51 @@
 
         <!-- Основная активность -->
         <activity
-            android:name="ui.MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.DocScanner" />
 
-        <!-- Активности для работы с камерой и документами -->
+        <!-- Активность камеры -->
         <activity
             android:name=".ui.camera.CameraActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.DocScanner.Camera"
+            tools:ignore="LockedOrientationActivity" />
 
+        <!-- Активность предпросмотра изображения -->
         <activity
             android:name=".ui.preview.ImagePreviewActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.DocScanner" />
 
+        <!-- Активность редактирования документа -->
         <activity
             android:name=".ui.editor.DocumentEditActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.DocScanner" />
 
+        <!-- Активность настроек -->
         <activity
-            android:name="ui.settings.SettingsActivity"
-            android:exported="false" />
+            android:name=".ui.settings.SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings"
+            android:theme="@style/Theme.DocScanner" />
 
-        <!-- FileProvider для безопасного доступа к файлам -->
+        <!-- FileProvider для обмена файлами -->
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.provider"
+            android:authorities="${applicationId}.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
     </application>
 
 </manifest>
